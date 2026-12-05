@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 340" role="img" aria-label="Qwen4-35B-A3B의 층 구성: 4개 층이 한 묶음이며 Gated DeltaNet 3개와 Qwen Sparse Attention 1개를 10번 반복">
+  <rect x="0" y="0" width="680" height="340" rx="14" fill="none" stroke="#8a8a94" stroke-width="1"/>
+  <text x="24" y="34" font-size="15" font-weight="700" fill="#1b1b1f" font-family="sans-serif">층 구성: 같은 4층 묶음을 10번 반복</text>
+
+  <rect x="24" y="60" width="632" height="170" rx="14" fill="none" stroke="#2f5bea" stroke-width="1.2" stroke-dasharray="6 5"/>
+  <text x="40" y="84" font-size="12.5" font-weight="700" fill="#2f5bea" font-family="sans-serif">× 10 반복</text>
+
+  <rect x="44" y="100" width="128" height="88" rx="10" fill="#e5f4ec" stroke="#1f8a5b" stroke-width="1.5"/>
+  <text x="108" y="132" font-size="13" font-weight="700" fill="#1b1b1f" text-anchor="middle" font-family="sans-serif">Gated DeltaNet</text>
+  <text x="108" y="152" font-size="12" fill="#3a3a44" text-anchor="middle" font-family="sans-serif">고정 크기 기억을</text>
+  <text x="108" y="168" font-size="12" fill="#3a3a44" text-anchor="middle" font-family="sans-serif">조금씩 갱신</text>
+
+  <rect x="186" y="100" width="128" height="88" rx="10" fill="#e5f4ec" stroke="#1f8a5b" stroke-width="1.5"/>
+  <text x="250" y="132" font-size="13" font-weight="700" fill="#1b1b1f" text-anchor="middle" font-family="sans-serif">Gated DeltaNet</text>
+  <text x="250" y="152" font-size="12" fill="#3a3a44" text-anchor="middle" font-family="sans-serif">고정 크기 기억을</text>
+  <text x="250" y="168" font-size="12" fill="#3a3a44" text-anchor="middle" font-family="sans-serif">조금씩 갱신</text>
+
+  <rect x="328" y="100" width="128" height="88" rx="10" fill="#e5f4ec" stroke="#1f8a5b" stroke-width="1.5"/>
+  <text x="392" y="132" font-size="13" font-weight="700" fill="#1b1b1f" text-anchor="middle" font-family="sans-serif">Gated DeltaNet</text>
+  <text x="392" y="152" font-size="12" fill="#3a3a44" text-anchor="middle" font-family="sans-serif">고정 크기 기억을</text>
+  <text x="392" y="168" font-size="12" fill="#3a3a44" text-anchor="middle" font-family="sans-serif">조금씩 갱신</text>
+
+  <rect x="470" y="100" width="150" height="88" rx="10" fill="#e8eefe" stroke="#2f5bea" stroke-width="1.5"/>
+  <text x="545" y="132" font-size="13" font-weight="700" fill="#1b1b1f" text-anchor="middle" font-family="sans-serif">Sparse Attention</text>
+  <text x="545" y="152" font-size="12" fill="#3a3a44" text-anchor="middle" font-family="sans-serif">먼 곳의 토큰을</text>
+  <text x="545" y="168" font-size="12" fill="#3a3a44" text-anchor="middle" font-family="sans-serif">골라서 다시 봄</text>
+
+  <text x="40" y="200" font-size="12.5" fill="#1b1b1f" font-family="sans-serif">앞의 3개: 긴 글을 빠르게 훑으며 요약을 쌓는 층</text>
+  <text x="40" y="218" font-size="12.5" fill="#1b1b1f" font-family="sans-serif">마지막 1개: 필요한 옛 토큰을 골라 정확히 확인하는 층</text>
+
+  <text x="24" y="264" font-size="13" fill="#1b1b1f" font-family="sans-serif">입력 한도: 1,048,576 토큰 (약 100만 토큰)</text>
+  <text x="24" y="288" font-size="12.5" fill="#3a3a44" font-family="sans-serif">그림은 블로그 설명을 바탕으로 다시 그림 (층 수와 반복 횟수는 원문 기준)</text>
+</svg>
