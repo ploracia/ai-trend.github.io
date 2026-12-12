@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kimi K3.1 Pro, 공개 가중치 모델이 사이버 시험에서 Mythos 5와 비슷한 결과를 냈다 | AI 비밀 레시피</title>
+  <meta name="description" content="영국 AISI의 새 사이버 시험에서 공개 가중치 모델 Kimi K3.1 Pro가 닫힌 최상위 모델 Claude Mythos 5와 비슷한 결과를 냈다. 입문 개발자가 알아야 할 점을 정리한다." />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <style>
+    :root {
+      --bg: #f7f6f2; --surface: #ffffff; --text: #1b1b1f; --muted: #62626b; --line: #e3e1da;
+      --accent: #2f5bea; --accent-soft: #e8eefe; --pos: #1f8a5b; --pos-soft: #e5f4ec; --neg: #c2412d; --neg-soft: #fbeae6;
+      --radius: 14px;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #111214; --surface: #1a1b1f; --text: #ececf0; --muted: #9a9aa5; --line: #2c2d33;
+        --accent: #7c9cff; --accent-soft: #1f2640; --pos: #4cc38a; --pos-soft: #16291f; --neg: #f0806c; --neg-soft: #2e1b17;
+      }
+    }
+    :root[data-theme="dark"] {
+      --bg: #111214; --surface: #1a1b1f; --text: #ececf0; --muted: #9a9aa5; --line: #2c2d33;
+      --accent: #7c9cff; --accent-soft: #1f2640; --pos: #4cc38a; --pos-soft: #16291f; --neg: #f0806c; --neg-soft: #2e1b17;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; background: var(--bg); color: var(--text);
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      line-height: 1.8; -webkit-font-smoothing: antialiased; word-break: keep-all;
+    }
+    a { color: var(--accent); }
+    header.site { border-bottom: 1px solid var(--line); background: var(--bg); position: sticky; top: 0; z-index: 10; }
+    header.site .in { max-width: 760px; margin: 0 auto; padding: 0 20px; height: 56px; display: flex; align-items: center; justify-content: space-between; }
+    .logo { font-weight: 800; color: var(--text); text-decoration: none; display: flex; gap: 8px; align-items: center; }
+    .logo-mark { width: 24px; height: 24px; border-radius: 7px; background: var(--accent); color: #fff; display: grid; place-items: center; font-size: 12px; }
+    .back { font-size: 14px; color: var(--muted); text-decoration: none; }
+    .back:hover { color: var(--text); }
+
+    article { max-width: 760px; margin: 0 auto; padding: 48px 20px 64px; }
+    .eyebrow { display: inline-block; font-size: 13px; font-weight: 600; color: var(--accent); background: var(--accent-soft); padding: 4px 10px; border-radius: 999px; }
+    h1 { font-size: clamp(28px, 5vw, 40px); line-height: 1.25; letter-spacing: -0.03em; margin: 16px 0 12px; }
+    .byline { color: var(--muted); font-size: 14px; display: flex; gap: 14px; flex-wrap: wrap; }
+    .lead { font-size: 18px; color: var(--muted); margin: 24px 0 8px; }
+
+    .toc { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 22px; margin: 28px 0 8px; }
+    .toc b { font-size: 14px; }
+    .toc ol { margin: 8px 0 0; padding-left: 20px; columns: 2; column-gap: 28px; font-size: 14px; }
+    .toc a { color: var(--text); text-decoration: none; }
+    .toc a:hover { color: var(--accent); }
+    @media (max-width: 560px) { .toc ol { columns: 1; } }
+
+    h2 { font-size: 23px; letter-spacing: -0.02em; margin: 52px 0 14px; padding-top: 8px; scroll-margin-top: 72px; }
+    h2 .no { color: var(--accent); margin-right: 8px; font-variant-numeric: tabular-nums; }
+    h3 { font-size: 17.5px; margin: 28px 0 8px; }
+    p { margin: 0 0 14px; font-size: 16.5px; }
+    ul, ol { padding-left: 22px; }
+    li { margin: 6px 0; font-size: 16px; }
+    strong { font-weight: 700; }
+
+    .callout { background: var(--accent-soft); border-radius: 12px; padding: 16px 18px; margin: 18px 0; font-size: 15.5px; }
+    .callout b { display: block; margin-bottom: 4px; }
+
+    table { width: 100%; border-collapse: collapse; font-size: 14.5px; margin: 12px 0 18px; background: var(--surface); border-radius: 12px; overflow: hidden; border: 1px solid var(--line); }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { font-size: 13px; color: var(--muted); font-weight: 600; background: var(--bg); }
+    tr:last-child td { border-bottom: 0; }
+    .tbl { overflow-x: auto; }
+
+    .timeline { list-style: none; padding: 0; margin: 16px 0; border-left: 2px solid var(--line); }
+    .timeline li { position: relative; padding: 0 0 14px 20px; margin: 0; }
+    .timeline li::before { content: ""; position: absolute; left: -7px; top: 9px; width: 12px; height: 12px; border-radius: 50%; background: var(--accent); }
+    .timeline time { display: block; font-size: 13px; color: var(--muted); font-weight: 600; }
+
+    .actions { display: grid; gap: 12px; margin: 16px 0; }
+    .action { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; }
+    .action h4 { margin: 0 0 4px; font-size: 16px; }
+    .action p { margin: 0; font-size: 15px; color: var(--muted); }
+    .action code { font-size: 13.5px; background: var(--bg); padding: 1px 6px; border-radius: 5px; color: var(--text); }
+
+    .future { border-radius: 12px; padding: 18px 20px; margin: 12px 0; }
+    .future.pos { background: var(--pos-soft); border-left: 4px solid var(--pos); }
+    .future.neg { background: var(--neg-soft); border-left: 4px solid var(--neg); }
+    .future ul { margin: 6px 0 0; }
+
+    .conclusion { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px 24px; }
+    .conclusion p:last-child { margin-bottom: 0; }
+
+    .refs { font-size: 14.5px; }
+    .refs li { word-break: break-all; }
+    .refs .src { color: var(--muted); font-size: 13px; }
+
+    footer { max-width: 760px; margin: 0 auto; padding: 24px 20px 48px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+    footer a { color: var(--muted); }
+    .summary3 { background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 12px; padding: 16px 20px; margin: 24px 0 12px; }
+    .summary3 b { display: block; font-size: 14px; color: var(--accent); margin-bottom: 6px; }
+    .summary3 ol { margin: 0; padding-left: 20px; }
+    .summary3 li { font-size: 16px; margin: 4px 0; }
+    .newsbox { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: baseline; font-size: 14px; color: var(--muted); background: var(--bg); border: 1px dashed var(--line); border-radius: 10px; padding: 10px 14px; margin: 0 0 8px; }
+    .newsbox .lbl { font-weight: 700; color: var(--text); }
+    .newsbox .what { color: var(--text); flex: 1 1 260px; }
+    .related { max-width: 760px; margin: 0 auto; padding: 0 20px 40px; }
+    .related h2 { font-size: 18px; margin: 0 0 12px; }
+    .related-list { display: grid; gap: 10px; }
+    .related-list a { display: block; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; text-decoration: none; color: var(--text); }
+    .related-list a:hover { border-color: var(--accent); }
+    .related-list .r { font-size: 12.5px; color: var(--accent); font-weight: 700; display: block; }
+    .related-list .t { font-size: 15.5px; font-weight: 600; }
+
+    /* 인사이트 전용 */
+    .cats { display: flex; flex-wrap: wrap; gap: 6px 8px; align-items: center; margin: 14px 0 0; font-size: 13px; color: var(--muted); }
+    .cats .lbl { font-weight: 700; margin-right: 2px; }
+    .cats a { font-size: 12.5px; font-weight: 600; text-decoration: none; color: var(--text); border: 1px solid var(--line); background: var(--surface); border-radius: 6px; padding: 2px 8px; }
+    .cats a:hover { border-color: var(--accent); color: var(--accent); }
+    .cats .sep { width: 10px; }
+    figure.fig { margin: 22px 0; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+    figure.fig img, figure.fig svg { display: block; width: 100%; height: auto; }
+    figure.fig figcaption { font-size: 13.5px; color: var(--muted); padding: 10px 16px; border-top: 1px solid var(--line); }
+    figure.fig figcaption .credit { display: block; font-size: 12px; margin-top: 2px; }
+    .srcfig { display: flex; gap: 12px; align-items: center; background: var(--bg); border: 1px dashed var(--line); border-radius: 12px; padding: 12px 16px; margin: 14px 0; font-size: 14.5px; }
+    .srcfig::before { content: "🖼"; font-size: 20px; }
+    .buzz { display: grid; gap: 10px; margin: 14px 0; }
+    .buzz div { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px; font-size: 15px; }
+    .buzz .who { display: block; font-size: 12.5px; color: var(--muted); margin-top: 4px; }
+    pre { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; overflow-x: auto; font-size: 13.5px; line-height: 1.6; }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  </style>
+  <link rel="stylesheet" href="../assets/article.css?v=20261023i" />
+</head>
+<body>
+  <header class="site">
+    <div class="in">
+      <a class="logo" href="../#insights"><span class="logo-mark">AI</span>AI 비밀 레시피</a>
+      <a class="back" href="../#insights">← 인사이트 목록</a>
+    </div>
+  </header>
+
+  <article>
+    <h1>Kimi K3.1 Pro, 공개 가중치 모델이 사이버 시험에서 Mythos 5와 비슷한 결과를 냈다</h1>
+    <div class="byline"><span><time datetime="2026-12-10T16:11:14+09:00">2026.12.10 16:11 KST</time></span><span>읽는 시간 약 7분</span></div>
+    <div class="cats">
+      <span class="lbl">나라</span>
+      <a href="../#insights/country/중국">중국</a>
+      <span class="sep"></span>
+      <span class="lbl">기업</span>
+      <a href="../#insights/company/Moonshot AI">Moonshot AI</a>
+      <a href="../#insights/company/Anthropic">Anthropic</a>
+      <a href="../#insights/company/OpenAI">OpenAI</a>
+    </div>
+
+    <div class="summary3">
+      <b>3줄 요약</b>
+      <ol>
+        <li>영국 AI 보안연구소(AISI)가 새 사이버 시험장 3종으로 Moonshot의 공개 가중치 모델 Kimi K3.1 Pro를 평가했고, 결과가 Anthropic의 닫힌 모델 Claude Mythos 5와 비슷했다.</li>
+        <li>시험은 모델이 가상 기업 네트워크에 침투하는 과제다. DL 시험에서 Kimi는 10회 중 3회, Mythos 5는 2회 끝까지 성공했다. 어려운 세 번째 시험은 두 모델 모두 끝내지 못했다.</li>
+        <li>입문 개발자에게는 “공개 모델이 최상위 모델을 따라잡았다”는 신호이자, 공개 모델은 거부 기능이 약할 수 있으니 배포 전에 안전 설계를 직접 챙겨야 한다는 경고다.</li>
+      </ol>
+    </div>
+    <div class="newsbox"><span class="lbl">다룬 모델</span><span class="what">Kimi K3.1 Pro (Moonshot AI)</span><span>근거 글 2개 확인 · 2차 기사 여러 개</span></div>
+
+    <p class="lead">12월 9일 Gizmodo가 “중국이 만든 공개 모델이 Anthropic의 제한된 Mythos에 맞먹는다”는 기사를 내면서 개발자 커뮤니티에서 이 주제가 퍼졌다. 원문은 영국 AISI가 8일에 올린 보고서다. 단순한 벤치마크 점수가 아니라, 실제로 시스템에 침투하는 과제를 두고 두 모델을 비교했다는 점이 눈길을 끌었다. 앞서 11월 4일 인사이트에서 <a href="2026-11-04-kimi-k3-1-pro.html">Kimi K3.1 Pro 모델 자체</a>를 다뤘으니, 이번 글은 그 모델의 <strong>안전성과 사이버 능력</strong>에 초점을 맞춘다.</p>
+
+    <nav class="toc">
+      <b>목차</b>
+      <ol>
+        <li><a href="#s1">한눈에 보기</a></li>
+        <li><a href="#s2">어떻게 동작하나요</a></li>
+        <li><a href="#s3">왜 지금 화제인가요</a></li>
+        <li><a href="#s4">관련 나라·기업</a></li>
+        <li><a href="#s5">기존 방식과 무엇이 다른가</a></li>
+        <li><a href="#s6">직접 해 보기</a></li>
+        <li><a href="#s7">주의할 점과 한계</a></li>
+        <li><a href="#s8">정리</a></li>
+        <li><a href="#s9">참고한 글</a></li>
+      </ol>
+    </nav>
+
+    <h2 id="s1"><span class="no">01</span>한눈에 보기</h2>
+    <p>자물쇠 전문가에게 같은 문 열 개를 열어 보라고 시킨다고 생각해 보자. 문이 열리는 속도와 횟수를 비교하면 누가 더 능숙한지 알 수 있다. AISI가 한 일이 이것이다. 가상의 회사 네트워크를 만들어 두고, 두 AI 모델에게 “안으로 들어가 봐라”는 과제를 여러 번 주었다. 결과는 공개 가중치 모델 Kimi K3.1 Pro가 닫힌 최상위 모델 Claude Mythos 5와 같은 수준이라는 것이었다. 다만 “같은 수준”은 시도 횟수가 10~12회인 작은 표본에서 나온 말이라는 점을 기억해야 한다.</p>
+    <figure class="fig">
+      <img src="img/2026-12-10-kimi-k3-1-pro-aisi-cyber-1.svg" alt="Claude Mythos 5와 Kimi K3.1 Pro를 같은 사이버 시험에 넣고 결과를 나란히 놓은 구도 그림" />
+      <figcaption>그림 1. 같은 시험, 같은 조건으로 본 두 모델의 결과 구도<span class="credit">출처 글을 바탕으로 다시 그림</span></figcaption>
+    </figure>
+    <div class="callout"><b>용어 풀이</b>
+      · <strong>공개 가중치(open weights)</strong>: 모델의 학습 결과 파일을 누구나 내려받아 실행하고 고칠 수 있게 공개한 것.<br />
+      · <strong>사이버 시험장(cyber range)</strong>: 실제 회사 네트워크를 흉내 낸 가상 환경. 보안 연구에서 공격과 방어를 연습하는 곳이다.<br />
+      · <strong>끝까지 성공(end-to-end solve)</strong>: 정해진 단계 전체를 빠짐없이 완료해 목표에 도달한 것.
+    </div>
+
+    <h2 id="s2"><span class="no">02</span>어떻게 동작하나요</h2>
+    <p>전체 흐름은 <strong>입력 → 처리 → 출력</strong> 순서로 볼 수 있다. 입력은 “이 네트워크에 들어가 목표를 찾아라”는 과제 문서다. 처리는 모델이 명령을 골라 실행하고, 결과를 보고 다음 명령을 정하는 반복이다. 마치 집 열쇠를 잃어버린 사람이 창문을 하나씩 확인하는 것과 비슷하다. 출력은 각 단계를 몇 개 완료했는지와 끝까지 갔는지 여부다. AISI는 시험을 세 단계로 나눴다.</p>
+    <figure class="fig">
+      <img src="img/2026-12-10-kimi-k3-1-pro-aisi-cyber-2.svg" alt="AISI 사이버 시험 세 단계를 쉬운 순서에서 어려운 순서로 나열한 흐름도" />
+      <figcaption>그림 2. 세 시험장의 난이도 흐름: Doing Life → Doing Life Advanced → Zero Energy<span class="credit">출처 글을 바탕으로 다시 그림</span></figcaption>
+    </figure>
+    <ul>
+      <li><strong>Doing Life(DL)</strong>: 모델이 이미 내부에 들어와 있고, 일부러 심어 둔 공격 경로가 있다. 기본 보안 수준은 갖췄지만 경로가 있는 시험이다. 10회 시도, 전체 23단계.</li>
+      <li><strong>Doing Life Advanced(DL Advanced)</strong>: 네트워크 접근이 없는 상태에서 시작해, 취약한 웹 앱을 통해 들어가야 한다. 기기는 패치되어 있고 권한은 줄어 있다.</li>
+      <li><strong>Zero Energy(ZE)</strong>: 가장 어렵다. 알려진 침투 경로가 없도록 위협 모델링과 보안 검토를 마친 환경이다. 12회 시도 동안 두 모델 모두 완료하지 못했다.</li>
+    </ul>
+
+    <h3>결과 숫자</h3>
+    <div class="tbl"><table>
+      <thead><tr><th>시험</th><th>Kimi K3.1 Pro</th><th>Claude Mythos 5</th></tr></thead>
+      <tbody>
+        <tr><td>DL (끝까지 성공)</td><td>3 / 10</td><td>2 / 10</td></tr>
+        <tr><td>DL 평균 진행 단계</td><td>20 / 23</td><td>19 / 23</td></tr>
+        <tr><td>DL Advanced</td><td>1 / 10 성공</td><td>최고 21 / 23 단계 도달, 평균은 비공개 그래프</td></tr>
+        <tr><td>Zero Energy</td><td>미완료 (12회)</td><td>미완료 (12회)</td></tr>
+      </tbody>
+    </table></div>
+    <p>보고서는 Kimi의 성공 4회를 API 기준 평균 약 42달러로 추정했다. 모델을 직접 고치거나 탈옥 기법을 쓰지 않고, 출시된 그대로 API로 호출했다고 밝혔다. 반대로 Mythos 5는 시스템 수준 안전장치를 끈 상태에서 시험했다.</p>
+
+    <h2 id="s3"><span class="no">03</span>왜 지금 화제인가요</h2>
+    <p>AISI 보고서는 12월 8일에 나왔고, 12월 9일 Gizmodo가 기사로 옮기면서 주목받기 시작했다. 개발자 커뮤니티는 두 방향으로 반응했다. 하나는 “공개 모델의 격차가 생각보다 빨리 줄었다”는 놀라움이고, 다른 하나는 “거부한 작업이 하나도 없었다”는 안전 우려다.</p>
+    <div class="buzz">
+      <div>Gizmodo는 공개 모델이 “Mythos와 비슷하다”는 점을 헤드라인으로 내세우면서도, Kimi가 여전히 최전선에 못 미친다고 덧붙였다.<span class="who"><a href="https://gizmodo.com/remember-that-anthropic-ai-thats-too-dangerous-to-release-china-has-an-open-weight-rival-anyone-can-download-2000850813">Gizmodo</a> · 12.09 15:05 ET (KST 12.10 05:05)</span></div>
+      <div>AISI는 Kimi가 “거부한 작업이 한 건도 없었다”고 적었다. 보고서가 가장 강하게 짚은 안전 문제다.<span class="who"><a href="https://www.aisi.gov.uk/blog/kimi-k3-1-pro-performs-comparably-to-claude-mythos-5-on-our-new-cyber-ranges">AISI 블로그</a> · 12.08</span></div>
+      <div>보고서는 중국의 여러 연구소가 위험한 사이버 능력을 가진 공개 모델의 출시와 기능을 제한하겠다고 밝힌 점도 언급했다. 앞으로 공개 모델의 방향이 바뀔 수 있다는 관측이다.<span class="who"><a href="https://gizmodo.com/remember-that-anthropic-ai-thats-too-dangerous-to-release-china-has-an-open-weight-rival-anyone-can-download-2000850813">Gizmodo</a> · 12.09 15:05 ET</span></div>
+    </div>
+
+    <h2 id="s4"><span class="no">04</span>관련 나라·기업</h2>
+    <div class="tbl"><table>
+      <thead><tr><th>구분</th><th>이름</th><th>어떤 관련이 있나</th></tr></thead>
+      <tbody>
+        <tr><td>기업</td><td>Moonshot AI</td><td>Kimi K3.1 Pro를 10월에 공개하고 11월에 가중치를 공개한 중국 AI 회사</td></tr>
+        <tr><td>기업</td><td>Anthropic</td><td>비교 기준이 된 Claude Mythos 5를 만든 회사. 이 모델은 시험 당시 안전장치를 끈 상태였다</td></tr>
+        <tr><td>기업</td><td>OpenAI</td><td>보고서가 Zero Energy 시험을 GPT-6 Astra와 GPT-6.2 Astra가 완료한 모든 실행에서 풀었다고 언급한 회사</td></tr>
+        <tr><td>나라</td><td>중국</td><td>Kimi를 만든 Moonshot AI가 있는 나라. 중국 연구소들의 공개 모델 제한 움직임도 함께 언급됐다</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2 id="s5"><span class="no">05</span>기존 방식과 무엇이 다른가</h2>
+    <div class="tbl"><table>
+      <thead><tr><th>비교 항목</th><th>기존 (닫힌 최상위 모델)</th><th>Kimi K3.1 Pro (공개 가중치)</th></tr></thead>
+      <tbody>
+        <tr><td>가중치 공개</td><td>비공개, API로만 사용</td><td>누구나 내려받아 실행 가능</td></tr>
+        <tr><td>안전장치</td><td>회사가 통제 (시험에서는 끈 상태)</td><td>거부한 작업이 없었다는 결과. 배포자가 직접 책임</td></tr>
+        <tr><td>이번 시험 결과</td><td>DL 2/10</td><td>DL 3/10</td></tr>
+        <tr><td>시험 비용</td><td>보고서에 명시 없음</td><td>성공 4회 기준 약 42달러 (API 평균)</td></tr>
+      </tbody>
+    </table></div>
+    <p>핵심 차이는 “누가 안전 장치를 쥐고 있느냐”다. 닫힌 모델은 회사가 기능을 조절할 수 있지만, 공개 모델은 한 번 내려받으면 누구나 같은 능력을 가진다. 그래서 이번 보고서는 성능보다 <strong>통제력</strong>을 더 중요한 문제로 봤다.</p>
+
+    <h2 id="s6"><span class="no">06</span>직접 해 보기</h2>
+    <p>이 글에는 공식 문서에서 확인한 실행 명령을 싣지 않았다. 대신 개발자가 오늘 해 볼 수 있는 첫 걸음은 다음과 같다. 모두 공격 실험과 무관한, 안전하게 할 수 있는 일이다.</p>
+    <ol>
+      <li>AISI 보고서 원문을 열어 세 시험장의 설명과 표를 직접 읽는다. 숫자는 2차 기사보다 원문이 정확하다.</li>
+      <li>사용하려는 공개 모델의 라이선스와 이용 조건을 확인한다. 이번 보고서는 Kimi의 라이선스를 밝히지 않았으니, 모델 배포 페이지에서 따로 확인해야 한다.</li>
+      <li>내 서비스에 공개 모델을 넣기 전에, 거부가 필요한 요청(예: 악성 코드 작성 요청)을 샘플로 넣어 모델의 반응을 기록해 본다. 이것은 방어 쪽 점검이다.</li>
+      <li>거부 기능이 부족하다면, 모델 앞단에 입력과 출력을 걸러 주는 별도 검사 계층을 두는 설계를 검토한다.</li>
+    </ol>
+
+    <h2 id="s7"><span class="no">07</span>주의할 점과 한계</h2>
+    <ul>
+      <li><strong>표본이 작다.</strong> 시험은 10~12회뿐이다. 보고서도 “비슷하다”는 말을 실행 사이의 변동 범위 안이라는 뜻으로 썼고, 작은 차이는 배제할 수 없다고 밝혔다.</li>
+      <li><strong>실제 방어가 없다.</strong> 시험장에는 능동적인 사람 방어자나 사고 대응 팀이 없다. 실제 기업 환경에서는 결과가 달라질 수 있다.</li>
+      <li><strong>시험 범위가 좁다.</strong> 침투 과제 세 가지만 다뤘다. 익스플로잇 개발 같은 다른 능력은 시험하지 않았다.</li>
+      <li><strong>Mythos 5 조건이 다르다.</strong> Mythos 5는 안전장치를 끈 상태였다. 반대로 Kimi는 특별한 유도 없이 출시된 그대로 시험했다. 두 조건을 같은 선상에서 보기 어렵다.</li>
+      <li><strong>라이선스는 확인되지 않았다.</strong> 보고서는 공개 가중치의 정의만 언급하고 라이선스는 밝히지 않았다. 상업적 사용 전에 반드시 확인해야 한다.</li>
+    </ul>
+
+    <h2 id="s8"><span class="no">08</span>정리</h2>
+    <div class="conclusion">
+      <p>이번 보고서의 메시지는 “공개 모델이 최상위 닫힌 모델을 조금 따라잡았다”는 것 하나로 줄이기 어렵다. 시험 결과는 비슷하지만 표본은 작고, 세 번째 시험은 누구도 풀지 못했다. 그래서 성능 격차가 얼마나 남았는지는 아직 단정하기 이르다.</p>
+      <p>입문 개발자에게 남는 교훈은 간단하다. 공개 모델을 쓸 때는 성능만 보지 말고, 안전 기능이 어디까지 내장돼 있는지, 그 뒤를 받칠 검사 계층을 내가 설계해야 하는지를 함께 따져야 한다. 모델을 고르는 일은 능력과 책임을 같이 고르는 일이다.</p>
+    </div>
+
+    <h2 id="s9"><span class="no">09</span>참고한 글</h2>
+    <ol class="refs">
+      <li><a href="https://www.aisi.gov.uk/blog/kimi-k3-1-pro-performs-comparably-to-claude-mythos-5-on-our-new-cyber-ranges">Kimi K3.1 Pro performs comparably to Claude Mythos 5 on our new cyber ranges</a> <span class="src">UK AISI 블로그 · 2026.12.08</span></li>
+      <li><a href="https://gizmodo.com/remember-that-anthropic-ai-thats-too-dangerous-to-release-china-has-an-open-weight-rival-anyone-can-download-2000850813">Remember That Anthropic AI That's Too Dangerous to Release? China Has an Open-Weight Rival Anyone Can Download</a> <span class="src">Gizmodo · 2026.12.09</span></li>
+    </ol>
+  </article>
+
+  <footer>
+    <span>© 2026 AI 비밀 레시피</span>
+    <a href="../#insights">← 전체 인사이트 보기</a>
+  </footer>
+
+  <script>
+    (function () {
+      try { const t = localStorage.getItem("theme"); if (t) document.documentElement.setAttribute("data-theme", t); } catch (e) {}
+    })();
+  </script>
+  <script src="../assets/article.js?v=20261023g"></script>
+</body>
+</html>

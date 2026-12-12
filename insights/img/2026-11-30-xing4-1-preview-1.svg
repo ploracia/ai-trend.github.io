@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" role="img" aria-label="Xing4.1-Preview의 전체 285B 파라미터 중 토큰당 17B만 활성화되는 비율">
+  <style>
+    .t { font: 600 16px sans-serif; fill: #1b1b1f; }
+    .s { font: 13px sans-serif; fill: #62626b; }
+    .big { font: 700 15px sans-serif; fill: #1b1b1f; }
+    .all { fill: #c9d6fb; stroke: #2f5bea; stroke-width: 1.5; }
+    .act { fill: #2f5bea; }
+    .acttxt { font: 600 13px sans-serif; fill: #2f5bea; }
+    @media (prefers-color-scheme: dark) {
+      .t, .big { fill: #ececf0; } .s { fill: #9a9aa5; }
+      .all { fill: #2a3558; stroke: #7c9cff; } .act { fill: #7c9cff; } .acttxt { fill: #7c9cff; }
+    }
+  </style>
+  <text class="t" x="40" y="34">토큰 1개를 처리할 때 켜지는 파라미터 비율</text>
+  <text class="s" x="40" y="56">Xing4.1-Preview는 전문가(MoE) 구조라 전체 중 일부만 계산에 참여합니다.</text>
+
+  <text class="s" x="60" y="98">전체 파라미터 285B (전문가 전체)</text>
+  <rect class="all" x="60" y="108" width="600" height="46" rx="8"/>
+
+  <text class="s" x="60" y="184">토큰 1개당 활성화 17B</text>
+  <rect class="act" x="60" y="194" width="36" height="46" rx="6"/>
+  <text class="acttxt" x="108" y="222">17B ÷ 285B ≈ 6%</text>
+
+  <text class="s" x="40" y="270">1M 토큰 문맥 · 45개 층 · 8,192개 Ascend 910C에서 학습 (출처 글을 바탕으로 다시 그림)</text>
+</svg>

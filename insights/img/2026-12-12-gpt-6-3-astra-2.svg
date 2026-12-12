@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 260" role="img" aria-label="입력, 여러 단계 처리, 출력으로 이어지는 흐름과 결과 확인 후 재시도">
+  <defs>
+    <marker id="ar2" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#62626b"/>
+    </marker>
+  </defs>
+  <g font-family="Pretendard, -apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif">
+    <rect x="20" y="70" width="170" height="90" rx="12" fill="#2f5bea"/>
+    <text x="105" y="104" text-anchor="middle" font-size="16" font-weight="700" fill="#ffffff">입력</text>
+    <text x="105" y="126" text-anchor="middle" font-size="13" fill="#ffffff">텍스트·음성·영상</text>
+
+    <rect x="262" y="70" width="196" height="90" rx="12" fill="#2f5bea"/>
+    <text x="360" y="104" text-anchor="middle" font-size="16" font-weight="700" fill="#ffffff">추론과 도구 사용</text>
+    <text x="360" y="126" text-anchor="middle" font-size="13" fill="#ffffff">여러 단계를 나눠 처리</text>
+
+    <rect x="530" y="70" width="170" height="90" rx="12" fill="#2f5bea"/>
+    <text x="615" y="104" text-anchor="middle" font-size="16" font-weight="700" fill="#ffffff">출력</text>
+    <text x="615" y="126" text-anchor="middle" font-size="13" fill="#ffffff">답변, 코드 변경</text>
+
+    <line x1="192" y1="115" x2="258" y2="115" stroke="#62626b" stroke-width="2" marker-end="url(#ar2)"/>
+    <line x1="460" y1="115" x2="526" y2="115" stroke="#62626b" stroke-width="2" marker-end="url(#ar2)"/>
+
+    <path d="M360,164 L360,206 L615,206 L615,166" fill="none" stroke="#62626b" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#ar2)"/>
+    <text x="488" y="226" text-anchor="middle" font-size="13" fill="#62626b">필요하면 결과를 보고 다시 시도</text>
+    <text x="105" y="200" text-anchor="middle" font-size="13" fill="#62626b">사용자가 요청 한 번</text>
+  </g>
+</svg>

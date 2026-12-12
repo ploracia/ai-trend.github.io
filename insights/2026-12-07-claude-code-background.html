@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Claude Code 2.1.337: 스킬을 백그라운드에서 돌리기 | AI 비밀 레시피</title>
+  <meta name="description" content="Claude Code 2.1.337에서 스킬을 백그라운드로 실행할 수 있게 된 변화와, 입문 개발자가 알아둘 점을 정리했습니다." />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <style>
+    :root {
+      --bg: #f7f6f2; --surface: #ffffff; --text: #1b1b1f; --muted: #62626b; --line: #e3e1da;
+      --accent: #2f5bea; --accent-soft: #e8eefe; --pos: #1f8a5b; --pos-soft: #e5f4ec; --neg: #c2412d; --neg-soft: #fbeae6;
+      --radius: 14px;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #111214; --surface: #1a1b1f; --text: #ececf0; --muted: #9a9aa5; --line: #2c2d33;
+        --accent: #7c9cff; --accent-soft: #1f2640; --pos: #4cc38a; --pos-soft: #16291f; --neg: #f0806c; --neg-soft: #2e1b17;
+      }
+    }
+    :root[data-theme="dark"] {
+      --bg: #111214; --surface: #1a1b1f; --text: #ececf0; --muted: #9a9aa5; --line: #2c2d33;
+      --accent: #7c9cff; --accent-soft: #1f2640; --pos: #4cc38a; --pos-soft: #16291f; --neg: #f0806c; --neg-soft: #2e1b17;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; background: var(--bg); color: var(--text);
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      line-height: 1.8; -webkit-font-smoothing: antialiased; word-break: keep-all;
+    }
+    a { color: var(--accent); }
+    header.site { border-bottom: 1px solid var(--line); background: var(--bg); position: sticky; top: 0; z-index: 10; }
+    header.site .in { max-width: 760px; margin: 0 auto; padding: 0 20px; height: 56px; display: flex; align-items: center; justify-content: space-between; }
+    .logo { font-weight: 800; color: var(--text); text-decoration: none; display: flex; gap: 8px; align-items: center; }
+    .logo-mark { width: 24px; height: 24px; border-radius: 7px; background: var(--accent); color: #fff; display: grid; place-items: center; font-size: 12px; }
+    .back { font-size: 14px; color: var(--muted); text-decoration: none; }
+    .back:hover { color: var(--text); }
+
+    article { max-width: 760px; margin: 0 auto; padding: 48px 20px 64px; }
+    .eyebrow { display: inline-block; font-size: 13px; font-weight: 600; color: var(--accent); background: var(--accent-soft); padding: 4px 10px; border-radius: 999px; }
+    h1 { font-size: clamp(28px, 5vw, 40px); line-height: 1.25; letter-spacing: -0.03em; margin: 16px 0 12px; }
+    .byline { color: var(--muted); font-size: 14px; display: flex; gap: 14px; flex-wrap: wrap; }
+    .lead { font-size: 18px; color: var(--muted); margin: 24px 0 8px; }
+
+    .toc { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 22px; margin: 28px 0 8px; }
+    .toc b { font-size: 14px; }
+    .toc ol { margin: 8px 0 0; padding-left: 20px; columns: 2; column-gap: 28px; font-size: 14px; }
+    .toc a { color: var(--text); text-decoration: none; }
+    .toc a:hover { color: var(--accent); }
+    @media (max-width: 560px) { .toc ol { columns: 1; } }
+
+    h2 { font-size: 23px; letter-spacing: -0.02em; margin: 52px 0 14px; padding-top: 8px; scroll-margin-top: 72px; }
+    h2 .no { color: var(--accent); margin-right: 8px; font-variant-numeric: tabular-nums; }
+    h3 { font-size: 17.5px; margin: 28px 0 8px; }
+    p { margin: 0 0 14px; font-size: 16.5px; }
+    ul, ol { padding-left: 22px; }
+    li { margin: 6px 0; font-size: 16px; }
+    strong { font-weight: 700; }
+
+    .callout { background: var(--accent-soft); border-radius: 12px; padding: 16px 18px; margin: 18px 0; font-size: 15.5px; }
+    .callout b { display: block; margin-bottom: 4px; }
+
+    table { width: 100%; border-collapse: collapse; font-size: 14.5px; margin: 12px 0 18px; background: var(--surface); border-radius: 12px; overflow: hidden; border: 1px solid var(--line); }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { font-size: 13px; color: var(--muted); font-weight: 600; background: var(--bg); }
+    tr:last-child td { border-bottom: 0; }
+    .tbl { overflow-x: auto; }
+
+    .timeline { list-style: none; padding: 0; margin: 16px 0; border-left: 2px solid var(--line); }
+    .timeline li { position: relative; padding: 0 0 14px 20px; margin: 0; }
+    .timeline li::before { content: ""; position: absolute; left: -7px; top: 9px; width: 12px; height: 12px; border-radius: 50%; background: var(--accent); }
+    .timeline time { display: block; font-size: 13px; color: var(--muted); font-weight: 600; }
+
+    .actions { display: grid; gap: 12px; margin: 16px 0; }
+    .action { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; }
+    .action h4 { margin: 0 0 4px; font-size: 16px; }
+    .action p { margin: 0; font-size: 15px; color: var(--muted); }
+    .action code { font-size: 13.5px; background: var(--bg); padding: 1px 6px; border-radius: 5px; color: var(--text); }
+
+    .future { border-radius: 12px; padding: 18px 20px; margin: 12px 0; }
+    .future.pos { background: var(--pos-soft); border-left: 4px solid var(--pos); }
+    .future.neg { background: var(--neg-soft); border-left: 4px solid var(--neg); }
+    .future ul { margin: 6px 0 0; }
+
+    .conclusion { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px 24px; }
+    .conclusion p:last-child { margin-bottom: 0; }
+
+    .refs { font-size: 14.5px; }
+    .refs li { word-break: break-all; }
+    .refs .src { color: var(--muted); font-size: 13px; }
+
+    footer { max-width: 760px; margin: 0 auto; padding: 24px 20px 48px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+    footer a { color: var(--muted); }
+    .summary3 { background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 12px; padding: 16px 20px; margin: 24px 0 12px; }
+    .summary3 b { display: block; font-size: 14px; color: var(--accent); margin-bottom: 6px; }
+    .summary3 ol { margin: 0; padding-left: 20px; }
+    .summary3 li { font-size: 16px; margin: 4px 0; }
+    .newsbox { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: baseline; font-size: 14px; color: var(--muted); background: var(--bg); border: 1px dashed var(--line); border-radius: 10px; padding: 10px 14px; margin: 0 0 8px; }
+    .newsbox .lbl { font-weight: 700; color: var(--text); }
+    .newsbox .what { color: var(--text); flex: 1 1 260px; }
+    .related { max-width: 760px; margin: 0 auto; padding: 0 20px 40px; }
+    .related h2 { font-size: 18px; margin: 0 0 12px; }
+    .related-list { display: grid; gap: 10px; }
+    .related-list a { display: block; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; text-decoration: none; color: var(--text); }
+    .related-list a:hover { border-color: var(--accent); }
+    .related-list .r { font-size: 12.5px; color: var(--accent); font-weight: 700; display: block; }
+    .related-list .t { font-size: 15.5px; font-weight: 600; }
+
+    .cats { display: flex; flex-wrap: wrap; gap: 6px 8px; align-items: center; margin: 14px 0 0; font-size: 13px; color: var(--muted); }
+    .cats .lbl { font-weight: 700; margin-right: 2px; }
+    .cats a { font-size: 12.5px; font-weight: 600; text-decoration: none; color: var(--text); border: 1px solid var(--line); background: var(--surface); border-radius: 6px; padding: 2px 8px; }
+    .cats a:hover { border-color: var(--accent); color: var(--accent); }
+    .cats .sep { width: 10px; }
+    figure.fig { margin: 22px 0; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+    figure.fig img, figure.fig svg { display: block; width: 100%; height: auto; }
+    figure.fig figcaption { font-size: 13.5px; color: var(--muted); padding: 10px 16px; border-top: 1px solid var(--line); }
+    figure.fig figcaption .credit { display: block; font-size: 12px; margin-top: 2px; }
+    .srcfig { display: flex; gap: 12px; align-items: center; background: var(--bg); border: 1px dashed var(--line); border-radius: 12px; padding: 12px 16px; margin: 14px 0; font-size: 14.5px; }
+    .srcfig::before { content: "🖼"; font-size: 20px; }
+    .buzz { display: grid; gap: 10px; margin: 14px 0; }
+    .buzz div { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px; font-size: 15px; }
+    .buzz .who { display: block; font-size: 12.5px; color: var(--muted); margin-top: 4px; }
+    pre { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; overflow-x: auto; font-size: 13.5px; line-height: 1.6; }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  </style>
+  <link rel="stylesheet" href="../assets/article.css?v=20261023i" />
+</head>
+<body>
+  <header class="site">
+    <div class="in">
+      <a class="logo" href="../#insights"><span class="logo-mark">AI</span>AI 비밀 레시피</a>
+      <a class="back" href="../#insights">← 인사이트 목록</a>
+    </div>
+  </header>
+
+  <article>
+    <h1>Claude Code 2.1.337: 스킬을 백그라운드에서 돌리기</h1>
+    <div class="byline"><span><time datetime="2026-12-07T16:15:48+09:00">2026.12.07 16:15 KST</time></span><span>읽는 시간 약 6분</span></div>
+    <div class="cats">
+      <span class="lbl">나라</span>
+      <a href="../#insights/country/미국">미국</a>
+      <span class="sep"></span>
+      <span class="lbl">기업</span>
+      <a href="../#insights/company/Anthropic">Anthropic</a>
+    </div>
+
+    <div class="summary3">
+      <b>3줄 요약</b>
+      <ol>
+        <li>Anthropic의 코딩 도구 Claude Code 2.1.337에서 스킬(skill)을 백그라운드로 실행할 수 있게 됐습니다.</li>
+        <li>대화를 붙잡고 기다리지 않아도 되고, 명령줄(<code>claude -p</code>)이나 SDK로 돌리는 실행은 확인하지 못한 동작이 있으면 종료 코드 1로 알려 줍니다.</li>
+        <li>입문 개발자에게는 "AI에게 맡기고 결과만 확인하는" 작업 방식을 익히기 좋은 변화입니다. 다만 자동으로 돌아가는 만큼 결과를 꼭 확인해야 합니다.</li>
+      </ol>
+    </div>
+    <div class="newsbox"><span class="lbl">다룬 기술</span><span class="what">Claude Code 2.1.337 (백그라운드 스킬 실행)</span><span>근거 글 1개 (공식 변경 기록)</span></div>
+
+    <p class="lead">코딩 에이전트를 쓰다 보면 가장 답답한 순간이 있습니다. 긴 작업을 맡겨 놓고 화면 앞에서 끝나기를 기다리는 시간입니다. 이번 Claude Code 업데이트는 그 기다림을 줄이는 방향으로 나왔습니다. 다만 이 글은 <strong>수집 구간(12월 6일 16:30 ~ 12월 7일 16:00 KST) 밖인 12월 4일 공개된 변경 기록</strong>을 바탕으로 쓴 글이라는 점을 먼저 밝혀 둡니다.</p>
+
+    <nav class="toc">
+      <b>목차</b>
+      <ol>
+        <li><a href="#s1">한눈에 보기</a></li>
+        <li><a href="#s2">어떻게 동작하나요</a></li>
+        <li><a href="#s3">왜 지금 화제인가요</a></li>
+        <li><a href="#s4">관련 나라·기업</a></li>
+        <li><a href="#s5">기존 방식과 무엇이 다른가</a></li>
+        <li><a href="#s6">직접 해 보기</a></li>
+        <li><a href="#s7">주의할 점과 한계</a></li>
+        <li><a href="#s8">정리</a></li>
+        <li><a href="#s9">참고한 글</a></li>
+      </ol>
+    </nav>
+
+    <h2 id="s1"><span class="no">01</span>한눈에 보기</h2>
+    <p>요리에 비유하면 이렇습니다. 전에는 주방장 옆에 서서 요리가 끝날 때까지 지켜봐야 했다면, 이제는 주문을 넣고 다른 일을 하다가 음식이 나왔을 때 와서 확인하는 방식이 생긴 셈입니다. 스킬은 Claude Code에 미리 정해 둔 작업 지침 묶음이라고 생각하면 됩니다. 백그라운드 실행은 그 지침을 대화창 밖에서 돌리는 기능입니다.</p>
+    <figure class="fig">
+      <img src="img/2026-12-07-claude-code-background-1.svg" alt="요청을 보내면 백그라운드 세션에서 실행되고, 나중에 결과를 확인하는 흐름도" />
+      <figcaption>그림 1. 백그라운드 실행의 기본 흐름<span class="credit">출처 글을 바탕으로 다시 그림</span></figcaption>
+    </figure>
+    <div class="callout"><b>용어 풀이</b>
+      스킬: 특정 작업을 어떻게 할지 적어 둔 지침 파일 묶음입니다.<br />
+      백그라운드 세션: 대화창 바깥에서 계속 돌아가는 작업 단위입니다.<br />
+      Remote Control: 내 컴퓨터의 Claude Code 세션을 다른 기기에서 이어 보는 기능입니다.
+    </div>
+
+    <h2 id="s2"><span class="no">02</span>어떻게 동작하나요</h2>
+    <p>변경 기록에 따르면 순서는 다음과 같습니다. 스킬을 Desktop, 클라우드, Remote Control 세션에서 백그라운드로 돌릴 수 있습니다. 스킬 설정에서 <code>background: false</code>로 두면 예전처럼 대화 안에서 직접 실행됩니다. 그다음 작업이 끝나면 결과를 나중에 확인하면 됩니다.</p>
+    <p>두 번째 변화는 자동화된 실행 쪽입니다. <code>claude -p</code> 같은 명령줄 실행이나 SDK 실행에서, 자동 모드가 어떤 동작을 확인하지 못하면 이제 종료 코드 1과 <code>is_error: true</code>로 실패를 알려 줍니다. 조용히 넘어가지 않으니 스크립트가 실패를 알아챌 수 있습니다.</p>
+    <figure class="fig">
+      <img src="img/2026-12-07-claude-code-background-2.svg" alt="자동 모드가 확인하지 못하면 종료 코드 1을 반환하는 흐름도" />
+      <figcaption>그림 2. 자동 모드 확인 실패 시의 처리 흐름<span class="credit">출처 글을 바탕으로 다시 그림</span></figcaption>
+    </figure>
+
+    <h2 id="s3"><span class="no">03</span>왜 지금 화제인가요</h2>
+    <p>이번 변화는 한 번의 큰 발표가 아니라, 2.1.336(12월 3일)과 2.1.337(12월 4일)에 걸쳐 나온 작은 업데이트들 중 하나입니다. 같은 주에 Claude Code 2.1.336은 관리자 콘솔에서 훅과 상태 표시줄을 설정하는 기능을 추가했습니다. 이 흐름을 보면 Claude Code가 개인용 도구에서 팀과 자동화 환경에서 쓰는 도구로 넓어지고 있다는 것을 알 수 있습니다.</p>
+    <p>커뮤니티 반응은 이 글을 쓰는 시점에 확인하지 못했습니다. 그래서 여기서는 반응을 인용하지 않고, 공식 변경 기록에 나온 내용만 정리했습니다.</p>
+
+    <h2 id="s4"><span class="no">04</span>관련 나라·기업</h2>
+    <div class="tbl"><table>
+      <thead><tr><th>구분</th><th>이름</th><th>어떤 관련이 있나</th></tr></thead>
+      <tbody>
+        <tr><td>기업</td><td>Anthropic</td><td>Claude Code를 만들고 업데이트를 공개합니다.</td></tr>
+        <tr><td>나라</td><td>미국</td><td>Anthropic의 본사가 있는 나라입니다.</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2 id="s5"><span class="no">05</span>기존 방식과 무엇이 다른가</h2>
+    <div class="tbl"><table>
+      <thead><tr><th>비교 항목</th><th>기존</th><th>Claude Code 2.1.337</th></tr></thead>
+      <tbody>
+        <tr><td>스킬 실행</td><td>대화 안에서 끝날 때까지 기다림</td><td>백그라운드로 돌리고 나중에 확인 가능</td></tr>
+        <tr><td>자동 실행의 확인 실패</td><td>실패가 드러나지 않을 수 있음</td><td>종료 코드 1과 <code>is_error: true</code>로 알림</td></tr>
+        <tr><td>끄는 방법</td><td>해당 없음</td><td><code>background: false</code>로 대화 안 실행 유지</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2 id="s6"><span class="no">06</span>직접 해 보기</h2>
+    <p>처음에는 Claude Code를 실행해 놓고 간단한 스킬 하나를 백그라운드로 돌려 보세요. 변경 기록에는 플러그인을 Git 주소로 설치하는 명령이 추가됐다고 나와 있습니다. 정확한 사용법은 공식 문서에서 확인하는 것이 안전합니다.</p>
+    <pre><code>/plugin install &lt;git 주소&gt;</code></pre>
+    <p>설치 명령의 자리에 실제 Git 주소를 넣으면 됩니다. 이 글에서는 실행 결과 화면을 확인하지 않았으므로, 세부 옵션은 공식 변경 기록과 문서를 함께 보면서 따라 해 보세요.</p>
+
+    <h2 id="s7"><span class="no">07</span>주의할 점과 한계</h2>
+    <ul>
+      <li>백그라운드에서 돈 작업은 대화 중에 보이지 않으므로, 결과를 꼭 확인해야 합니다. 자동으로 돌아간다고 해서 맞는 결과라는 뜻은 아닙니다.</li>
+      <li>자동화 실행에서 확인 실패가 이제 오류로 드러나지만, 이 동작을 끄려면 <code>CLAUDE_CODE_DISABLE_UNCHECKED_ACTIONS_ERROR=1</code>을 설정할 수 있습니다. 끄면 실패가 다시 숨겨질 수 있으니 신중히 결정하세요.</li>
+      <li>이 글은 수집 구간 밖(12월 4일)의 공식 변경 기록에 기반합니다. 실제 사용 후기와 커뮤니티 반응은 확인하지 못했습니다.</li>
+    </ul>
+
+    <h2 id="s8"><span class="no">08</span>정리</h2>
+    <div class="conclusion">
+      <p>Claude Code의 이번 업데이트는 "기다리는 시간"을 줄이는 방향입니다. 스킬을 백그라운드에서 돌리고, 자동 실행의 실패를 숨기지 않고 알려 주는 변화는 AI 코딩 도구를 실제 작업 흐름에 넣을 때 중요합니다. 입문 개발자라면 작은 스킬 하나를 백그라운드로 돌려 보고 결과를 확인하는 습관부터 들이는 것을 권합니다.</p>
+      <p>다만 자동으로 돌아가는 작업일수록 결과를 확인하는 단계가 빠지면 안 됩니다. 기능이 편해질수록 "무엇을 맡겼고 무엇이 돌아왔는지"를 기록하는 습관이 더 중요해집니다.</p>
+    </div>
+
+    <h2 id="s9"><span class="no">09</span>참고한 글</h2>
+    <ol class="refs">
+      <li><a href="https://code.claude.com/docs/en/changelog">Claude Code 공식 변경 기록 (changelog)</a> <span class="src">code.claude.com · 2.1.337 항목 2026.12.04</span></li>
+      <li><a href="https://www.havoptic.com/r/claude-code-2.1.336/index.md">Claude Code v2.1.336 릴리스 요약</a> <span class="src">havoptic.com · 2026.12.03 (제3자 요약)</span></li>
+    </ol>
+  </article>
+
+  <footer>
+    <span>© 2026 AI 비밀 레시피</span>
+    <a href="../#insights">← 전체 인사이트 보기</a>
+  </footer>
+
+  <script>
+    (function () {
+      try { const t = localStorage.getItem("theme"); if (t) document.documentElement.setAttribute("data-theme", t); } catch (e) {}
+    })();
+  </script>
+  <script src="../assets/article.js?v=20261023g"></script>
+</body>
+</html>

@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Claude가 공개 데이터에서 왜행성 후보 발견… 행성 나인은 아직 | AI 비밀 레시피</title>
+  <meta name="description" content="Anthropic이 공개 천문 데이터에서 왜행성 후보를 찾았다는 보도와 MIT 팀의 독립 확인 내용을 정리했습니다. 후보와 확정의 차이도 짚었습니다." />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <style>
+    :root {
+      --bg: #f7f6f2; --surface: #ffffff; --text: #1b1b1f; --muted: #62626b; --line: #e3e1da;
+      --accent: #2f5bea; --accent-soft: #e8eefe; --pos: #1f8a5b; --pos-soft: #e5f4ec; --neg: #c2412d; --neg-soft: #fbeae6;
+      --radius: 14px;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #111214; --surface: #1a1b1f; --text: #ececf0; --muted: #9a9aa5; --line: #2c2d33;
+        --accent: #7c9cff; --accent-soft: #1f2640; --pos: #4cc38a; --pos-soft: #16291f; --neg: #f0806c; --neg-soft: #2e1b17;
+      }
+    }
+    :root[data-theme="dark"] {
+      --bg: #111214; --surface: #1a1b1f; --text: #ececf0; --muted: #9a9aa5; --line: #2c2d33;
+      --accent: #7c9cff; --accent-soft: #1f2640; --pos: #4cc38a; --pos-soft: #16291f; --neg: #f0806c; --neg-soft: #2e1b17;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; background: var(--bg); color: var(--text);
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      line-height: 1.8; -webkit-font-smoothing: antialiased; word-break: keep-all;
+    }
+    a { color: var(--accent); }
+    header.site { border-bottom: 1px solid var(--line); background: var(--bg); position: sticky; top: 0; z-index: 10; }
+    header.site .in { max-width: 760px; margin: 0 auto; padding: 0 20px; height: 56px; display: flex; align-items: center; justify-content: space-between; }
+    .logo { font-weight: 800; color: var(--text); text-decoration: none; display: flex; gap: 8px; align-items: center; }
+    .logo-mark { width: 24px; height: 24px; border-radius: 7px; background: var(--accent); color: #fff; display: grid; place-items: center; font-size: 12px; }
+    .back { font-size: 14px; color: var(--muted); text-decoration: none; }
+    .back:hover { color: var(--text); }
+
+    article { max-width: 760px; margin: 0 auto; padding: 48px 20px 64px; }
+    h1 { font-size: clamp(28px, 5vw, 40px); line-height: 1.25; letter-spacing: -0.03em; margin: 16px 0 12px; }
+    .byline { color: var(--muted); font-size: 14px; display: flex; gap: 14px; flex-wrap: wrap; }
+    .lead { font-size: 18px; color: var(--muted); margin: 24px 0 8px; }
+
+    .toc { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 22px; margin: 28px 0 8px; }
+    .toc b { font-size: 14px; }
+    .toc ol { margin: 8px 0 0; padding-left: 20px; columns: 2; column-gap: 28px; font-size: 14px; }
+    .toc a { color: var(--text); text-decoration: none; }
+    .toc a:hover { color: var(--accent); }
+    @media (max-width: 560px) { .toc ol { columns: 1; } }
+
+    h2 { font-size: 23px; letter-spacing: -0.02em; margin: 52px 0 14px; padding-top: 8px; scroll-margin-top: 72px; }
+    h2 .no { color: var(--accent); margin-right: 8px; font-variant-numeric: tabular-nums; }
+    h3 { font-size: 17.5px; margin: 28px 0 8px; }
+    p { margin: 0 0 14px; font-size: 16.5px; }
+    ul, ol { padding-left: 22px; }
+    li { margin: 6px 0; font-size: 16px; }
+    strong { font-weight: 700; }
+
+    .callout { background: var(--accent-soft); border-radius: 12px; padding: 16px 18px; margin: 18px 0; font-size: 15.5px; }
+    .callout b { display: block; margin-bottom: 4px; }
+
+    table { width: 100%; border-collapse: collapse; font-size: 14.5px; margin: 12px 0 18px; background: var(--surface); border-radius: 12px; overflow: hidden; border: 1px solid var(--line); }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { font-size: 13px; color: var(--muted); font-weight: 600; background: var(--bg); }
+    tr:last-child td { border-bottom: 0; }
+    .tbl { overflow-x: auto; }
+
+    .timeline { list-style: none; padding: 0; margin: 16px 0; border-left: 2px solid var(--line); }
+    .timeline li { position: relative; padding: 0 0 14px 20px; margin: 0; }
+    .timeline li::before { content: ""; position: absolute; left: -7px; top: 9px; width: 12px; height: 12px; border-radius: 50%; background: var(--accent); }
+    .timeline time { display: block; font-size: 13px; color: var(--muted); font-weight: 600; }
+
+    .actions { display: grid; gap: 12px; margin: 16px 0; }
+    .action { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; }
+    .action h4 { margin: 0 0 4px; font-size: 16px; }
+    .action p { margin: 0; font-size: 15px; color: var(--muted); }
+    .action code { font-size: 13.5px; background: var(--bg); padding: 1px 6px; border-radius: 5px; color: var(--text); }
+
+    .future { border-radius: 12px; padding: 18px 20px; margin: 12px 0; }
+    .future.pos { background: var(--pos-soft); border-left: 4px solid var(--pos); }
+    .future.neg { background: var(--neg-soft); border-left: 4px solid var(--neg); }
+    .future ul { margin: 6px 0 0; }
+
+    .conclusion { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px 24px; }
+    .conclusion p:last-child { margin-bottom: 0; }
+
+    .refs { font-size: 14.5px; }
+    .refs li { word-break: break-all; }
+    .refs .src { color: var(--muted); font-size: 13px; }
+
+    footer { max-width: 760px; margin: 0 auto; padding: 24px 20px 48px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+    footer a { color: var(--muted); }
+    .summary3 { background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 12px; padding: 16px 20px; margin: 24px 0 12px; }
+    .summary3 b { display: block; font-size: 14px; color: var(--accent); margin-bottom: 6px; }
+    .summary3 ol { margin: 0; padding-left: 20px; }
+    .summary3 li { font-size: 16px; margin: 4px 0; }
+    .newsbox { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: baseline; font-size: 14px; color: var(--muted); background: var(--bg); border: 1px dashed var(--line); border-radius: 10px; padding: 10px 14px; margin: 0 0 8px; }
+    .newsbox .lbl { font-weight: 700; color: var(--text); }
+    .newsbox .what { color: var(--text); flex: 1 1 260px; }
+    .related { max-width: 760px; margin: 0 auto; padding: 0 20px 40px; }
+    .related h2 { font-size: 18px; margin: 0 0 12px; }
+    .related-list { display: grid; gap: 10px; }
+    .related-list a { display: block; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; text-decoration: none; color: var(--text); }
+    .related-list a:hover { border-color: var(--accent); }
+    .related-list .r { font-size: 12.5px; color: var(--accent); font-weight: 700; display: block; }
+    .related-list .t { font-size: 15.5px; font-weight: 600; }
+  </style>
+  <link rel="stylesheet" href="../assets/article.css?v=20261023i" />
+
+</head>
+<body>
+  <header class="site">
+    <div class="in">
+      <a class="logo" href="../"><span class="logo-mark">AI</span>AI 비밀 레시피</a>
+      <a class="back" href="../">← 목록으로</a>
+    </div>
+  </header>
+
+<article>
+<h1>Claude가 공개 데이터에서 왜행성 후보 발견… 행성 나인은 아직</h1>
+    <div class="byline"><span><time datetime="2026-12-10T08:22:00+09:00">2026.12.10 08:22 KST</time></span><span>읽는 시간 약 4분</span><span>2026.12 · Anthropic · AI연구</span></div>
+
+    <div class="summary3">
+      <b>핵심 정리</b>
+      <ol>
+        <li>Anthropic이 공개 천문 데이터에서 지름 700~900km 규모의 왜행성 후보를 찾았다고 보도됐습니다. 12월 9일 보도입니다.</li>
+        <li>보도에 따르면 찾는 데 5시간이 채 걸리지 않았고, MIT 연구팀이 같은 천체를 독립적으로 찾았습니다.</li>
+        <li>개발자에게는 AI가 대량의 공개 데이터를 빠르게 훑는 분석 도구가 될 수 있다는 사례이며, 결과는 후보일 뿐 확정이 아닙니다.</li>
+      </ol>
+    </div>
+    <div class="newsbox"><span class="lbl">다룬 뉴스</span><span class="what">Claude가 공개 데이터에서 왜행성 후보 발견… 행성 나인은 아직 미확인</span><span>보도 2026.12.09 (KST 오후 3시 무렵 다이제스트 기준)</span><span><a href="https://www.anthropic.com/research/new-dwarf-planet-hidden-in-public-data">Anthropic 연구 글(제목 기준 언급)</a></span></div>
+    <p class="lead">AI가 찾은 것은 우주의 먼 천체 한 개지만, 방법은 여러분의 데이터 분석 작업과 닮아 있습니다.</p>
+
+<h2 id="s1"><span class="no">01</span>이 이슈는 무엇인가?</h2>
+
+    <p><strong>AI가 망원경 공개 데이터에서 아직 알려지지 않은 천체 후보를 찾아냈습니다.</strong></p>
+    <div class="callout">
+      <b>관련 용어</b>
+      <strong>왜행성(dwarf planet)</strong>은 태양을 도는 천체 가운데 행성보다 작고 궤도 주변을 완전히 치우지 못한 천체입니다. 해왕성 바깥에 있는 천체를 가리키는 경우가 많습니다.
+    </div>
+
+<h2 id="s2"><span class="no">02</span>누가 움직이나?</h2>
+
+    <div class="tbl"><table>
+      <thead><tr><th>구분</th><th>주체</th><th>역할</th></tr></thead>
+      <tbody>
+        <tr><td>분석 주체</td><td><strong>Anthropic</strong></td><td>Claude로 공개 데이터를 탐색한 연구 발표</td></tr>
+        <tr><td>독립 확인</td><td><strong>MIT 연구팀</strong></td><td>같은 천체를 따로 찾아 데이터를 결합</td></tr>
+        <tr><td>가설 대상</td><td><strong>행성 나인</strong></td><td>이번 탐색에서는 발견되지 않음</td></tr>
+      </tbody>
+    </table></div>
+
+<h2 id="s3"><span class="no">03</span>무슨 일이 있었나?</h2>
+
+    <h3>탐색 규모</h3>
+    <p>보도에 따르면 AI는 하늘의 구역마다 최대 2만 5천 개의 궤도 경로를 검사했습니다. 추정 지름은 700~900km이고, 후보를 찾는 데 5시간이 채 걸리지 않았다고 합니다.</p>
+    <h3>독립 확인</h3>
+    <p>MIT 연구팀도 같은 천체를 찾았고, 두 팀의 데이터를 합치자 궤도 추정의 정확도가 약 4배 좋아졌다고 전해졌습니다.</p>
+    <h3>아직 후보</h3>
+    <p>이번 발표는 확정 발견이 아니라 후보입니다. 궤도를 더 관측해야 정식 천체로 인정될 수 있습니다.</p>
+    <ul class="timeline">
+      <li><time>12월 9일</time>Anthropic 연구 발표와 다이제스트 보도</li>
+    </ul>
+    <div class="callout">
+      <b>입문 개발자를 위한 한 줄 요약</b>
+      <strong>사람이 몇 달 걸릴 수 있는 공개 데이터 탐색을 AI가 크게 줄였다는 사례입니다. 다만 최종 판단은 검증 절차를 거쳐야 합니다.</strong>
+    </div>
+
+<h2 id="s4"><span class="no">04</span>개발자가 해볼 것</h2>
+
+    <div class="actions">
+      <div class="action"><h4>1. 공개 데이터 하나 골라 보기</h4><p>공개 데이터셋 하나를 골라 AI에게 이상값 찾기를 맡기고, 사람이 검증하는 흐름을 만들어 보세요.</p></div>
+      <div class="action"><h4>2. 후보와 확정을 구분하는 기록</h4><p>AI가 낸 결과에 확인 상태를 붙이는 표를 만들어 두면 실수를 줄일 수 있습니다.</p></div>
+      <div class="action"><h4>3. 독립 검증 습관</h4><p>같은 결과를 다른 방법이나 다른 데이터로 다시 확인하는 단계를 넣어 보세요.</p></div>
+    </div>
+
+<h2 id="s5"><span class="no">05</span>긍정적인 방향으로 간다면?</h2>
+
+    <div class="future pos"><ul>
+      <li><strong>과학 탐색이 빨라집니다.</strong> 방대한 관측 자료를 AI가 먼저 훑으면 사람은 가설 검증에 집중할 수 있습니다.</li>
+      <li><strong>연구 협업이 늘어납니다.</strong> 서로 다른 팀의 데이터를 합쳐 정확도를 높이는 사례가 나왔습니다.</li>
+      <li><strong>데이터 분석 도구로 응용됩니다.</strong> 이상 탐지나 패턴 찾기가 필요한 여러 분야에 같은 방식이 쓰일 수 있습니다.</li>
+    </ul></div>
+
+<h2 id="s6"><span class="no">06</span>부정적인 방향으로 간다면?</h2>
+
+    <div class="future neg"><ul>
+      <li><strong>그럴듯한 후보가 과장될 수 있습니다.</strong> 후보 단계의 발견이 언론에서 확정처럼 전해지면 혼선이 생깁니다.</li>
+      <li><strong>검증 없이 결과를 믿는 위험이 있습니다.</strong> AI가 빠를수록 확인 단계가 생략되기 쉽습니다.</li>
+      <li><strong>데이터 접근의 불평등이 생길 수 있습니다.</strong> 같은 탐색을 하려면 대규모 연산 자원이 필요할 수 있습니다.</li>
+    </ul></div>
+
+<h2 id="s7"><span class="no">07</span>입문 개발자에게 남는 것은?</h2>
+
+    <div class="conclusion"><p>이번 사례는 AI를 결과를 대신 내리는 도구가 아니라, 사람이 검증할 후보를 빠르게 좁히는 도구로 쓸 때 힘이 난다는 점을 보여 줍니다.</p><p>이번 주에 공개 데이터에서 이상한 값 하나를 찾는 작은 실험을 해 보세요. 찾은 후보와 확인 결과를 나란히 적어 두면 좋은 연습이 됩니다.</p></div>
+
+<h2 id="s8"><span class="no">08</span>참고 자료</h2>
+
+    <ol class="refs">
+      <li><a href="https://www.theneuron.ai/digest/everything-that-happened-in-ai-today-december-9-2026/">Everything That Happened in AI Today, December 9 (The Neuron, 2026.12.09)</a> <span class="src">— 다이제스트에서 발표 날짜와 기본 수치를 확인함</span></li>
+      <li><a href="https://journalarta.com/en/2026/12/09/ai-news-december-9-2026/">AI News December 9, 2026 (Journalarta, 2026.12.09)</a> <span class="src">— 발표 날짜 교차 확인용. 원문 Anthropic 글은 열어 보지 못함</span></li>
+    </ol>
+
+</article>
+
+<section class="related">
+  <h2>오늘의 다른 뉴스</h2>
+  <div class="related-list"><a href="2026-12-10-google-gemini-agent-global.html"><span class="r">오늘의 뉴스 1위</span><span class="t">구글, 기업용 제미나이 에이전트 전 세계 확대</span></a><a href="2026-12-10-canva-cora-agent.html"><span class="r">오늘의 뉴스 3위</span><span class="t">캔바, 창작 에이전트 Cora 공개</span></a></div>
+</section>
+
+  <footer>
+    <span>© 2026 AI 비밀 레시피</span>
+    <a href="../">← 전체 리포트 보기</a>
+  </footer>
+
+  <script>
+    (function () {
+      try { const t = localStorage.getItem("theme"); if (t) document.documentElement.setAttribute("data-theme", t); } catch (e) {}
+    })();
+  </script>
+  <script src="../assets/article.js?v=20261023g"></script>
+</body>
+</html>

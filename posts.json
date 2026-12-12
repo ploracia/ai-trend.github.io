@@ -1,0 +1,455 @@
+[
+  {
+    "date": "2026-12-12",
+    "publishedAt": "2026-12-12T08:20:00+09:00",
+    "newsDate": "2026-12-11",
+    "rank": 1,
+    "title": "앤트로픽, 내부 모델 위험 평가 상향… 자동화 AI 연구 위험 '불확실'",
+    "summary": "앤트로픽이 내부 모델 Model 7의 위험 등급을 올리고 다음 학습 일정을 늦췄다는 보도입니다.",
+    "tags": [
+      "Anthropic",
+      "AI안전",
+      "모델평가"
+    ],
+    "url": "posts/2026-12-12-anthropic-model-7-risk-update.html"
+  },
+  {
+    "date": "2026-12-12",
+    "publishedAt": "2026-12-12T08:20:00+09:00",
+    "newsDate": "2026-12-11",
+    "rank": 2,
+    "title": "엔비디아, 중국 칩 우회 반출 막을 안전장치 발표",
+    "summary": "엔비디아가 소유권 유지와 고객 공개 의무로 AI 칩의 중국 우회 반출을 막겠다고 밝혔다는 보도입니다.",
+    "tags": [
+      "Nvidia",
+      "미중경쟁",
+      "AI칩"
+    ],
+    "url": "posts/2026-12-12-nvidia-chip-diversion-safeguards.html"
+  },
+  {
+    "date": "2026-12-12",
+    "publishedAt": "2026-12-12T08:20:00+09:00",
+    "newsDate": "2026-12-11",
+    "rank": 3,
+    "title": "구글, 음성 인식 모델 Gemini Transcribe 1·Live 1 공개",
+    "summary": "구글이 녹음용 Transcribe 1과 실시간용 Live 1을 공개했다는 보도입니다. 언어 지원과 정확도, 비용을 정리했습니다.",
+    "tags": [
+      "Google",
+      "AI도구"
+    ],
+    "url": "posts/2026-12-12-google-gemini-transcribe.html"
+  },
+  {
+    "date": "2026-12-10",
+    "publishedAt": "2026-12-10T08:22:00+09:00",
+    "newsDate": "2026-12-09",
+    "rank": 1,
+    "title": "구글, 기업용 제미나이 에이전트 전 세계 확대… 오픈AI 모델도 곧 추가",
+    "summary": "구글이 기업용 제미나이 에이전트를 전 세계로 넓혔고, 오픈AI 모델 프리뷰가 다음 주에 시작된다는 보도입니다.",
+    "tags": [
+      "Google",
+      "에이전트",
+      "OpenAI"
+    ],
+    "url": "posts/2026-12-10-google-gemini-agent-global.html"
+  },
+  {
+    "date": "2026-12-10",
+    "publishedAt": "2026-12-10T08:22:00+09:00",
+    "newsDate": "2026-12-09",
+    "rank": 2,
+    "title": "Claude가 공개 데이터에서 왜행성 후보 발견… 행성 나인은 아직",
+    "summary": "Anthropic이 공개 천문 데이터에서 지름 700~900km 규모의 왜행성 후보를 찾았다는 보도입니다. 아직 후보 단계입니다.",
+    "tags": [
+      "Anthropic",
+      "AI연구"
+    ],
+    "url": "posts/2026-12-10-anthropic-dwarf-planet-candidate.html"
+  },
+  {
+    "date": "2026-12-10",
+    "publishedAt": "2026-12-10T08:22:00+09:00",
+    "newsDate": "2026-12-09",
+    "rank": 3,
+    "title": "캔바, 창작 에이전트 Cora 공개… 편집 가능한 프로젝트를 만든다",
+    "summary": "캔바가 디자인 편집기 안에서 프로젝트 전체를 만들고 편집 가능하게 남기는 창작 에이전트 Cora를 공개했습니다.",
+    "tags": [
+      "에이전트",
+      "AI도구"
+    ],
+    "url": "posts/2026-12-10-canva-cora-agent.html"
+  },
+  {
+    "date": "2026-12-04",
+    "publishedAt": "2026-12-04T08:24:00+09:00",
+    "newsDate": "2026-12-03",
+    "rank": 1,
+    "title": "AI가 찾은 암호 취약점… 미국 정부·빅테크 8곳, 양자내성암호 전환 촉구",
+    "summary": "미국 NSA와 CISA가 AI 기업들이 찾은 암호 취약점을 알리고, 빅테크 8곳이 양자내성암호 전환을 서두르자는 공동 성명을 냈습니다. 발표 내용과 개발자가 점검할 항목을 정리했습니다.",
+    "tags": [
+      "보안",
+      "Anthropic",
+      "규제"
+    ],
+    "url": "posts/2026-12-04-us-agencies-post-quantum-warning.html"
+  },
+  {
+    "date": "2026-12-04",
+    "publishedAt": "2026-12-04T08:24:00+09:00",
+    "newsDate": "2026-12-03",
+    "rank": 2,
+    "title": "젠슨 황 엔비디아 CEO, 상원 청문회 출석… 중국 칩 유출 의혹 질의",
+    "summary": "젠슨 황 엔비디아 CEO가 메가스피드 관련 의혹을 두고 상원 은행위원회 청문회에 출석했습니다. 하원 비공개 조사에서 나온 진술 차이와 개발자가 볼 포인트를 정리했습니다.",
+    "tags": [
+      "Nvidia",
+      "AI칩",
+      "규제",
+      "미중경쟁"
+    ],
+    "url": "posts/2026-12-04-nvidia-huang-senate-hearing.html"
+  },
+  {
+    "date": "2026-12-04",
+    "publishedAt": "2026-12-04T08:24:00+09:00",
+    "newsDate": "2026-12-03",
+    "rank": 3,
+    "title": "오픈AI, 개인 비서형 에이전트 Dots를 월 20달러 플러스 요금제로 확대",
+    "summary": "오픈AI가 9월 공개한 에이전트형 개인 비서 Dots를 월 20달러 플러스 요금제 이용자와 유럽·영국·스위스 이용자에게도 열었습니다. 요금제 변화와 개발자가 해볼 일을 정리했습니다.",
+    "tags": [
+      "OpenAI",
+      "에이전트"
+    ],
+    "url": "posts/2026-12-04-openai-dots-plus-expansion.html"
+  },
+  {
+    "date": "2026-12-03",
+    "publishedAt": "2026-12-03T08:17:00+09:00",
+    "newsDate": "2026-12-02",
+    "rank": 1,
+    "title": "구글, 실시간 음성 모델 Gemini 4 Live 공개… 첫 응답 0.39초",
+    "summary": "구글은 12월 2일 음성 대화 모델 Gemini 4 Live와 실시간 통역 모델 Live Translate를 내놓았습니다.",
+    "tags": [
+      "Google",
+      "모델평가"
+    ],
+    "url": "posts/2026-12-03-gemini-4-live-realtime-audio.html"
+  },
+  {
+    "date": "2026-12-03",
+    "publishedAt": "2026-12-03T08:17:00+09:00",
+    "newsDate": "2026-12-02",
+    "rank": 2,
+    "title": "제프 딘의 새 스타트업 Discovery Loop, 시드 투자 12억 달러 유치",
+    "summary": "제프 딘이 구글 출신 연구자들과 함께 세운 Discovery Loop가 시드 라운드로 12억 달러를 유치했습니다.",
+    "tags": [
+      "투자",
+      "Google"
+    ],
+    "url": "posts/2026-12-03-discovery-loop-1-2b-seed.html"
+  },
+  {
+    "date": "2026-12-03",
+    "publishedAt": "2026-12-03T08:17:00+09:00",
+    "newsDate": "2026-12-02",
+    "rank": 3,
+    "title": "아마존, 오픈 웨이트 모델 Ergo 공개… 1.1조 파라미터 MoE",
+    "summary": "아마존은 12월 2일 Nova 계열을 잇는 Ergo-1.0을 공개했고, 모델 가중치를 허깅페이스에 올렸습니다.",
+    "tags": [
+      "오픈소스",
+      "모델평가"
+    ],
+    "url": "posts/2026-12-03-amazon-ergo-open-weights.html"
+  },
+  {
+    "date": "2026-12-01",
+    "publishedAt": "2026-12-01T08:23:42+09:00",
+    "newsDate": "2026-11-30",
+    "rank": 1,
+    "title": "엔비디아, 해외 네오클라우드에 GPU 위치 검증 도구 Fleet Intelligence 요구",
+    "summary": "미국 밖 GPU 클라우드 사업자는 칩의 위치와 신원을 검증하는 도구를 써야 하며, 개발자는 이 조건을 서비스 지속성 기준으로 볼 필요가 있습니다.",
+    "tags": [
+      "Nvidia",
+      "AI칩",
+      "규제",
+      "미중경쟁"
+    ],
+    "url": "posts/2026-12-01-nvidia-fleet-intelligence-export-compliance.html"
+  },
+  {
+    "date": "2026-12-01",
+    "publishedAt": "2026-12-01T08:23:42+09:00",
+    "newsDate": "2026-11-30",
+    "rank": 2,
+    "title": "커서, 'Grok Build' 데스크톱 앱으로 개명… 12월 7일부터 @Build 멘션",
+    "summary": "커서가 Grok Build로 이름을 바꾸고 12월 7일부터 멘션을 @Build로 씁니다. 팀 연동 설정을 미리 바꿔 두는 것이 좋습니다.",
+    "tags": [
+      "에이전트",
+      "SpaceX",
+      "인프라"
+    ],
+    "url": "posts/2026-12-01-grok-build-cursor-rename.html"
+  },
+  {
+    "date": "2026-11-28",
+    "publishedAt": "2026-11-28T08:18:03+09:00",
+    "newsDate": "2026-11-27",
+    "rank": 1,
+    "title": "엔비디아 칩 판매사, 해외 GPU 클라우드에 중국 고객 배제 압박",
+    "summary": "미국 규칙 발효 이후 해외 GPU 클라우드를 쓸 때는 고객 구성과 법적 경계를 함께 봐야 합니다.",
+    "tags": [
+      "Nvidia",
+      "AI칩",
+      "규제",
+      "미중경쟁"
+    ],
+    "url": "posts/2026-11-28-nvidia-neocloud-china-customers.html"
+  },
+  {
+    "date": "2026-11-28",
+    "publishedAt": "2026-11-28T08:18:03+09:00",
+    "newsDate": "2026-11-27",
+    "rank": 2,
+    "title": "OpenAI, 애플에 영업비밀 탈취와 공급사 압박 혐의로 맞소송",
+    "summary": "AI 기업과 기기 기업의 경쟁이 제품 발표가 아니라 법정 다툼으로 옮겨 갔습니다.",
+    "tags": [
+      "OpenAI",
+      "Apple",
+      "보안"
+    ],
+    "url": "posts/2026-11-28-openai-countersues-apple-trade-secrets.html"
+  },
+  {
+    "date": "2026-11-28",
+    "publishedAt": "2026-11-28T08:18:03+09:00",
+    "newsDate": "2026-11-26",
+    "rank": 3,
+    "title": "캐나다, AI 컴퓨팅 접근 기금 7억 달러 증액… 총 10억 달러로",
+    "summary": "공공 자금으로 AI 연산 자원을 나눠 주는 정책이 확대되고 있으며, 첫 공모는 보건·생명과학 분야입니다.",
+    "tags": [
+      "투자",
+      "AI주권",
+      "공공부문"
+    ],
+    "url": "posts/2026-11-28-canada-ai-compute-access-fund-expansion.html"
+  },
+  {
+    "date": "2026-11-27",
+    "publishedAt": "2026-11-27T08:24:06+09:00",
+    "newsDate": "2026-11-25",
+    "rank": 1,
+    "title": "Anthropic, Messages API를 Rust로 옮겨 CPU 사용량 70% 줄여",
+    "summary": "Anthropic 엔지니어링 글에 따르면 Messages API를 Python에서 Rust로 옮기며 요청당 CPU 사용량을 약 70% 줄였습니다.",
+    "tags": [
+      "Anthropic",
+      "인프라",
+      "모델평가"
+    ],
+    "url": "posts/2026-11-27-anthropic-messages-api-rust.html"
+  },
+  {
+    "date": "2026-11-27",
+    "publishedAt": "2026-11-27T08:24:06+09:00",
+    "newsDate": "2026-11-26",
+    "rank": 2,
+    "title": "ChatGPT, 채팅과 작업 사용량을 한 계정 한도로 합친다",
+    "summary": "TechCrunch에 따르면 ChatGPT의 채팅과 작업이 하나의 사용량 미터를 공유하는 방식이 Pro 구독자 소수에게 시험 적용됐습니다.",
+    "tags": [
+      "OpenAI",
+      "에이전트"
+    ],
+    "url": "posts/2026-11-27-chatgpt-unified-usage-meter.html"
+  },
+  {
+    "date": "2026-11-26",
+    "publishedAt": "2026-11-26T08:22:00+09:00",
+    "newsDate": "2026-11-25",
+    "rank": 1,
+    "title": "Claude 아티팩트, 데스크톱 앱으로 설치하는 베타 기능 등장",
+    "summary": "MacRumors 보도에 따르면 Claude 아티팩트를 Mac·Windows 앱으로 설치하는 베타 기능이 나왔습니다. 기본·앱·전체 컴퓨터 접근의 권한 수준을 고릅니다.",
+    "tags": [
+      "Anthropic",
+      "에이전트",
+      "보안"
+    ],
+    "url": "posts/2026-11-26-claude-artifacts-desktop-apps.html"
+  },
+  {
+    "date": "2026-11-26",
+    "publishedAt": "2026-11-26T08:22:00+09:00",
+    "newsDate": "2026-11-26",
+    "rank": 2,
+    "title": "AI 책임보험·개발자 면허제 논의… 정부 회의서 제안",
+    "summary": "이데일리 보도에 따르면 과기정통부 AI 미래전략 회의에서 AI 책임보험과 연구개발자 면허제 제안이 나왔습니다. 정부 확정 정책은 아닙니다.",
+    "tags": [
+      "규제",
+      "AI안전"
+    ],
+    "url": "posts/2026-11-26-korea-ai-liability-insurance.html"
+  },
+  {
+    "date": "2026-11-23",
+    "publishedAt": "2026-11-23T08:22:00+09:00",
+    "newsDate": "2026-11-22",
+    "rank": 1,
+    "title": "OpenRouter, 프롬프트 노출 조사 뒤 추론 공급자 3곳 제외",
+    "summary": "OpenRouter가 프롬프트 노출 조사 결과에 따라 추론 공급자 3곳을 제외하고, 125개 엔드포인트의 데이터 보관 없음(ZDR) 자격을 해제했다는 보도입니다.",
+    "tags": [
+      "보안",
+      "공급망보안",
+      "개인정보"
+    ],
+    "url": "posts/2026-11-23-openrouter-provider-prompt-exposure.html"
+  },
+  {
+    "date": "2026-11-23",
+    "publishedAt": "2026-11-23T08:22:00+09:00",
+    "newsDate": "2026-11-22",
+    "rank": 2,
+    "title": "교육부 장관 사임… AI 부정행위 사태로 대입 시험 논란 확산",
+    "summary": "보도에 따르면 한국 교육부 장관이 대학 입시 시험에서 AI를 활용한 부정행위 사태가 커지자 11월 22일 사임했습니다.",
+    "tags": [
+      "교육",
+      "규제"
+    ],
+    "url": "posts/2026-11-23-korea-education-minister-ai-cheating.html"
+  },
+  {
+    "date": "2026-11-23",
+    "publishedAt": "2026-11-23T08:22:00+09:00",
+    "newsDate": "2026-11-22",
+    "rank": 3,
+    "title": "Sarvam, 1050억 파라미터 오픈웨이트 모델 공개… 워크스테이션 GPU 실행 목표",
+    "summary": "Sarvam이 1050억 파라미터급 오픈웨이트 모델 체크포인트를 공개했고, 4비트 버전은 워크스테이션 GPU 한 대에서 돌리는 것을 목표로 했다는 보도입니다.",
+    "tags": [
+      "오픈소스",
+      "인프라"
+    ],
+    "url": "posts/2026-11-23-sarvam-105b-open-weight.html"
+  },
+  {
+    "date": "2026-11-22",
+    "publishedAt": "2026-11-22T08:24:00+09:00",
+    "newsDate": "2026-11-19",
+    "rank": 1,
+    "title": "Anthropic 상장 첫날 급등 뒤 반락… AI·반도체주 동반 하락",
+    "summary": "보도에 따르면 Anthropic이 11월 19일 나스닥에서 첫 거래 후 상승분 대부분을 반납했고, AMD와 엔비디아 등 AI·반도체주가 함께 밀렸습니다. 공모가 83달러 대비 장중 등락이 컸습니다.",
+    "tags": [
+      "Anthropic",
+      "IPO",
+      "투자"
+    ],
+    "url": "posts/2026-11-22-anthropic-debut-ai-stocks-selloff.html"
+  },
+  {
+    "date": "2026-11-16",
+    "publishedAt": "2026-11-16T08:21:16+09:00",
+    "newsDate": "2026-11-15",
+    "rank": 1,
+    "title": "베선트 장관, 엔비디아에 외부 CEO 검토와 중국 칩 판매 10일 내 해명 요구",
+    "summary": "보도에 따르면 베선트 미국 재무장관이 엔비디아 이사회에 외부 CEO 검토와 중국 칩 판매 해명을 요구했습니다. 여러 매체가 같은 날 보도했습니다.",
+    "tags": [
+      "Nvidia",
+      "AI칩",
+      "규제"
+    ],
+    "url": "posts/2026-11-16-nvidia-bessent-ceo-china-sales.html"
+  },
+  {
+    "date": "2026-11-15",
+    "publishedAt": "2026-11-15T08:21:22+09:00",
+    "newsDate": "2026-11-14",
+    "rank": 1,
+    "title": "Cursor, 유출된 Fireworks 키로 악성 Claude Code 확장 배포… 최대 5,000명 영향",
+    "summary": "보도에 따르면 Cursor의 확장 마켓플레이스에 탈취된 자격증명으로 변조된 Claude Code 확장이 약 11시간 올라갔습니다. 키 교체와 점검이 필요합니다.",
+    "tags": [
+      "보안",
+      "공급망보안",
+      "에이전트"
+    ],
+    "url": "posts/2026-11-15-cursor-fireworks-key-leak.html"
+  },
+  {
+    "date": "2026-11-13",
+    "publishedAt": "2026-11-13T08:23:31+09:00",
+    "newsDate": "2026-11-13",
+    "rank": 1,
+    "title": "Anthropic, 기업공개 일정 확정… 11월 19일 나스닥에서 'ANT'로 거래 시작",
+    "summary": "Anthropic이 공모가 범위 70~78달러와 상장 일정을 발표했습니다. 가격 결정은 11월 18일, 거래 시작은 11월 19일로 예정됐고 Nvidia, Google, Microsoft 등 7개 기업이 약 260억 달러 규모 투자를 약속했다고 보도됐습니다.",
+    "tags": [
+      "Anthropic",
+      "IPO",
+      "투자"
+    ],
+    "url": "posts/2026-11-13-anthropic-ipo-schedule.html"
+  },
+  {
+    "date": "2026-11-13",
+    "publishedAt": "2026-11-13T08:23:31+09:00",
+    "newsDate": "2026-11-11",
+    "rank": 2,
+    "title": "OpenAI, 3분기 매출 약 100억 달러… 매출은 50% 늘었지만 영업손실은 여전히 커",
+    "summary": "보도에 따르면 OpenAI의 3분기 매출은 약 100억 달러로 전 분기보다 약 50% 늘었습니다. 같은 기간 영업손실은 약 110억 달러로 매출 증가폭보다 컸다고 전해졌습니다.",
+    "tags": [
+      "OpenAI",
+      "투자"
+    ],
+    "url": "posts/2026-11-13-openai-q3-revenue.html"
+  },
+  {
+    "date": "2026-11-13",
+    "publishedAt": "2026-11-13T08:23:31+09:00",
+    "newsDate": "2026-11-12",
+    "rank": 3,
+    "title": "Anthropic, 지원 국가 밖 사용 제한 시행… 신분 확인 절차 도입",
+    "summary": "TokenPost에 따르면 Anthropic의 지역 제한 규정이 11월 12일부터 시행됐습니다. 신원 확인 절차가 도입됐고, OpenAI도 제3자 플랫폼의 GPT 직접 접근에 승인 제도를 11월 20일부터 적용한다고 알렸습니다.",
+    "tags": [
+      "Anthropic",
+      "OpenAI",
+      "규제"
+    ],
+    "url": "posts/2026-11-13-anthropic-regional-access-rules.html"
+  },
+  {
+    "date": "2026-11-12",
+    "publishedAt": "2026-11-12T08:22:45+09:00",
+    "newsDate": "2026-11-11",
+    "rank": 1,
+    "title": "Google, 제미나이 4 Carbon 일반 공개… 할인가 적용 중",
+    "summary": "여러 매체에 따르면 Google이 Gemini 4 Carbon을 API, Google Cloud, AI Ultra 구독자에게 정식 공개했습니다. 발표 시점은 미국 서부 시간 11월 10일 오전 8시로 전해졌습니다.",
+    "tags": [
+      "Google",
+      "모델평가",
+      "에이전트"
+    ],
+    "url": "posts/2026-11-12-google-gemini-4-carbon.html"
+  },
+  {
+    "date": "2026-11-12",
+    "publishedAt": "2026-11-12T08:22:45+09:00",
+    "newsDate": "2026-11-10",
+    "rank": 2,
+    "title": "뉴욕주 AI 안전법 RAISE Act 시행… 대형 AI 개발사에 등록·사고 보고 의무",
+    "summary": "여러 매체에 따르면 뉴욕주의 AI 안전법 RAISE Act가 효력을 얻었고, 대형 프런티어 AI 개발사를 위한 등록 포털이 11월 10일 열렸습니다.",
+    "tags": [
+      "규제",
+      "AI안전",
+      "Anthropic"
+    ],
+    "url": "posts/2026-11-12-ny-raise-act-frontier-ai.html"
+  },
+  {
+    "date": "2026-11-12",
+    "publishedAt": "2026-11-12T08:22:45+09:00",
+    "newsDate": "2026-11-10",
+    "rank": 3,
+    "title": "DeepMind의 AlphaProof Code, AI가 쓴 증명으로 Signal 암호 코드 일부 검증",
+    "summary": "여러 매체에 따르면 Google DeepMind의 AlphaProof Code가 Gemini Carbon 에이전트를 써서 만든 Lean 증명 약 600만 줄로 Signal 암호 라이브러리의 일부 보안 성질을 검증했습니다.",
+    "tags": [
+      "보안",
+      "Google",
+      "에이전트"
+    ],
+    "url": "posts/2026-11-12-deepmind-alphaproof-code.html"
+  }
+]

@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>엔비디아, 중국 칩 우회 반출 막을 안전장치 발표 | AI 비밀 레시피</title>
+  <meta name="description" content="엔비디아가 AI 칩의 중국 우회 반출을 막기 위해 소유권 유지와 고객 공개 의무를 내놨다는 보도를 정리했습니다. 개발자가 알아 둘 점을 함께 적었습니다." />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <style>
+    :root {
+      --bg: #f7f6f2; --surface: #ffffff; --text: #1b1b1f; --muted: #62626b; --line: #e3e1da;
+      --accent: #2f5bea; --accent-soft: #e8eefe; --pos: #1f8a5b; --pos-soft: #e5f4ec; --neg: #c2412d; --neg-soft: #fbeae6;
+      --radius: 14px;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #111214; --surface: #1a1b1f; --text: #ececf0; --muted: #9a9aa5; --line: #2c2d33;
+        --accent: #7c9cff; --accent-soft: #1f2640; --pos: #4cc38a; --pos-soft: #16291f; --neg: #f0806c; --neg-soft: #2e1b17;
+      }
+    }
+    :root[data-theme="dark"] {
+      --bg: #111214; --surface: #1a1b1f; --text: #ececf0; --muted: #9a9aa5; --line: #2c2d33;
+      --accent: #7c9cff; --accent-soft: #1f2640; --pos: #4cc38a; --pos-soft: #16291f; --neg: #f0806c; --neg-soft: #2e1b17;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; background: var(--bg); color: var(--text);
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      line-height: 1.8; -webkit-font-smoothing: antialiased; word-break: keep-all;
+    }
+    a { color: var(--accent); }
+    header.site { border-bottom: 1px solid var(--line); background: var(--bg); position: sticky; top: 0; z-index: 10; }
+    header.site .in { max-width: 760px; margin: 0 auto; padding: 0 20px; height: 56px; display: flex; align-items: center; justify-content: space-between; }
+    .logo { font-weight: 800; color: var(--text); text-decoration: none; display: flex; gap: 8px; align-items: center; }
+    .logo-mark { width: 24px; height: 24px; border-radius: 7px; background: var(--accent); color: #fff; display: grid; place-items: center; font-size: 12px; }
+    .back { font-size: 14px; color: var(--muted); text-decoration: none; }
+    .back:hover { color: var(--text); }
+
+    article { max-width: 760px; margin: 0 auto; padding: 48px 20px 64px; }
+    h1 { font-size: clamp(28px, 5vw, 40px); line-height: 1.25; letter-spacing: -0.03em; margin: 16px 0 12px; }
+    .byline { color: var(--muted); font-size: 14px; display: flex; gap: 14px; flex-wrap: wrap; }
+    .lead { font-size: 18px; color: var(--muted); margin: 24px 0 8px; }
+
+    .toc { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 22px; margin: 28px 0 8px; }
+    .toc b { font-size: 14px; }
+    .toc ol { margin: 8px 0 0; padding-left: 20px; columns: 2; column-gap: 28px; font-size: 14px; }
+    .toc a { color: var(--text); text-decoration: none; }
+    .toc a:hover { color: var(--accent); }
+    @media (max-width: 560px) { .toc ol { columns: 1; } }
+
+    h2 { font-size: 23px; letter-spacing: -0.02em; margin: 52px 0 14px; padding-top: 8px; scroll-margin-top: 72px; }
+    h2 .no { color: var(--accent); margin-right: 8px; font-variant-numeric: tabular-nums; }
+    h3 { font-size: 17.5px; margin: 28px 0 8px; }
+    p { margin: 0 0 14px; font-size: 16.5px; }
+    ul, ol { padding-left: 22px; }
+    li { margin: 6px 0; font-size: 16px; }
+    strong { font-weight: 700; }
+
+    .callout { background: var(--accent-soft); border-radius: 12px; padding: 16px 18px; margin: 18px 0; font-size: 15.5px; }
+    .callout b { display: block; margin-bottom: 4px; }
+
+    table { width: 100%; border-collapse: collapse; font-size: 14.5px; margin: 12px 0 18px; background: var(--surface); border-radius: 12px; overflow: hidden; border: 1px solid var(--line); }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { font-size: 13px; color: var(--muted); font-weight: 600; background: var(--bg); }
+    tr:last-child td { border-bottom: 0; }
+    .tbl { overflow-x: auto; }
+
+    .timeline { list-style: none; padding: 0; margin: 16px 0; border-left: 2px solid var(--line); }
+    .timeline li { position: relative; padding: 0 0 14px 20px; margin: 0; }
+    .timeline li::before { content: ""; position: absolute; left: -7px; top: 9px; width: 12px; height: 12px; border-radius: 50%; background: var(--accent); }
+    .timeline time { display: block; font-size: 13px; color: var(--muted); font-weight: 600; }
+
+    .actions { display: grid; gap: 12px; margin: 16px 0; }
+    .action { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; }
+    .action h4 { margin: 0 0 4px; font-size: 16px; }
+    .action p { margin: 0; font-size: 15px; color: var(--muted); }
+    .action code { font-size: 13.5px; background: var(--bg); padding: 1px 6px; border-radius: 5px; color: var(--text); }
+
+    .future { border-radius: 12px; padding: 18px 20px; margin: 12px 0; }
+    .future.pos { background: var(--pos-soft); border-left: 4px solid var(--pos); }
+    .future.neg { background: var(--neg-soft); border-left: 4px solid var(--neg); }
+    .future ul { margin: 6px 0 0; }
+
+    .conclusion { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px 24px; }
+    .conclusion p:last-child { margin-bottom: 0; }
+
+    .refs { font-size: 14.5px; }
+    .refs li { word-break: break-all; }
+    .refs .src { color: var(--muted); font-size: 13px; }
+
+    footer { max-width: 760px; margin: 0 auto; padding: 24px 20px 48px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+    footer a { color: var(--muted); }
+    .summary3 { background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 12px; padding: 16px 20px; margin: 24px 0 12px; }
+    .summary3 b { display: block; font-size: 14px; color: var(--accent); margin-bottom: 6px; }
+    .summary3 ol { margin: 0; padding-left: 20px; }
+    .summary3 li { font-size: 16px; margin: 4px 0; }
+    .newsbox { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: baseline; font-size: 14px; color: var(--muted); background: var(--bg); border: 1px dashed var(--line); border-radius: 10px; padding: 10px 14px; margin: 0 0 8px; }
+    .newsbox .lbl { font-weight: 700; color: var(--text); }
+    .newsbox .what { color: var(--text); flex: 1 1 260px; }
+    .related { max-width: 760px; margin: 0 auto; padding: 0 20px 40px; }
+    .related h2 { font-size: 18px; margin: 0 0 12px; }
+    .related-list { display: grid; gap: 10px; }
+    .related-list a { display: block; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; text-decoration: none; color: var(--text); }
+    .related-list a:hover { border-color: var(--accent); }
+    .related-list .r { font-size: 12.5px; color: var(--accent); font-weight: 700; display: block; }
+    .related-list .t { font-size: 15.5px; font-weight: 600; }
+  </style>
+  <link rel="stylesheet" href="../assets/article.css?v=20261023i" />
+
+</head>
+<body>
+  <header class="site">
+    <div class="in">
+      <a class="logo" href="../"><span class="logo-mark">AI</span>AI 비밀 레시피</a>
+      <a class="back" href="../">← 목록으로</a>
+    </div>
+  </header>
+
+<article>
+<h1>엔비디아, 중국 칩 우회 반출 막을 안전장치 발표</h1>
+    <div class="byline"><span><time datetime="2026-12-12T08:20:00+09:00">2026.12.12 08:20 KST</time></span><span>읽는 시간 약 5분</span><span>#Nvidia #미중경쟁 #AI칩</span></div>
+
+    <div class="summary3">
+      <b>핵심 정리</b>
+      <ol>
+        <li>젠슨 황 엔비디아 CEO가 의회 청문회 이후 칩이 중국으로 우회 반출되는 것을 막을 새 안전장치를 발표했다고 보도됐습니다.</li>
+        <li>보도에 따르면 엔비디아는 시스템 전체의 소유권을 사용 기간 동안 유지하고, 지역 클라우드 사업자는 최종 사용자를 밝히고 필요한 미국 허가를 받아야 합니다.</li>
+        <li>개발자에게는 GPU 자원을 빌려 쓰는 클라우드의 조건이 수출 규제에 따라 바뀔 수 있다는 점을 보여 줍니다.</li>
+      </ol>
+    </div>
+    <div class="newsbox"><span class="lbl">다룬 뉴스</span><span class="what">엔비디아 젠슨 황, 중국 칩 우회 반출 막을 안전장치 발표</span><span>보도 2026.12.11</span><span><a href="https://www.aljazeera.com/economy/2026/12/11/nvidias-huang-announces-new-safeguards-to-prevent-chip-transfers-to-china">Al Jazeera</a></span></div>
+    <p class="lead">AI 칩을 누가 어디서 쓰는지 추적하는 책임이 칩 회사와 클라우드 사업자에게 넘어가고 있습니다.</p>
+
+<h2 id="s1"><span class="no">01</span>이 이슈는 무엇인가?</h2>
+
+    <p><strong>엔비디아가 고성능 AI 칩이 제재 대상 지역으로 흘러 들어가는 것을 막기 위한 장치를 내놨습니다.</strong></p>
+    <div class="callout">
+      <b>관련 용어</b>
+      <strong>리전(지역) 클라우드 사업자</strong>는 자체 데이터센터의 GPU를 여러 고객에게 빌려주는 회사입니다. 칩을 직접 사지 않아도 GPU를 쓸 수 있어 이 경로가 규제 우회에 쓰인다는 지적이 있습니다.
+    </div>
+
+<h2 id="s2"><span class="no">02</span>누가 움직이나?</h2>
+
+    <div class="tbl"><table>
+      <thead><tr><th>구분</th><th>주체</th><th>역할</th></tr></thead>
+      <tbody>
+        <tr><td>안전장치 발표</td><td><strong>엔비디아</strong></td><td>젠슨 황 CEO가 새 조건을 발표</td></tr>
+        <tr><td>클라우드 사업자</td><td><strong>지역 클라우드 업체</strong></td><td>최종 사용자 공개와 미국 허가 확보 의무</td></tr>
+        <tr><td>의회</td><td><strong>미 상·하원</strong></td><td>청문회에서 칩 반출 문제를 질의</td></tr>
+        <tr><td>수사</td><td><strong>미 법무부</strong></td><td>우회 반출과 관련된 기소 내용이 공개됨(보도 기준)</td></tr>
+      </tbody>
+    </table></div>
+
+<h2 id="s3"><span class="no">03</span>무슨 일이 있었나?</h2>
+
+    <h3>소유권 유지와 고객 공개</h3>
+    <p>보도에 따르면 엔비디아는 시스템 전체를 사용 기간 내내 직접 소유하는 방식을 밝혔습니다. 지역 클라우드 사업자는 실제 사용자를 공개하고 필요한 허가를 받아야 합니다. 이 변경은 최신 Vera Rubin 시스템에 즉시 적용된다고 합니다.</p>
+    <h3>청문회 압박</h3>
+    <p>이번 발표는 젠슨 황 CEO가 의회에서 질의를 받은 직후 나왔습니다. 보도에서는 이번이 일주일 남짓한 기간에 세 번째 의회 질의였다고 전했습니다.</p>
+    <ul class="timeline">
+      <li><time>12월 초</time>의회 청문회와 칩 반출 의혹 질의 이어짐</li>
+      <li><time>12월 11일</time>엔비디아가 새 안전장치 발표, Al Jazeera 등이 보도</li>
+    </ul>
+    <div class="callout">
+      <b>입문 개발자를 위한 한 줄 요약</b>
+      <strong>GPU를 빌려 쓰는 서비스도 규제 대상이 될 수 있으니 사용 조건을 미리 확인해야 합니다.</strong>
+    </div>
+
+<h2 id="s4"><span class="no">04</span>개발자가 해볼 것</h2>
+
+    <div class="actions">
+      <div class="action"><h4>1. 클라우드 이용 약관 읽기</h4><p>GPU 인스턴스를 빌릴 때 지역 제한과 최종 사용자 확인 조건이 있는지 확인하세요.</p></div>
+      <div class="action"><h4>2. 리전 선택 기록</h4><p>프로젝트 데이터와 모델이 어느 나라 데이터센터에서 돌아가는지 문서로 남겨 두세요.</p></div>
+      <div class="action"><h4>3. 오픈 모델 대안 검토</h4><p>특정 GPU 공급에 묶이지 않도록 여러 하드웨어에서 돌아가는 방식도 함께 검토해 보세요.</p></div>
+    </div>
+
+<h2 id="s5"><span class="no">05</span>긍정적인 방향으로 간다면?</h2>
+
+    <div class="future pos"><ul>
+      <li><strong>추적이 투명해집니다.</strong> 최종 사용자를 밝히는 절차가 생기면 불법 우회를 줄일 수 있습니다.</li>
+      <li><strong>기준이 명확해집니다.</strong> 사업자가 지켜야 할 조건이 정해지면 개발자도 사업자를 고르기 쉬워집니다.</li>
+      <li><strong>책임 소재가 분명해집니다.</strong> 칩 소유권을 회사가 가지면 사용 후 관리가 더 체계화될 수 있습니다.</li>
+    </ul></div>
+
+<h2 id="s6"><span class="no">06</span>부정적인 방향으로 간다면?</h2>
+
+    <div class="future neg"><ul>
+      <li><strong>정상적인 소규모 사용자가 불편을 겪을 수 있습니다.</strong> 서류 요구가 늘면 작은 팀은 GPU 대여가 어려워질 수 있습니다.</li>
+      <li><strong>지역 간 격차가 커질 수 있습니다.</strong> 규제가 강한 지역의 개발자는 같은 자원을 쓰기 더 어려워집니다.</li>
+      <li><strong>보도 내용은 발표 중심입니다.</strong> 실제 시행 방식과 세부 조건은 엔비디아 공식 자료로 확인해야 합니다.</li>
+    </ul></div>
+
+<h2 id="s7"><span class="no">07</span>입문 개발자에게 남는 것은?</h2>
+
+    <div class="conclusion"><p>이번 발표는 AI 칩이 단순한 부품이 아니라 수출 통제의 대상이 되었음을 다시 보여 줍니다. 모델을 돌리는 자원이 어디에 있는지가 프로젝트의 조건이 되는 시대입니다.</p><p>이번 주에 쓰는 GPU 서비스의 지역 조건과 약관을 한 번 확인해 두세요. 나중에 자원을 옮겨야 할 때 큰 도움이 됩니다.</p></div>
+
+<h2 id="s8"><span class="no">08</span>참고 자료</h2>
+
+    <ol class="refs">
+      <li><a href="https://www.aljazeera.com/economy/2026/12/11/nvidias-huang-announces-new-safeguards-to-prevent-chip-transfers-to-china">Nvidia's Huang announces new safeguards to prevent chip transfers to China (Al Jazeera, 2026.12.11)</a> <span class="src">— 기사 본문을 읽어 소유권, 고객 공개, 적용 시점 내용을 확인함. 엔비디아 공식 발표문은 열어 보지 못함</span></li>
+    </ol>
+</article>
+
+<section class="related">
+  <h2>오늘의 다른 뉴스</h2>
+  <div class="related-list"><a href="2026-12-12-anthropic-model-7-risk-update.html"><span class="r">오늘의 뉴스 1위</span><span class="t">앤트로픽, 내부 모델 위험 평가 상향… 자동화 AI 연구 위험 '불확실'</span></a><a href="2026-12-12-google-gemini-transcribe.html"><span class="r">오늘의 뉴스 3위</span><span class="t">구글, 음성 인식 모델 Gemini Transcribe 1·Live 1 공개</span></a></div>
+</section>
+
+  <footer>
+    <span>© 2026 AI 비밀 레시피</span>
+    <a href="../">← 전체 리포트 보기</a>
+  </footer>
+
+  <script>
+    (function () {
+      try { const t = localStorage.getItem("theme"); if (t) document.documentElement.setAttribute("data-theme", t); } catch (e) {}
+    })();
+  </script>
+  <script src="../assets/article.js?v=20261023g"></script>
+</body>
+</html>

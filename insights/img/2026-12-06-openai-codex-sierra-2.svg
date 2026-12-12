@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 240" role="img" aria-label="계획부터 사람 리뷰까지의 작업 흐름도">
+  <style>
+    text { font-family: Pretendard, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; }
+    .h { font-size: 14.5px; font-weight: 700; fill: #1b1b1f; }
+    .s { font-size: 12.5px; fill: #3d3d46; }
+    .n { font-size: 13px; font-weight: 700; fill: #ffffff; }
+    .line { stroke: #62626b; stroke-width: 2; fill: none; marker-end: url(#arr2); }
+  </style>
+  <defs>
+    <marker id="arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#62626b"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="720" height="240" fill="#f4f6fb" rx="14"/>
+
+  <!-- 1 계획 -->
+  <rect x="20" y="50" width="130" height="120" rx="12" fill="#e8eefe" stroke="#2f5bea"/>
+  <circle cx="40" cy="72" r="11" fill="#2f5bea"/><text x="40" y="77" text-anchor="middle" class="n">1</text>
+  <text x="85" y="78" text-anchor="middle" class="h">계획</text>
+  <text x="85" y="100" text-anchor="middle" class="s">구조도 그리기</text>
+  <text x="85" y="117" text-anchor="middle" class="s">수백 단계 나누기</text>
+
+  <!-- 2 승인 -->
+  <rect x="180" y="50" width="130" height="120" rx="12" fill="#fbf1e6" stroke="#b8802b"/>
+  <circle cx="200" cy="72" r="11" fill="#b8802b"/><text x="200" y="77" text-anchor="middle" class="n">2</text>
+  <text x="245" y="78" text-anchor="middle" class="h">사람 승인</text>
+  <text x="245" y="100" text-anchor="middle" class="s">계획을 검토하고</text>
+  <text x="245" y="117" text-anchor="middle" class="s">그대로 진행 결정</text>
+
+  <!-- 3 병렬 구현 -->
+  <rect x="340" y="50" width="130" height="120" rx="12" fill="#f1ecfc" stroke="#7849d1"/>
+  <circle cx="360" cy="72" r="11" fill="#7849d1"/><text x="360" y="77" text-anchor="middle" class="n">3</text>
+  <text x="405" y="78" text-anchor="middle" class="h">병렬 구현</text>
+  <text x="405" y="100" text-anchor="middle" class="s">서브 에이전트가</text>
+  <text x="405" y="117" text-anchor="middle" class="s">PR을 나눠 작성</text>
+
+  <!-- 4 검증 -->
+  <rect x="500" y="50" width="100" height="120" rx="12" fill="#e5f4ec" stroke="#1f8a5b"/>
+  <circle cx="520" cy="72" r="11" fill="#1f8a5b"/><text x="520" y="77" text-anchor="middle" class="n">4</text>
+  <text x="550" y="78" text-anchor="middle" class="h">검증</text>
+  <text x="550" y="100" text-anchor="middle" class="s">브라우저로</text>
+  <text x="550" y="117" text-anchor="middle" class="s">확인 보고서</text>
+
+  <!-- 5 사람 리뷰 -->
+  <rect x="620" y="50" width="84" height="120" rx="12" fill="#fbeae6" stroke="#c2412d"/>
+  <circle cx="640" cy="72" r="11" fill="#c2412d"/><text x="640" y="77" text-anchor="middle" class="n">5</text>
+  <text x="662" y="78" text-anchor="middle" class="h">리뷰</text>
+  <text x="662" y="100" text-anchor="middle" class="s">병합은</text>
+  <text x="662" y="117" text-anchor="middle" class="s">사람이 결정</text>
+
+  <path class="line" d="M152 110 L176 110"/>
+  <path class="line" d="M312 110 L336 110"/>
+  <path class="line" d="M472 110 L496 110"/>
+  <path class="line" d="M602 110 L616 110"/>
+
+  <text x="360" y="200" text-anchor="middle" class="s">Sierra 사례 기준 흐름을 이해하기 쉽게 다시 그림 (단계 설명은 원문 발표 내용 요약)</text>
+</svg>

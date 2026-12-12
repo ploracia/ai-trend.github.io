@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" role="img" aria-label="한 번의 forward pass에서 이전 초안을 검증하고 다음 초안을 만드는 순환 흐름">
+  <rect x="0" y="0" width="720" height="300" fill="#808a9c" fill-opacity="0.08"/>
+  <text x="24" y="34" font-size="17" font-weight="700" fill="#5a6378">한 번의 연산(forward pass)이 하는 일</text>
+
+  <rect x="24" y="80" width="170" height="90" rx="12" fill="#2f9e6b"/>
+  <text x="109" y="112" font-size="15" font-weight="700" fill="#ffffff" text-anchor="middle">① 검증</text>
+  <text x="109" y="138" font-size="13" fill="#ffffff" text-anchor="middle">이전 초안 7개를</text>
+  <text x="109" y="156" font-size="13" fill="#ffffff" text-anchor="middle">순서대로 확인</text>
+
+  <path d="M198 125 L256 125" stroke="#5a6378" stroke-width="2.5" fill="none" marker-end="url(#arr)"/>
+
+  <rect x="260" y="80" width="170" height="90" rx="12" fill="#4a7bd6"/>
+  <text x="345" y="112" font-size="15" font-weight="700" fill="#ffffff" text-anchor="middle">② 초안 생성</text>
+  <text x="345" y="138" font-size="13" fill="#ffffff" text-anchor="middle">마스크 확산으로</text>
+  <text x="345" y="156" font-size="13" fill="#ffffff" text-anchor="middle">다음 7개를 한 번에</text>
+
+  <path d="M434 125 L492 125" stroke="#5a6378" stroke-width="2.5" fill="none" marker-end="url(#arr)"/>
+
+  <rect x="496" y="80" width="200" height="90" rx="12" fill="#c28a2e"/>
+  <text x="596" y="112" font-size="15" font-weight="700" fill="#ffffff" text-anchor="middle">③ 결과 확정</text>
+  <text x="596" y="138" font-size="13" fill="#ffffff" text-anchor="middle">맞은 초안은 채택</text>
+  <text x="596" y="156" font-size="13" fill="#ffffff" text-anchor="middle">평균 3.2토큰 확정</text>
+
+  <path d="M596 176 C596 232 109 232 109 176" stroke="#5a6378" stroke-width="2" stroke-dasharray="6 5" fill="none" marker-end="url(#arr)"/>
+  <text x="352" y="250" font-size="13" fill="#5a6378" text-anchor="middle">다음 연산에서 ①로 돌아가 반복</text>
+
+  <defs>
+    <marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#5a6378"/>
+    </marker>
+  </defs>
+</svg>
