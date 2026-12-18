@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MiniMax M4: 가중치 공개를 미룬 모델 | AI 비밀 레시피</title>
+  <meta name="description" content="MiniMax M4의 공개 버전 사이버 능력 축소와 가중치 공개 보류를 입문 개발자 관점에서 정리한 인사이트." />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <style>
+    :root {
+      --bg: #f7f6f2; --surface: #ffffff; --text: #1b1b1f; --muted: #62626b; --line: #e3e1da;
+      --accent: #2f5bea; --accent-soft: #e8eefe; --pos: #1f8a5b; --pos-soft: #e5f4ec; --neg: #c2412d; --neg-soft: #fbeae6;
+      --radius: 14px;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #111214; --surface: #1a1b1f; --text: #ececf0; --muted: #9a9aa5; --line: #2c2d33;
+        --accent: #7c9cff; --accent-soft: #1f2640; --pos: #4cc38a; --pos-soft: #16291f; --neg: #f0806c; --neg-soft: #2e1b17;
+      }
+    }
+    :root[data-theme="dark"] {
+      --bg: #111214; --surface: #1a1b1f; --text: #ececf0; --muted: #9a9aa5; --line: #2c2d33;
+      --accent: #7c9cff; --accent-soft: #1f2640; --pos: #4cc38a; --pos-soft: #16291f; --neg: #f0806c; --neg-soft: #2e1b17;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; background: var(--bg); color: var(--text);
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      line-height: 1.8; -webkit-font-smoothing: antialiased; word-break: keep-all;
+    }
+    a { color: var(--accent); }
+    header.site { border-bottom: 1px solid var(--line); background: var(--bg); position: sticky; top: 0; z-index: 10; }
+    header.site .in { max-width: 760px; margin: 0 auto; padding: 0 20px; height: 56px; display: flex; align-items: center; justify-content: space-between; }
+    .logo { font-weight: 800; color: var(--text); text-decoration: none; display: flex; gap: 8px; align-items: center; }
+    .logo-mark { width: 24px; height: 24px; border-radius: 7px; background: var(--accent); color: #fff; display: grid; place-items: center; font-size: 12px; }
+    .back { font-size: 14px; color: var(--muted); text-decoration: none; }
+    .back:hover { color: var(--text); }
+
+    article { max-width: 760px; margin: 0 auto; padding: 48px 20px 64px; }
+    .eyebrow { display: inline-block; font-size: 13px; font-weight: 600; color: var(--accent); background: var(--accent-soft); padding: 4px 10px; border-radius: 999px; }
+    h1 { font-size: clamp(28px, 5vw, 40px); line-height: 1.25; letter-spacing: -0.03em; margin: 16px 0 12px; }
+    .byline { color: var(--muted); font-size: 14px; display: flex; gap: 14px; flex-wrap: wrap; }
+    .lead { font-size: 18px; color: var(--muted); margin: 24px 0 8px; }
+
+    .toc { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 22px; margin: 28px 0 8px; }
+    .toc b { font-size: 14px; }
+    .toc ol { margin: 8px 0 0; padding-left: 20px; columns: 2; column-gap: 28px; font-size: 14px; }
+    .toc a { color: var(--text); text-decoration: none; }
+    .toc a:hover { color: var(--accent); }
+    @media (max-width: 560px) { .toc ol { columns: 1; } }
+
+    h2 { font-size: 23px; letter-spacing: -0.02em; margin: 52px 0 14px; padding-top: 8px; scroll-margin-top: 72px; }
+    h2 .no { color: var(--accent); margin-right: 8px; font-variant-numeric: tabular-nums; }
+    h3 { font-size: 17.5px; margin: 28px 0 8px; }
+    p { margin: 0 0 14px; font-size: 16.5px; }
+    ul, ol { padding-left: 22px; }
+    li { margin: 6px 0; font-size: 16px; }
+    strong { font-weight: 700; }
+
+    .callout { background: var(--accent-soft); border-radius: 12px; padding: 16px 18px; margin: 18px 0; font-size: 15.5px; }
+    .callout b { display: block; margin-bottom: 4px; }
+
+    table { width: 100%; border-collapse: collapse; font-size: 14.5px; margin: 12px 0 18px; background: var(--surface); border-radius: 12px; overflow: hidden; border: 1px solid var(--line); }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { font-size: 13px; color: var(--muted); font-weight: 600; background: var(--bg); }
+    tr:last-child td { border-bottom: 0; }
+    .tbl { overflow-x: auto; }
+
+    .timeline { list-style: none; padding: 0; margin: 16px 0; border-left: 2px solid var(--line); }
+    .timeline li { position: relative; padding: 0 0 14px 20px; margin: 0; }
+    .timeline li::before { content: ""; position: absolute; left: -7px; top: 9px; width: 12px; height: 12px; border-radius: 50%; background: var(--accent); }
+    .timeline time { display: block; font-size: 13px; color: var(--muted); font-weight: 600; }
+
+    .actions { display: grid; gap: 12px; margin: 16px 0; }
+    .action { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; }
+    .action h4 { margin: 0 0 4px; font-size: 16px; }
+    .action p { margin: 0; font-size: 15px; color: var(--muted); }
+    .action code { font-size: 13.5px; background: var(--bg); padding: 1px 6px; border-radius: 5px; color: var(--text); }
+
+    .future { border-radius: 12px; padding: 18px 20px; margin: 12px 0; }
+    .future.pos { background: var(--pos-soft); border-left: 4px solid var(--pos); }
+    .future.neg { background: var(--neg-soft); border-left: 4px solid var(--neg); }
+    .future ul { margin: 6px 0 0; }
+
+    .conclusion { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px 24px; }
+    .conclusion p:last-child { margin-bottom: 0; }
+
+    .refs { font-size: 14.5px; }
+    .refs li { word-break: break-all; }
+    .refs .src { color: var(--muted); font-size: 13px; }
+
+    footer { max-width: 760px; margin: 0 auto; padding: 24px 20px 48px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+    footer a { color: var(--muted); }
+    .summary3 { background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 12px; padding: 16px 20px; margin: 24px 0 12px; }
+    .summary3 b { display: block; font-size: 14px; color: var(--accent); margin-bottom: 6px; }
+    .summary3 ol { margin: 0; padding-left: 20px; }
+    .summary3 li { font-size: 16px; margin: 4px 0; }
+    .newsbox { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: baseline; font-size: 14px; color: var(--muted); background: var(--bg); border: 1px dashed var(--line); border-radius: 10px; padding: 10px 14px; margin: 0 0 8px; }
+    .newsbox .lbl { font-weight: 700; color: var(--text); }
+    .newsbox .what { color: var(--text); flex: 1 1 260px; }
+    .related { max-width: 760px; margin: 0 auto; padding: 0 20px 40px; }
+    .related h2 { font-size: 18px; margin: 0 0 12px; }
+    .related-list { display: grid; gap: 10px; }
+    .related-list a { display: block; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; text-decoration: none; color: var(--text); }
+    .related-list a:hover { border-color: var(--accent); }
+    .related-list .r { font-size: 12.5px; color: var(--accent); font-weight: 700; display: block; }
+    .related-list .t { font-size: 15.5px; font-weight: 600; }
+
+    /* 이슈 전용 */
+    .cats { display: flex; flex-wrap: wrap; gap: 6px 8px; align-items: center; margin: 14px 0 0; font-size: 13px; color: var(--muted); }
+    .cats .lbl { font-weight: 700; margin-right: 2px; }
+    .cats a { font-size: 12.5px; font-weight: 600; text-decoration: none; color: var(--text); border: 1px solid var(--line); background: var(--surface); border-radius: 6px; padding: 2px 8px; }
+    .cats a:hover { border-color: var(--accent); color: var(--accent); }
+    .cats .sep { width: 10px; }
+    figure.fig { margin: 22px 0; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+    figure.fig img, figure.fig svg { display: block; width: 100%; height: auto; }
+    figure.fig figcaption { font-size: 13.5px; color: var(--muted); padding: 10px 16px; border-top: 1px solid var(--line); }
+    figure.fig figcaption .credit { display: block; font-size: 12px; margin-top: 2px; }
+    .srcfig { display: flex; gap: 12px; align-items: center; background: var(--bg); border: 1px dashed var(--line); border-radius: 12px; padding: 12px 16px; margin: 14px 0; font-size: 14.5px; }
+    .srcfig::before { content: "🖼"; font-size: 20px; }
+    .buzz { display: grid; gap: 10px; margin: 14px 0; }
+    .buzz div { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px; font-size: 15px; }
+    .buzz .who { display: block; font-size: 12.5px; color: var(--muted); margin-top: 4px; }
+    pre { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; overflow-x: auto; font-size: 13.5px; line-height: 1.6; }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  </style>
+  <link rel="stylesheet" href="../assets/article.css?v=20261023i" />
+</head>
+<body>
+  <header class="site">
+    <div class="in">
+      <a class="logo" href="../#insights"><span class="logo-mark">AI</span>AI 비밀 레시피</a>
+      <a class="back" href="../#insights">← 인사이트 목록</a>
+    </div>
+  </header>
+
+  <article>
+    <h1>MiniMax M4: 공개 버전의 사이버 능력을 낮추고 가중치 공개를 미룬 모델, 입문 개발자가 알아야 할 것</h1>
+    <div class="byline"><span><time datetime="2026-12-14T16:15:50+09:00">2026.12.14 16:15 KST</time></span><span>읽는 시간 약 8분</span></div>
+    <div class="cats">
+      <span class="lbl">나라</span>
+      <a href="../#insights/country/중국">중국</a>
+      <span class="sep"></span>
+      <span class="lbl">기업</span>
+      <a href="../#insights/company/MiniMax">MiniMax</a>
+      <a href="../#insights/company/OpenAI">OpenAI</a>
+    </div>
+
+    <div class="summary3">
+      <b>3줄 요약</b>
+      <ol><li>중국 MiniMax의 대형 모델 M4가 공개 버전에서 사이버 보안 관련 능력을 낮추고, 암호 해독(암호분석) 능력은 검증된 연구기관에만 열었다.</li><li>총 2.74조 파라미터 중 토큰마다 약 660억만 쓰는 구조이며, 가중치(모델 파일) 공개는 안전 평가가 끝날 때까지 보류됐다.</li><li>“오픈 웨이트”라는 말이 곧 “내려받아 마음대로 쓸 수 있다”는 뜻은 아닐 수 있으니, 공개 상태와 라이선스를 직접 확인하는 습관이 필요하다.</li></ol>
+    </div>
+    <div class="newsbox"><span class="lbl">다룬 모델</span><span class="what">MiniMax M4</span><span>근거 글 3개 (직접 열어 본 기준)</span></div>
+
+    <p class="lead">12월 초, 중국 AI 기업 MiniMax가 새 대형 모델 M4를 내놓으면서 두 가지를 함께 알렸다. 공개 API와 웹에서 쓸 수 있는 버전은 사이버 보안 관련 능력이 일부 낮춰졌고, 암호를 깨는 데 쓰일 수 있는 능력은 검증된 연구자와 기관에만 열렸다. 모델 파일을 누구나 내려받을 수 있는 가중치 공개도 안전 평가가 끝날 때까지 미뤄졌다. 개발자 커뮤니티에서는 “오픈 웨이트 모델이 이 방향으로 가면 내 PC에서 직접 돌릴 수 있는 모델이 줄어드는 걸까?”라는 질문이 나왔다.</p>
+
+    <nav class="toc">
+      <b>목차</b>
+      <ol>
+        <li><a href="#s1">한눈에 보기</a></li>
+        <li><a href="#s2">어떻게 동작하나요</a></li>
+        <li><a href="#s3">왜 지금 화제인가요</a></li>
+        <li><a href="#s4">관련 나라·기업</a></li>
+        <li><a href="#s5">기존 방식과 무엇이 다른가</a></li>
+        <li><a href="#s6">직접 해 보기</a></li>
+        <li><a href="#s7">주의할 점과 한계</a></li>
+        <li><a href="#s8">정리</a></li>
+        <li><a href="#s9">참고한 글</a></li>
+      </ol>
+    </nav>
+
+    <h2 id="s1"><span class="no">01</span>한눈에 보기</h2>
+    <p>모델을 공장에 비유해 보자. 보통 공개 모델은 공장 설계도를 통째로 복사해 누구에게나 나눠 주는 것과 같다. M4는 공장 문은 열어 두되, 위험할 수 있는 기계의 조작 패널은 등급별 출입증이 있는 사람만 쓰게 한 것이다. 일반 손님(공개 API 사용자)은 대부분의 기능을 쓰지만 사이버 관련 기능은 줄어든 상태로 쓴다. 검증된 연구기관은 암호분석 기능을 쓸 수 있다. 설계도(가중치) 자체는 아직 풀리지 않았다.</p>
+    <figure class="fig">
+      <img src="img/2026-12-14-minimax-m4-1.svg" alt="M4의 능력 접근 등급을 네 칸으로 나눈 그림: 공개 API·웹, 검증된 연구기관, 사이버 방어 기관, 가중치 공개(보류)" />
+      <figcaption>그림 1. M4 접근 등급 네 단계. 공개 버전은 사이버 능력이 축소되고, 가중치 공개는 보류 상태다.<span class="credit">출처 글을 바탕으로 다시 그림</span></figcaption>
+    </figure>
+    <div class="callout"><b>용어 풀이</b>
+      <div>· <strong>파라미터</strong>: 모델이 학습으로 조정한 숫자 값의 개수. 많을수록 큰 모델이다.</div>
+      <div>· <strong>MoE(혼합 전문가)</strong>: 여러 전문가 블록 중 입력마다 일부만 골라 계산하는 구조. 전체 크기는 커도 한 번에 쓰는 양은 적다.</div>
+      <div>· <strong>가중치(weights)</strong>: 모델의 학습 결과가 담긴 파일. 이것을 공개하면 누구나 내려받아 실행할 수 있다.</div>
+      <div>· <strong>암호분석(cryptanalysis)</strong>: 암호가 깨지는 약점을 찾는 기술. 방어에도 쓰이지만 공격에도 쓰일 수 있다.</div>
+    </div>
+
+    <h2 id="s2"><span class="no">02</span>어떻게 동작하나요</h2>
+    <p>입력, 처리, 출력 순서로 보면 흐름이 보인다. <strong>입력</strong>은 개발자가 API로 보내는 질문과 코드다. <strong>처리</strong>는 M4 안에서 일어난다. 보도에 따르면 M4는 총 2.74조 파라미터를 갖고, 토큰 하나를 계산할 때는 약 660억(66B)만 활성화되는 MoE 구조다. 여기서 중요한 점은 처리 단계 뒤에 “무엇을 밖으로 보여 줄지”를 정하는 장치가 있다는 것이다. 공개 버전에서는 사이버 능력이 축소되고, 암호분석 능력은 승인된 기관에만 열린다. <strong>출력</strong>은 이 등급에 맞춰 나간다.</p>
+    <p>회사 측 설명을 언론이 옮긴 내용을 종합하면, 순서는 다음과 같다. 내부 모델을 먼저 만들고, 그중 사이버 능력이 강한 버전을 따로 시험하고, 공개 버전에서는 그 능력을 줄인다. 이후 안전 평가를 마친 뒤 가중치를 공개할지 결정한다.</p>
+    <figure class="fig">
+      <img src="img/2026-12-14-minimax-m4-2.svg" alt="내부 모델 학습에서 공개 버전 축소, 안전 평가, 가중치 공개 결정으로 이어지는 흐름도" />
+      <figcaption>그림 2. 보도 내용을 바탕으로 정리한 M4 공개 과정 흐름. 가중치 공개는 마지막 단계에서 결정된다.<span class="credit">출처 글을 바탕으로 다시 그림</span></figcaption>
+    </figure>
+
+    <h2 id="s3"><span class="no">03</span>왜 지금 화제인가요</h2>
+    <p>세 기사가 같은 흐름을 전했다. 발표 직후 언론이 “사이버 능력을 낮췄다”는 점을 크게 다뤘고, 이어 “가중치 공개는 언제인지 불분명하다”는 점이 뒤따랐다. 기사마다 세부 내용이 조금씩 달라서, 아래 내용은 기사 원문 기준으로 나눠 적는다.</p>
+    <div class="buzz">
+      <div>암호분석 접근은 “검증된 연구자와 기관”으로 제한하고, 가중치 공개는 내부·제3자 안전 평가가 끝난 뒤 결정한다고 전했다.<span class="who"><a href="https://digestai.news/story/minimax-limits-m4-cryptanalysis-access-and-delays-open-weights-release">DigestAI</a> · 12.08 04:15 KST (원문 12.07 19:15 UTC)</span></div>
+      <div>2.74조 파라미터와 토큰당 약 660억 활성화 수치를 전했다. 공개 버전은 사이버 능력이 “의도적으로 낮춰졌다”고 썼고, 가중치 공개 시기는 날짜 없이 미정이라고 밝혔다.<span class="who"><a href="https://hwbusters.com/news/minimax-m4-weights-go-on-hold-as-the-lab-fences-off-its-codebreaking-skills-and-deepseek-weighs-the-same-move/">HWBusters</a> · 12.10 19:09 KST (원문 12.10 10:09 UTC)</span></div>
+      <div>회사가 “몇 주 안에” 가중치 공개를 바란다고 했지만, 평가에서 기준에 못 미치면 비공개로 남을 수 있다는 점도 함께 전했다. 현재 M4는 API와 웹으로만 쓸 수 있다.<span class="who"><a href="https://aisafetychina.substack.com/p/brief-34-is-ai-breaking-cryptography">AI Safety China</a> · 12.10 (시각 미표기)</span></div>
+    </div>
+    <p>커뮤니티 반응의 핵심은 두 가지였다. 하나는 “사이버 능력을 낮춘다”는 방식이 실제로 얼마나 효과가 있는지, 다른 하나는 “오픈 웨이트”라는 말의 의미가 흐려지는 것이 아니냐는 우려다. 다만 이런 반응은 대부분 기사 요약을 바탕으로 한 것이므로, 공식 발표 원문으로 다시 확인하는 것이 좋다.</p>
+
+    <h2 id="s4"><span class="no">04</span>관련 나라·기업</h2>
+    <div class="tbl"><table>
+      <thead><tr><th>구분</th><th>이름</th><th>어떤 관련이 있나</th></tr></thead>
+      <tbody>
+        <tr><td>나라</td><td>중국</td><td>M4를 만든 MiniMax의 본거지다. 중국 연구기관에 사이버 방어용 접근을 준다는 보도도 있다.</td></tr>
+        <tr><td>기업</td><td>MiniMax</td><td>M4 개발사다. 공개 버전 축소와 가중치 공개 보류를 결정한 주체다.</td></tr>
+        <tr><td>기업</td><td>OpenAI</td><td>비교 기준이다. MiniMax 측 인터뷰에서 암호분석 능력이 “아직 OpenAI에 뒤처진다”는 발언이 인용됐다(언론 인용, 회사 공식 문서 아님).</td></tr>
+        <tr><td>기업</td><td>DeepSeek</td><td>같은 방식을 검토한다는 보도가 있다. HWBusters 기사 제목에서 확인했으며, 본문 내용은 직접 확인하지 못했다.</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2 id="s5"><span class="no">05</span>기존 방식과 무엇이 다른가</h2>
+    <div class="tbl"><table>
+      <thead><tr><th>비교 항목</th><th>기존 오픈 웨이트 공개</th><th>MiniMax M4</th></tr></thead>
+      <tbody>
+        <tr><td>가중치 공개</td><td>보통 발표와 함께 내려받기 제공</td><td>안전 평가 후 결정, 시기 미정</td></tr>
+        <tr><td>기능 범위</td><td>공개 버전과 내부 버전의 차이가 크지 않다고 가정</td><td>공개 버전은 사이버 능력 축소, 암호분석은 승인 기관만</td></tr>
+        <tr><td>이용 경로</td><td>내려받아 로컬 실행 또는 API 호출</td><td>현재는 API와 웹만 가능</td></tr>
+        <tr><td>검증 주체</td><td>회사 발표와 커뮤니티 테스트</td><td>내부와 제3자 안전 평가를 거친다고 밝힘</td></tr>
+      </tbody>
+    </table></div>
+    <p>가장 큰 차이는 “누가 어떤 능력을 쓸 수 있나”를 회사가 등급으로 나눈다는 점이다. 입문 개발자에게는 이것이 곧 “같은 모델 이름이라도 내가 받은 버전과 기사에 나온 버전이 다를 수 있다”는 뜻이다.</p>
+
+    <h2 id="s6"><span class="no">06</span>직접 해 보기</h2>
+    <p>아직 M4 가중치를 받을 수 없으므로, 오늘 할 일은 설치가 아니라 “공개 상태를 확인하는 습관”을 들이는 것이다. 공식 문서에서 확인한 명령이나 코드는 이 글에 넣지 않았다. 아래 순서를 따라 해 보자.</p>
+    <ol>
+      <li>MiniMax의 공식 블로그에서 M4 발표 글을 찾아 연다. 기사 요약이 아니라 회사가 쓴 원문을 읽는다.</li>
+      <li>같은 글에 기술 보고서 링크가 있는지 확인한다. 있다면 “평가 항목”과 “사이버 관련 내용”이 어떻게 적혀 있는지 본다.</li>
+      <li>모델 페이지에서 가중치 다운로드 항목이 있는지, 라이선스가 어떻게 적혀 있는지 확인한다. 항목이 없다면 아직 공개되지 않은 것이다.</li>
+      <li>그 뒤에 쓰고 싶은 모델이 생기면, 같은 방식으로 “공개 여부”, “라이선스”, “이용 경로” 세 가지를 메모해 둔다.</li>
+    </ol>
+
+    <h2 id="s7"><span class="no">07</span>주의할 점과 한계</h2>
+    <ul>
+      <li>2.74조 파라미터와 660억 활성화 수치는 HWBusters 보도 기준이다. 회사 공식 페이지는 직접 확인하지 못했다.</li>
+      <li>가중치 공개 시기가 기사마다 다르다. 한쪽은 “몇 주 안”이라고, 다른 쪽은 날짜가 없다고 전했다. 공식 발표로 확인되기 전까지는 미정으로 본다.</li>
+      <li>암호분석 능력에 대한 평가는 회사 자료가 아니라 언론 인터뷰 인용이다.</li>
+      <li>이 글의 근거 기사는 모두 12월 7일에서 10일 사이에 나왔다. 오늘 수집 구간(12월 13일 16:30 ~ 14일 16:00 KST) 안에서 새로 나온 발표는 확인하지 못했다. 그래서 이 글은 “새 발표”보다는 “발표 후 이어진 논쟁”을 정리한 글이다.</li>
+      <li>공개 버전과 내부 버전의 능력 차이를 외부에서 검증할 방법은 아직 없다.</li>
+    </ul>
+
+    <h2 id="s8"><span class="no">08</span>정리</h2>
+    <div class="conclusion">
+      <p>M4 이야기는 모델 성능 경쟁 뒤에 숨은 질문을 보여 준다. 모델을 얼마나 많은 사람에게, 어떤 등급으로 열 것인가 하는 질문이다. 회사는 사이버 능력이 위험할 수 있다고 보고 공개 버전의 기능을 줄였고, 가중치 공개는 평가가 끝날 때까지 미뤘다. 이 결정이 옳은지는 아직 판단하기 이르다. 다만 “오픈 웨이트”라는 말이 항상 내려받을 수 있다는 뜻은 아니라는 점은 분명해졌다.</p>
+      <p>입문 개발자라면 오늘 기억할 것은 두 가지다. 첫째, 모델을 고를 때는 이름보다 공개 상태와 라이선스를 먼저 확인하자. 둘째, 기사 요약보다 회사의 원문을 먼저 읽는 습관을 들이자. 같은 모델이라도 내가 쓸 수 있는 버전이 다를 수 있으니, 이 차이를 알고 있으면 나중에 헷갈리지 않는다.</p>
+    </div>
+
+    <h2 id="s9"><span class="no">09</span>참고한 글</h2>
+    <ol class="refs">
+      <li><a href="https://digestai.news/story/minimax-limits-m4-cryptanalysis-access-and-delays-open-weights-release">MiniMax limits M4 cryptanalysis access and delays open-weights release</a> <span class="src">DigestAI · 2026.12.07 (UTC)</span></li>
+      <li><a href="https://hwbusters.com/news/minimax-m4-weights-go-on-hold-as-the-lab-fences-off-its-codebreaking-skills-and-deepseek-weighs-the-same-move/">MiniMax M4 Weights Go on Hold as the Lab Fences Off Its Codebreaking Skills, and DeepSeek Weighs the Same Move</a> <span class="src">HWBusters · 2026.12.10</span></li>
+      <li><a href="https://aisafetychina.substack.com/p/brief-34-is-ai-breaking-cryptography">Brief #34: Is AI breaking cryptography? The view from China</a> <span class="src">AI Safety China (Substack) · 2026.12.10</span></li>
+    </ol>
+  </article>
+
+  <footer>
+    <span>© 2026 AI 비밀 레시피</span>
+    <a href="../#insights">← 전체 인사이트 보기</a>
+  </footer>
+
+  <script>
+    (function () {
+      try { const t = localStorage.getItem("theme"); if (t) document.documentElement.setAttribute("data-theme", t); } catch (e) {}
+    })();
+  </script>
+  <script src="../assets/article.js?v=20261023g"></script>
+</body>
+</html>

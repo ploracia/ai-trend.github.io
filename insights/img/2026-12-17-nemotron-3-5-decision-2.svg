@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 320" role="img" aria-label="결정 모델이 받는 세 가지 질문 형식과 확률로 된 답">
+  <rect x="0" y="0" width="760" height="320" fill="#f4f6fb"/>
+  <text x="30" y="36" font-family="Pretendard, Malgun Gothic, sans-serif" font-size="17" font-weight="700" fill="#1b1b1f">결정 모델이 받는 질문 3가지</text>
+
+  <rect x="30" y="60" width="210" height="110" rx="12" fill="#ffffff" stroke="#2f5bea" stroke-width="1.5"/>
+  <text x="135" y="90" text-anchor="middle" font-family="Pretendard, Malgun Gothic, sans-serif" font-size="15" font-weight="700" fill="#1b1b1f">고르기</text>
+  <text x="135" y="116" text-anchor="middle" font-family="Pretendard, Malgun Gothic, sans-serif" font-size="13" fill="#4a4a55">보기 여러 개 중 하나</text>
+  <text x="135" y="138" text-anchor="middle" font-family="Pretendard, Malgun Gothic, sans-serif" font-size="13" fill="#4a4a55">예: 어느 도구를 쓸까</text>
+
+  <rect x="275" y="60" width="210" height="110" rx="12" fill="#ffffff" stroke="#2f5bea" stroke-width="1.5"/>
+  <text x="380" y="90" text-anchor="middle" font-family="Pretendard, Malgun Gothic, sans-serif" font-size="15" font-weight="700" fill="#1b1b1f">예 / 아니오</text>
+  <text x="380" y="116" text-anchor="middle" font-family="Pretendard, Malgun Gothic, sans-serif" font-size="13" fill="#4a4a55">이 행동을 해도 될까</text>
+  <text x="380" y="138" text-anchor="middle" font-family="Pretendard, Malgun Gothic, sans-serif" font-size="13" fill="#4a4a55">예: 이 명령을 실행해도 될까</text>
+
+  <rect x="520" y="60" width="210" height="110" rx="12" fill="#ffffff" stroke="#2f5bea" stroke-width="1.5"/>
+  <text x="625" y="90" text-anchor="middle" font-family="Pretendard, Malgun Gothic, sans-serif" font-size="15" font-weight="700" fill="#1b1b1f">순서 척도 점수</text>
+  <text x="625" y="116" text-anchor="middle" font-family="Pretendard, Malgun Gothic, sans-serif" font-size="13" fill="#4a4a55">정해진 기준표에 따라</text>
+  <text x="625" y="138" text-anchor="middle" font-family="Pretendard, Malgun Gothic, sans-serif" font-size="13" fill="#4a4a55">예: 답의 위험도 1~5</text>
+
+  <line x1="380" y1="186" x2="380" y2="210" stroke="#2f5bea" stroke-width="2.5"/>
+  <rect x="150" y="212" width="460" height="80" rx="12" fill="#2f5bea"/>
+  <text x="380" y="244" text-anchor="middle" font-family="Pretendard, Malgun Gothic, sans-serif" font-size="15" font-weight="700" fill="#ffffff">답은 글이 아니라 확률 표로 나온다</text>
+  <text x="380" y="272" text-anchor="middle" font-family="Pretendard, Malgun Gothic, sans-serif" font-size="13" fill="#e8eefe">선택지마다 확률을 붙여 돌려줌 (형식 설명용 그림)</text>
+</svg>

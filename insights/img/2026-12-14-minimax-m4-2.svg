@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 220" role="img" aria-label="M4 공개 과정 흐름도">
+  <rect x="0" y="0" width="720" height="220" rx="12" fill="#f4f6fb" stroke="#c9d2e6"/>
+  <defs><marker id="ar" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2f5bea"/></marker></defs>
+  <g font-family="sans-serif" font-size="15" fill="#1b1b1f" text-anchor="middle">
+    <rect x="16" y="70" width="150" height="80" rx="10" fill="#e8eefe" stroke="#2f5bea" stroke-width="2"/>
+    <text x="91" y="104" font-weight="700">내부 모델 학습</text>
+    <text x="91" y="128" font-size="13">전체 능력 확보</text>
+    <rect x="200" y="70" width="150" height="80" rx="10" fill="#e8eefe" stroke="#2f5bea" stroke-width="2"/>
+    <text x="275" y="104" font-weight="700">공개 버전 축소</text>
+    <text x="275" y="128" font-size="13">사이버 능력 낮춤</text>
+    <rect x="384" y="70" width="150" height="80" rx="10" fill="#e8eefe" stroke="#2f5bea" stroke-width="2"/>
+    <text x="459" y="104" font-weight="700">안전 평가</text>
+    <text x="459" y="128" font-size="13">내부·제3자</text>
+    <rect x="568" y="70" width="136" height="80" rx="10" fill="#fbeae6" stroke="#c2412d" stroke-width="2"/>
+    <text x="636" y="104" font-weight="700">공개 여부 결정</text>
+    <text x="636" y="128" font-size="13">시기 미정</text>
+    <line x1="168" y1="110" x2="196" y2="110" stroke="#2f5bea" stroke-width="2" marker-end="url(#ar)"/>
+    <line x1="352" y1="110" x2="380" y2="110" stroke="#2f5bea" stroke-width="2" marker-end="url(#ar)"/>
+    <line x1="536" y1="110" x2="564" y2="110" stroke="#2f5bea" stroke-width="2" marker-end="url(#ar)"/>
+  </g>
+  <text x="360" y="195" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#4a4a52">보도 내용을 바탕으로 한 흐름도 (회사 공식 절차 문서가 아님)</text>
+</svg>

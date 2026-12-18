@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 240" role="img" aria-label="Muse Glimmer를 내 PC에서 실행하는 흐름">
+  <rect x="0" y="0" width="720" height="240" rx="12" fill="#f7f6f2"/>
+  <defs>
+    <marker id="ar" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2f5bea"/>
+    </marker>
+  </defs>
+  <g font-family="Pretendard, Apple SD Gothic Neo, Malgun Gothic, sans-serif" font-size="15" fill="#1b1b1f">
+    <rect x="20" y="70" width="150" height="100" rx="12" fill="#e8eefe" stroke="#2f5bea" stroke-width="2"/>
+    <text x="95" y="104" text-anchor="middle" font-weight="700">원본 모델</text>
+    <text x="95" y="130" text-anchor="middle" font-size="13">300억 파라미터</text>
+    <text x="95" y="150" text-anchor="middle" font-size="13">약 55GB 이상</text>
+
+    <rect x="200" y="70" width="150" height="100" rx="12" fill="#e8eefe" stroke="#2f5bea" stroke-width="2"/>
+    <text x="275" y="104" text-anchor="middle" font-weight="700">양자화(압축)</text>
+    <text x="275" y="130" text-anchor="middle" font-size="13">숫자를 더 작게 표현</text>
+    <text x="275" y="150" text-anchor="middle" font-size="13">20GB 미만으로 축소</text>
+
+    <rect x="380" y="70" width="150" height="100" rx="12" fill="#e8eefe" stroke="#2f5bea" stroke-width="2"/>
+    <text x="455" y="104" text-anchor="middle" font-weight="700">GPU 메모리에 적재</text>
+    <text x="455" y="130" text-anchor="middle" font-size="13">24GB 또는 32GB</text>
+    <text x="455" y="150" text-anchor="middle" font-size="13">소비자용 GPU 한 장</text>
+
+    <rect x="560" y="70" width="140" height="100" rx="12" fill="#e5f4ec" stroke="#1f8a5b" stroke-width="2"/>
+    <text x="630" y="104" text-anchor="middle" font-weight="700">로컬 답변</text>
+    <text x="630" y="130" text-anchor="middle" font-size="13">클라우드 호출 없이</text>
+    <text x="630" y="150" text-anchor="middle" font-size="13">내 장비에서 생성</text>
+
+    <line x1="170" y1="120" x2="198" y2="120" stroke="#2f5bea" stroke-width="2.5" marker-end="url(#ar)"/>
+    <line x1="350" y1="120" x2="378" y2="120" stroke="#2f5bea" stroke-width="2.5" marker-end="url(#ar)"/>
+    <line x1="530" y1="120" x2="558" y2="120" stroke="#2f5bea" stroke-width="2.5" marker-end="url(#ar)"/>
+
+    <text x="360" y="210" text-anchor="middle" font-size="13" fill="#62626b">Meta 발표 수치 기준 단순화한 흐름도 (실제 실행 설정에 따라 달라짐)</text>
+  </g>
+</svg>

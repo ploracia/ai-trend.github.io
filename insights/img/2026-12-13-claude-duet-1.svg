@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" role="img" font-family="Pretendard, Apple SD Gothic Neo, Malgun Gothic, sans-serif">
+  <rect x="0" y="0" width="720" height="300" rx="12" fill="#f7f6f2"/>
+  <text x="360" y="34" text-anchor="middle" font-size="17" font-weight="700" fill="#1b1b1f">Claude Duet의 기본 구조</text>
+  <rect x="20" y="110" width="150" height="90" rx="10" fill="#ffffff" stroke="#2f5bea" stroke-width="2"/>
+  <text x="95" y="146" text-anchor="middle" font-size="15" font-weight="700" fill="#1b1b1f">나 (사용자)</text>
+  <text x="95" y="170" text-anchor="middle" font-size="12.5" fill="#62626b">메시지로 일을 맡김</text>
+  <rect x="265" y="95" width="190" height="120" rx="10" fill="#e8eefe" stroke="#2f5bea" stroke-width="2"/>
+  <text x="360" y="136" text-anchor="middle" font-size="15" font-weight="700" fill="#1b1b1f">Duet 에이전트</text>
+  <text x="360" y="160" text-anchor="middle" font-size="12.5" fill="#1b1b1f">계획 세우기 · 작업 실행</text>
+  <text x="360" y="182" text-anchor="middle" font-size="12.5" fill="#1b1b1f">아침 브리핑 만들기</text>
+  <rect x="520" y="40" width="180" height="80" rx="10" fill="#ffffff" stroke="#62626b" stroke-width="1.5"/>
+  <text x="610" y="74" text-anchor="middle" font-size="14" font-weight="700" fill="#1b1b1f">연결된 앱</text>
+  <text x="610" y="98" text-anchor="middle" font-size="12" fill="#62626b">메일 · 캘린더 · 커넥터</text>
+  <rect x="520" y="180" width="180" height="90" rx="10" fill="#ffffff" stroke="#62626b" stroke-width="1.5"/>
+  <text x="610" y="214" text-anchor="middle" font-size="14" font-weight="700" fill="#1b1b1f">자체 클라우드 PC</text>
+  <text x="610" y="238" text-anchor="middle" font-size="12" fill="#62626b">브라우저 · 기기가 꺼져도 실행</text>
+  <line x1="170" y1="155" x2="262" y2="155" stroke="#2f5bea" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="455" y1="130" x2="517" y2="92" stroke="#2f5bea" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="455" y1="185" x2="517" y2="222" stroke="#2f5bea" stroke-width="2" marker-end="url(#a)"/>
+  <defs><marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2f5bea"/></marker></defs>
+  <text x="360" y="280" text-anchor="middle" font-size="12" fill="#62626b">출처 글을 바탕으로 다시 그림</text>
+</svg>

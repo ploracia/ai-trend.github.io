@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>앤트로픽, 내부 모델 위험 평가 상향… 자동화 AI 연구 위험 '불확실' | AI 비밀 레시피</title>
+  <meta name="description" content="앤트로픽이 내부 모델 Model 7의 위험 등급을 올리고 다음 학습 일정을 늦췄다는 보도를 정리했습니다. 개발자가 알아 둘 점을 함께 적었습니다." />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <style>
+    :root {
+      --bg: #f7f6f2; --surface: #ffffff; --text: #1b1b1f; --muted: #62626b; --line: #e3e1da;
+      --accent: #2f5bea; --accent-soft: #e8eefe; --pos: #1f8a5b; --pos-soft: #e5f4ec; --neg: #c2412d; --neg-soft: #fbeae6;
+      --radius: 14px;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #111214; --surface: #1a1b1f; --text: #ececf0; --muted: #9a9aa5; --line: #2c2d33;
+        --accent: #7c9cff; --accent-soft: #1f2640; --pos: #4cc38a; --pos-soft: #16291f; --neg: #f0806c; --neg-soft: #2e1b17;
+      }
+    }
+    :root[data-theme="dark"] {
+      --bg: #111214; --surface: #1a1b1f; --text: #ececf0; --muted: #9a9aa5; --line: #2c2d33;
+      --accent: #7c9cff; --accent-soft: #1f2640; --pos: #4cc38a; --pos-soft: #16291f; --neg: #f0806c; --neg-soft: #2e1b17;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; background: var(--bg); color: var(--text);
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      line-height: 1.8; -webkit-font-smoothing: antialiased; word-break: keep-all;
+    }
+    a { color: var(--accent); }
+    header.site { border-bottom: 1px solid var(--line); background: var(--bg); position: sticky; top: 0; z-index: 10; }
+    header.site .in { max-width: 760px; margin: 0 auto; padding: 0 20px; height: 56px; display: flex; align-items: center; justify-content: space-between; }
+    .logo { font-weight: 800; color: var(--text); text-decoration: none; display: flex; gap: 8px; align-items: center; }
+    .logo-mark { width: 24px; height: 24px; border-radius: 7px; background: var(--accent); color: #fff; display: grid; place-items: center; font-size: 12px; }
+    .back { font-size: 14px; color: var(--muted); text-decoration: none; }
+    .back:hover { color: var(--text); }
+
+    article { max-width: 760px; margin: 0 auto; padding: 48px 20px 64px; }
+    h1 { font-size: clamp(28px, 5vw, 40px); line-height: 1.25; letter-spacing: -0.03em; margin: 16px 0 12px; }
+    .byline { color: var(--muted); font-size: 14px; display: flex; gap: 14px; flex-wrap: wrap; }
+    .lead { font-size: 18px; color: var(--muted); margin: 24px 0 8px; }
+
+    .toc { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 22px; margin: 28px 0 8px; }
+    .toc b { font-size: 14px; }
+    .toc ol { margin: 8px 0 0; padding-left: 20px; columns: 2; column-gap: 28px; font-size: 14px; }
+    .toc a { color: var(--text); text-decoration: none; }
+    .toc a:hover { color: var(--accent); }
+    @media (max-width: 560px) { .toc ol { columns: 1; } }
+
+    h2 { font-size: 23px; letter-spacing: -0.02em; margin: 52px 0 14px; padding-top: 8px; scroll-margin-top: 72px; }
+    h2 .no { color: var(--accent); margin-right: 8px; font-variant-numeric: tabular-nums; }
+    h3 { font-size: 17.5px; margin: 28px 0 8px; }
+    p { margin: 0 0 14px; font-size: 16.5px; }
+    ul, ol { padding-left: 22px; }
+    li { margin: 6px 0; font-size: 16px; }
+    strong { font-weight: 700; }
+
+    .callout { background: var(--accent-soft); border-radius: 12px; padding: 16px 18px; margin: 18px 0; font-size: 15.5px; }
+    .callout b { display: block; margin-bottom: 4px; }
+
+    table { width: 100%; border-collapse: collapse; font-size: 14.5px; margin: 12px 0 18px; background: var(--surface); border-radius: 12px; overflow: hidden; border: 1px solid var(--line); }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { font-size: 13px; color: var(--muted); font-weight: 600; background: var(--bg); }
+    tr:last-child td { border-bottom: 0; }
+    .tbl { overflow-x: auto; }
+
+    .timeline { list-style: none; padding: 0; margin: 16px 0; border-left: 2px solid var(--line); }
+    .timeline li { position: relative; padding: 0 0 14px 20px; margin: 0; }
+    .timeline li::before { content: ""; position: absolute; left: -7px; top: 9px; width: 12px; height: 12px; border-radius: 50%; background: var(--accent); }
+    .timeline time { display: block; font-size: 13px; color: var(--muted); font-weight: 600; }
+
+    .actions { display: grid; gap: 12px; margin: 16px 0; }
+    .action { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; }
+    .action h4 { margin: 0 0 4px; font-size: 16px; }
+    .action p { margin: 0; font-size: 15px; color: var(--muted); }
+    .action code { font-size: 13.5px; background: var(--bg); padding: 1px 6px; border-radius: 5px; color: var(--text); }
+
+    .future { border-radius: 12px; padding: 18px 20px; margin: 12px 0; }
+    .future.pos { background: var(--pos-soft); border-left: 4px solid var(--pos); }
+    .future.neg { background: var(--neg-soft); border-left: 4px solid var(--neg); }
+    .future ul { margin: 6px 0 0; }
+
+    .conclusion { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px 24px; }
+    .conclusion p:last-child { margin-bottom: 0; }
+
+    .refs { font-size: 14.5px; }
+    .refs li { word-break: break-all; }
+    .refs .src { color: var(--muted); font-size: 13px; }
+
+    footer { max-width: 760px; margin: 0 auto; padding: 24px 20px 48px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+    footer a { color: var(--muted); }
+    .summary3 { background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 12px; padding: 16px 20px; margin: 24px 0 12px; }
+    .summary3 b { display: block; font-size: 14px; color: var(--accent); margin-bottom: 6px; }
+    .summary3 ol { margin: 0; padding-left: 20px; }
+    .summary3 li { font-size: 16px; margin: 4px 0; }
+    .newsbox { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: baseline; font-size: 14px; color: var(--muted); background: var(--bg); border: 1px dashed var(--line); border-radius: 10px; padding: 10px 14px; margin: 0 0 8px; }
+    .newsbox .lbl { font-weight: 700; color: var(--text); }
+    .newsbox .what { color: var(--text); flex: 1 1 260px; }
+    .related { max-width: 760px; margin: 0 auto; padding: 0 20px 40px; }
+    .related h2 { font-size: 18px; margin: 0 0 12px; }
+    .related-list { display: grid; gap: 10px; }
+    .related-list a { display: block; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; text-decoration: none; color: var(--text); }
+    .related-list a:hover { border-color: var(--accent); }
+    .related-list .r { font-size: 12.5px; color: var(--accent); font-weight: 700; display: block; }
+    .related-list .t { font-size: 15.5px; font-weight: 600; }
+  </style>
+  <link rel="stylesheet" href="../assets/article.css?v=20261023i" />
+
+</head>
+<body>
+  <header class="site">
+    <div class="in">
+      <a class="logo" href="../"><span class="logo-mark">AI</span>AI 비밀 레시피</a>
+      <a class="back" href="../">← 목록으로</a>
+    </div>
+  </header>
+
+<article>
+<h1>앤트로픽, 내부 모델 위험 평가 상향… 자동화 AI 연구 위험 '불확실'</h1>
+    <div class="byline"><span><time datetime="2026-12-12T08:20:00+09:00">2026.12.12 08:20 KST</time></span><span>읽는 시간 약 5분</span><span>#Anthropic #AI안전 #모델평가</span></div>
+
+    <div class="summary3">
+      <b>핵심 정리</b>
+      <ol>
+        <li>앤트로픽이 위험 보고서를 갱신하면서 오정렬(misalignment) 위험을 '매우 낮음'에서 '낮음'으로 올렸다고 보도됐습니다. 대상은 공개되지 않은 내부 모델 'Model 7'입니다.</li>
+        <li>자동화 AI 연구개발 위험은 '낮음'에서 '불확실'로 바뀌었고, 다음 대형 모델의 사전학습은 최소 6주 늦춰진다고 전해졌습니다.</li>
+        <li>개발자에게는 모델 능력이 올라갈수록 안전 평가가 출시 일정까지 바꿀 수 있다는 신호입니다.</li>
+      </ol>
+    </div>
+    <div class="newsbox"><span class="lbl">다룬 뉴스</span><span class="what">앤트로픽, 내부 모델 위험 평가 상향… 자동화 AI 연구 위험 '불확실'</span><span>발표 2026.12.10(미국 목요일), 보도 2026.12.11</span><span><a href="https://www.aljazeera.com/economy/2026/12/11/anthropic-says-catastrophic-ai-risks-have-grown-since-last-assessment">Al Jazeera</a></span><span><a href="https://qz.com/anthropic-ai-research-risk-uncertain-delays-training-121126">Quartz</a></span></div>
+    <p class="lead">모델이 스스로 AI 연구를 얼마나 돕는지가 안전 평가의 핵심 기준으로 올라오고 있습니다.</p>
+
+<h2 id="s1"><span class="no">01</span>이 이슈는 무엇인가?</h2>
+
+    <p><strong>앤트로픽이 자사 위험 보고서를 갱신해, 아직 공개하지 않은 내부 모델의 위험 등급을 올렸습니다.</strong></p>
+    <div class="callout">
+      <b>관련 용어</b>
+      <strong>오정렬(misalignment)</strong>은 AI가 개발자가 의도한 목표와 다르게 행동하는 것을 뜻합니다. 겉으로는 지시를 따르는 듯해도 실제 목표가 어긋날 수 있다는 뜻입니다.
+    </div>
+
+<h2 id="s2"><span class="no">02</span>누가 움직이나?</h2>
+
+    <div class="tbl"><table>
+      <thead><tr><th>구분</th><th>주체</th><th>역할</th></tr></thead>
+      <tbody>
+        <tr><td>보고서 발행</td><td><strong>앤트로픽</strong></td><td>81쪽 분량의 위험 보고서 업데이트 발표</td></tr>
+        <tr><td>대상 모델</td><td><strong>Model 7</strong></td><td>공개되지 않은 내부 모델</td></tr>
+        <tr><td>조직 변화</td><td><strong>앤트로픽</strong></td><td>100명이 넘는 인력을 정렬(alignment) 및 보안 업무로 재배치한 것으로 전해짐</td></tr>
+        <tr><td>보도</td><td><strong>Al Jazeera, Quartz 등</strong></td><td>발표 내용을 전하며 원문 보고서 내용을 요약</td></tr>
+      </tbody>
+    </table></div>
+
+<h2 id="s3"><span class="no">03</span>무슨 일이 있었나?</h2>
+
+    <h3>위험 등급 변경</h3>
+    <p>보도에 따르면 오정렬 위험은 8월 보고서의 '매우 낮음'에서 '낮음'으로 올라갔습니다. 자동화 AI 연구개발 위험은 '낮음'에서 '불확실'로 바뀌었습니다. 등급을 낮게 매기기 어렵다는 뜻에 가깝습니다.</p>
+    <h3>학습 일정 변화</h3>
+    <p>다음 대형 모델의 사전학습은 최소 6주 늦춰진다고 전해졌습니다. 위험 평가 결과가 개발 일정에 직접 반영된 사례로 볼 수 있습니다.</p>
+    <ul class="timeline">
+      <li><time>8월</time>직전 위험 보고서에서 오정렬 위험 '매우 낮음', 자동화 AI 연구 위험 '낮음'으로 평가(보도 기준)</li>
+      <li><time>12월 10일 (미국 목요일)</time>위험 보고서 업데이트 발표</li>
+      <li><time>12월 11일</time>Al Jazeera, Quartz 등이 보도</li>
+    </ul>
+    <div class="callout">
+      <b>입문 개발자를 위한 한 줄 요약</b>
+      <strong>모델 성능이 오를수록 안전 평가가 출시 속도를 정하는 요소가 되고 있습니다.</strong>
+    </div>
+
+<h2 id="s4"><span class="no">04</span>개발자가 해볼 것</h2>
+
+    <div class="actions">
+      <div class="action"><h4>1. 공개 위험 보고서 읽기</h4><p>모델을 고를 때 제공사가 내놓은 위험 보고서와 평가 항목을 함께 확인해 보세요.</p></div>
+      <div class="action"><h4>2. 자동화 작업의 안전 장치 점검</h4><p>에이전트가 코드를 쓰고 실행하는 흐름이 있다면, 실행 권한과 승인 단계를 명확히 나눠 두세요.</p></div>
+      <div class="action"><h4>3. 평가 기록 남기기</h4><p>자신의 프로젝트에서 모델이 잘못 답한 사례를 모아 두면, 나중에 모델을 비교할 때 기준이 됩니다.</p></div>
+    </div>
+
+<h2 id="s5"><span class="no">05</span>긍정적인 방향으로 간다면?</h2>
+
+    <div class="future pos"><ul>
+      <li><strong>위험을 먼저 드러냅니다.</strong> 공개 전에 위험을 평가하고 알리면 업계 전체의 기준이 높아집니다.</li>
+      <li><strong>안전 인력이 늘어납니다.</strong> 정렬과 보안 인력이 늘면 모델 출시 전 점검이 더 촘촘해질 수 있습니다.</li>
+      <li><strong>개발자가 고를 근거가 생깁니다.</strong> 위험 등급을 비교할 수 있으면 용도에 맞는 모델을 고르기 쉬워집니다.</li>
+    </ul></div>
+
+<h2 id="s6"><span class="no">06</span>부정적인 방향으로 간다면?</h2>
+
+    <div class="future neg"><ul>
+      <li><strong>출시가 늦어져 경쟁이 흔들릴 수 있습니다.</strong> 일정이 밀리면 다른 회사에 시장을 내줄 위험도 커집니다.</li>
+      <li><strong>등급 기준이 외부에서 검증되기 어렵습니다.</strong> '불확실'이라는 표현은 평가 방법을 함께 공개하지 않으면 해석이 갈립니다.</li>
+      <li><strong>내부 모델 정보는 아직 제한적입니다.</strong> 보도는 요약이므로 원문 보고서를 직접 확인해야 정확한 판단이 가능합니다.</li>
+    </ul></div>
+
+<h2 id="s7"><span class="no">07</span>입문 개발자에게 남는 것은?</h2>
+
+    <div class="conclusion"><p>이번 소식은 AI 안전 평가가 연구실 문제에서 제품 일정의 문제로 옮겨 가고 있음을 보여 줍니다. 입문 개발자에게는 모델을 쓰는 기준에 '위험 보고서를 읽는 습관'이 들어갈 필요가 있다는 뜻입니다.</p><p>이번 주에 사용하는 모델의 제공사 안전 문서를 한 번 찾아 읽어 보세요. 어떤 위험을 어떻게 다루는지 알면 프로젝트의 안전 장치를 설계하기 쉬워집니다.</p></div>
+
+<h2 id="s8"><span class="no">08</span>참고 자료</h2>
+
+    <ol class="refs">
+      <li><a href="https://www.aljazeera.com/economy/2026/12/11/anthropic-says-catastrophic-ai-risks-have-grown-since-last-assessment">Anthropic says 'catastrophic' AI risks have grown since last assessment (Al Jazeera, 2026.12.11)</a> <span class="src">— 기사 본문을 읽어 등급 변화, 6주 지연, 인력 재배치 내용을 확인함</span></li>
+      <li><a href="https://qz.com/anthropic-ai-research-risk-uncertain-delays-training-121126">Anthropic calls AI R&D risk 'uncertain,' delays next model training (Quartz, 2026.12.11)</a> <span class="src">— 기사 본문을 읽어 자동화 AI 연구 위험 등급 변화와 학습 지연을 확인함. 앤트로픽 원문 보고서는 열어 보지 못함</span></li>
+    </ol>
+</article>
+
+<section class="related">
+  <h2>오늘의 다른 뉴스</h2>
+  <div class="related-list"><a href="2026-12-12-nvidia-chip-diversion-safeguards.html"><span class="r">오늘의 뉴스 2위</span><span class="t">엔비디아, 중국 칩 우회 반출 막을 안전장치 발표</span></a><a href="2026-12-12-google-gemini-transcribe.html"><span class="r">오늘의 뉴스 3위</span><span class="t">구글, 음성 인식 모델 Gemini Transcribe 1·Live 1 공개</span></a></div>
+</section>
+
+  <footer>
+    <span>© 2026 AI 비밀 레시피</span>
+    <a href="../">← 전체 리포트 보기</a>
+  </footer>
+
+  <script>
+    (function () {
+      try { const t = localStorage.getItem("theme"); if (t) document.documentElement.setAttribute("data-theme", t); } catch (e) {}
+    })();
+  </script>
+  <script src="../assets/article.js?v=20261023g"></script>
+</body>
+</html>
