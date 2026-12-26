@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kimi K3.2 Flash: 싸고 빠른 100만 토큰 모델, 입문 개발자가 알아야 할 것 | AI 비밀 레시피</title>
+  <meta name="description" content="Moonshot AI가 공개한 빠른 모델 Kimi K3.2 Flash의 가격, 1M 컨텍스트, 공개 일정과 입문 개발자가 볼 점을 정리했습니다." />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <style>
+    :root {
+      --bg: #f7f6f2; --surface: #ffffff; --text: #1b1b1f; --muted: #62626b; --line: #e3e1da;
+      --accent: #2f5bea; --accent-soft: #e8eefe; --pos: #1f8a5b; --pos-soft: #e5f4ec; --neg: #c2412d; --neg-soft: #fbeae6;
+      --radius: 14px;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #111214; --surface: #1a1b1f; --text: #ececf0; --muted: #9a9aa5; --line: #2c2d33;
+        --accent: #7c9cff; --accent-soft: #1f2640; --pos: #4cc38a; --pos-soft: #16291f; --neg: #f0806c; --neg-soft: #2e1b17;
+      }
+    }
+    :root[data-theme="dark"] {
+      --bg: #111214; --surface: #1a1b1f; --text: #ececf0; --muted: #9a9aa5; --line: #2c2d33;
+      --accent: #7c9cff; --accent-soft: #1f2640; --pos: #4cc38a; --pos-soft: #16291f; --neg: #f0806c; --neg-soft: #2e1b17;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; background: var(--bg); color: var(--text);
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      line-height: 1.8; -webkit-font-smoothing: antialiased; word-break: keep-all;
+    }
+    a { color: var(--accent); }
+    header.site { border-bottom: 1px solid var(--line); background: var(--bg); position: sticky; top: 0; z-index: 10; }
+    header.site .in { max-width: 760px; margin: 0 auto; padding: 0 20px; height: 56px; display: flex; align-items: center; justify-content: space-between; }
+    .logo { font-weight: 800; color: var(--text); text-decoration: none; display: flex; gap: 8px; align-items: center; }
+    .logo-mark { width: 24px; height: 24px; border-radius: 7px; background: var(--accent); color: #fff; display: grid; place-items: center; font-size: 12px; }
+    .back { font-size: 14px; color: var(--muted); text-decoration: none; }
+    .back:hover { color: var(--text); }
+
+    article { max-width: 760px; margin: 0 auto; padding: 48px 20px 64px; }
+    .eyebrow { display: inline-block; font-size: 13px; font-weight: 600; color: var(--accent); background: var(--accent-soft); padding: 4px 10px; border-radius: 999px; }
+    h1 { font-size: clamp(28px, 5vw, 40px); line-height: 1.25; letter-spacing: -0.03em; margin: 16px 0 12px; }
+    .byline { color: var(--muted); font-size: 14px; display: flex; gap: 14px; flex-wrap: wrap; }
+    .lead { font-size: 18px; color: var(--muted); margin: 24px 0 8px; }
+
+    .toc { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 22px; margin: 28px 0 8px; }
+    .toc b { font-size: 14px; }
+    .toc ol { margin: 8px 0 0; padding-left: 20px; columns: 2; column-gap: 28px; font-size: 14px; }
+    .toc a { color: var(--text); text-decoration: none; }
+    .toc a:hover { color: var(--accent); }
+    @media (max-width: 560px) { .toc ol { columns: 1; } }
+
+    h2 { font-size: 23px; letter-spacing: -0.02em; margin: 52px 0 14px; padding-top: 8px; scroll-margin-top: 72px; }
+    h2 .no { color: var(--accent); margin-right: 8px; font-variant-numeric: tabular-nums; }
+    h3 { font-size: 17.5px; margin: 28px 0 8px; }
+    p { margin: 0 0 14px; font-size: 16.5px; }
+    ul, ol { padding-left: 22px; }
+    li { margin: 6px 0; font-size: 16px; }
+    strong { font-weight: 700; }
+
+    .callout { background: var(--accent-soft); border-radius: 12px; padding: 16px 18px; margin: 18px 0; font-size: 15.5px; }
+    .callout b { display: block; margin-bottom: 4px; }
+
+    table { width: 100%; border-collapse: collapse; font-size: 14.5px; margin: 12px 0 18px; background: var(--surface); border-radius: 12px; overflow: hidden; border: 1px solid var(--line); }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { font-size: 13px; color: var(--muted); font-weight: 600; background: var(--bg); }
+    tr:last-child td { border-bottom: 0; }
+    .tbl { overflow-x: auto; }
+
+    .timeline { list-style: none; padding: 0; margin: 16px 0; border-left: 2px solid var(--line); }
+    .timeline li { position: relative; padding: 0 0 14px 20px; margin: 0; }
+    .timeline li::before { content: ""; position: absolute; left: -7px; top: 9px; width: 12px; height: 12px; border-radius: 50%; background: var(--accent); }
+    .timeline time { display: block; font-size: 13px; color: var(--muted); font-weight: 600; }
+
+    .actions { display: grid; gap: 12px; margin: 16px 0; }
+    .action { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; }
+    .action h4 { margin: 0 0 4px; font-size: 16px; }
+    .action p { margin: 0; font-size: 15px; color: var(--muted); }
+    .action code { font-size: 13.5px; background: var(--bg); padding: 1px 6px; border-radius: 5px; color: var(--text); }
+
+    .future { border-radius: 12px; padding: 18px 20px; margin: 12px 0; }
+    .future.pos { background: var(--pos-soft); border-left: 4px solid var(--pos); }
+    .future.neg { background: var(--neg-soft); border-left: 4px solid var(--neg); }
+    .future ul { margin: 6px 0 0; }
+
+    .conclusion { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px 24px; }
+    .conclusion p:last-child { margin-bottom: 0; }
+
+    .refs { font-size: 14.5px; }
+    .refs li { word-break: break-all; }
+    .refs .src { color: var(--muted); font-size: 13px; }
+
+    footer { max-width: 760px; margin: 0 auto; padding: 24px 20px 48px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+    footer a { color: var(--muted); }
+    .summary3 { background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 12px; padding: 16px 20px; margin: 24px 0 12px; }
+    .summary3 b { display: block; font-size: 14px; color: var(--accent); margin-bottom: 6px; }
+    .summary3 ol { margin: 0; padding-left: 20px; }
+    .summary3 li { font-size: 16px; margin: 4px 0; }
+    .newsbox { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: baseline; font-size: 14px; color: var(--muted); background: var(--bg); border: 1px dashed var(--line); border-radius: 10px; padding: 10px 14px; margin: 0 0 8px; }
+    .newsbox .lbl { font-weight: 700; color: var(--text); }
+    .newsbox .what { color: var(--text); flex: 1 1 260px; }
+    .related { max-width: 760px; margin: 0 auto; padding: 0 20px 40px; }
+    .related h2 { font-size: 18px; margin: 0 0 12px; }
+    .related-list { display: grid; gap: 10px; }
+    .related-list a { display: block; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; text-decoration: none; color: var(--text); }
+    .related-list a:hover { border-color: var(--accent); }
+    .related-list .r { font-size: 12.5px; color: var(--accent); font-weight: 700; display: block; }
+    .related-list .t { font-size: 15.5px; font-weight: 600; }
+
+    /* 인사이트 전용 */
+    .cats { display: flex; flex-wrap: wrap; gap: 6px 8px; align-items: center; margin: 14px 0 0; font-size: 13px; color: var(--muted); }
+    .cats .lbl { font-weight: 700; margin-right: 2px; }
+    .cats a { font-size: 12.5px; font-weight: 600; text-decoration: none; color: var(--text); border: 1px solid var(--line); background: var(--surface); border-radius: 6px; padding: 2px 8px; }
+    .cats a:hover { border-color: var(--accent); color: var(--accent); }
+    .cats .sep { width: 10px; }
+    figure.fig { margin: 22px 0; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+    figure.fig img, figure.fig svg { display: block; width: 100%; height: auto; }
+    figure.fig figcaption { font-size: 13.5px; color: var(--muted); padding: 10px 16px; border-top: 1px solid var(--line); }
+    figure.fig figcaption .credit { display: block; font-size: 12px; margin-top: 2px; }
+    .srcfig { display: flex; gap: 12px; align-items: center; background: var(--bg); border: 1px dashed var(--line); border-radius: 12px; padding: 12px 16px; margin: 14px 0; font-size: 14.5px; }
+    .srcfig::before { content: "🖼"; font-size: 20px; }
+    .buzz { display: grid; gap: 10px; margin: 14px 0; }
+    .buzz div { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px; font-size: 15px; }
+    .buzz .who { display: block; font-size: 12.5px; color: var(--muted); margin-top: 4px; }
+    pre { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; overflow-x: auto; font-size: 13.5px; line-height: 1.6; }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  </style>
+  <link rel="stylesheet" href="../assets/article.css?v=20261023i" />
+</head>
+<body>
+  <header class="site">
+    <div class="in">
+      <a class="logo" href="../#insights"><span class="logo-mark">AI</span>AI 비밀 레시피</a>
+      <a class="back" href="../#insights">← 인사이트 목록</a>
+    </div>
+  </header>
+
+  <article>
+    <h1>Kimi K3.2 Flash: 싸고 빠른 100만 토큰 모델, 입문 개발자가 알아야 할 것</h1>
+    <div class="byline"><span><time datetime="2026-12-23T16:16:28+09:00">2026.12.23 16:16 KST</time></span><span>읽는 시간 약 7분</span></div>
+    <div class="cats">
+      <span class="lbl">나라</span>
+      <a href="../#insights/country/중국">중국</a>
+      <span class="sep"></span>
+      <span class="lbl">기업</span>
+      <a href="../#insights/company/Moonshot%20AI">Moonshot AI</a>
+      <a href="../#insights/company/Huawei">Huawei</a>
+    </div>
+
+    <div class="summary3">
+      <b>3줄 요약</b>
+      <ol>
+        <li>중국 Moonshot AI가 빠른 저가형 모델 Kimi K3.2 Flash를 공개했고, 한 번에 읽을 수 있는 글자 양(컨텍스트)은 100만 토큰이다.</li>
+        <li>입력 100만 토큰당 0.30달러, 출력 100만 토큰당 1.20달러로 책정했고, 지금은 Kimi 앱·웹 등에서 먼저 쓸 수 있으며 API와 가중치 공개는 "몇 주 안에" 예고됐다.</li>
+        <li>입문 개발자에게는 "가장 똑똑한 모델"보다 "싸고 빠른 모델을 어디에 쓸지 고르는 감각"을 익힐 좋은 재료다.</li>
+      </ol>
+    </div>
+    <div class="newsbox"><span class="lbl">다룬 모델</span><span class="what">Kimi K3.2 Flash</span><span>근거 글 4개 (공식 2, 2차 보도 1, 릴리스 모음 1)</span></div>
+
+    <p class="lead">오늘 AI 개발자 커뮤니티에서 눈에 띈 것은 큰 모델 경쟁이 아니라 "싸고 빠른 모델"이었습니다. Moonshot AI는 Kimi K3.2 Flash를 발표하면서 가격과 긴 입력 처리 능력을 앞세웠습니다. 다만 벤치마크 수치는 공식 글에서 그래프 이미지로만 제시돼 이 글에서는 숫자를 옮기지 않았습니다.</p>
+
+    <nav class="toc">
+      <b>목차</b>
+      <ol>
+        <li><a href="#s1">한눈에 보기</a></li>
+        <li><a href="#s2">어떻게 동작하나요</a></li>
+        <li><a href="#s3">왜 지금 화제인가요</a></li>
+        <li><a href="#s4">관련 나라·기업</a></li>
+        <li><a href="#s5">기존 방식과 무엇이 다른가</a></li>
+        <li><a href="#s6">직접 해 보기</a></li>
+        <li><a href="#s7">주의할 점과 한계</a></li>
+        <li><a href="#s8">정리</a></li>
+        <li><a href="#s9">참고한 글</a></li>
+      </ol>
+    </nav>
+
+    <h2 id="s1"><span class="no">01</span>한눈에 보기</h2>
+    <p>AI 모델은 글을 "토큰"이라는 작은 조각으로 나눠 읽고 씁니다. 영어 단어 하나, 한글 한두 글자가 대략 한 토큰에 해당합니다. 컨텍스트 창은 모델이 한 번에 붙잡고 있을 수 있는 토큰의 총량인데, 책상 크기에 비유할 수 있습니다. 책상이 넓으면 참고 자료를 많이 펼쳐 놓고 일할 수 있지만, 펼친 만큼 비용과 시간이 듭니다. K3.2 Flash는 이 책상을 100만 토큰 크기로 넓히면서도 "빠르고 싼" 쪽에 무게를 둔 모델입니다.</p>
+    <figure class="fig">
+      <img src="img/2026-12-23-kimi-k3-2-flash-1.svg" alt="긴 코드나 문서가 입력으로 들어가 Kimi K3.2 Flash를 거쳐 요약이나 답변으로 나가는 흐름 그림" />
+      <figcaption>그림 1. 입력이 길어도 모델을 거쳐 출력이 나오는 흐름. 과금은 토큰 단위로 이뤄집니다.<span class="credit">출처 글을 바탕으로 다시 그림</span></figcaption>
+    </figure>
+    <div class="callout"><b>용어 풀이</b>
+      • <strong>토큰</strong>: 모델이 글을 나누어 읽는 최소 단위이자 과금 단위<br />
+      • <strong>컨텍스트 창(1M)</strong>: 한 번에 다룰 수 있는 입력 길이. 1M은 약 100만 토큰<br />
+      • <strong>Flash</strong>: 응답 속도와 비용을 우선한 등급의 모델 이름<br />
+      • <strong>가중치 공개</strong>: 모델의 학습 결과 파일을 누구나 내려받아 돌릴 수 있게 하는 것
+    </div>
+
+    <h2 id="s2"><span class="no">02</span>어떻게 동작하나요</h2>
+    <p>순서는 단순합니다. 먼저 개발자가 긴 코드, 문서, 대화 기록을 입력으로 보냅니다. 모델은 이 토큰들을 읽고 어디가 중요한지 찾은 뒤 답을 한 토큰씩 만들어 냅니다. 이때 비용은 두 군데에서 생깁니다. 입력 토큰을 읽는 비용과 출력 토큰을 쓰는 비용입니다. 공식 발표에 따르면 K3.2 Flash는 입력 100만 토큰에 0.30달러, 출력 100만 토큰에 1.20달러이고, 같은 입력이 반복될 때 쓰는 캐시 읽기는 100만 토큰당 0.006달러로 안내됐습니다.</p>
+    <p>발표문은 이 모델이 이미지와 영상 입력을 다룰 수 있다고 밝혔고, 더 어려운 작업에서는 상위 모델 K3.1 Pro가 여전히 더 강하다는 점도 함께 적었습니다. 즉 "모든 일을 이기는 모델"이 아니라 "많이 읽고 빨리 대답해야 하는 일"에 맞춘 모델로 보는 편이 정확합니다.</p>
+    <figure class="fig">
+      <img src="img/2026-12-23-kimi-k3-2-flash-2.svg" alt="백만 토큰당 가격을 비교한 막대 그래프. K3.2 Flash 입력 0.30달러, K3 입력 3.00달러, K3.2 Flash 출력 1.20달러, K3 출력 15.00달러" />
+      <figcaption>그림 2. 공식 발표 가격 비교. K3 수치는 같은 회사의 K3 가격 안내 페이지 기준입니다.<span class="credit">출처 글을 바탕으로 다시 그림</span></figcaption>
+    </figure>
+
+    <h2 id="s3"><span class="no">03</span>왜 지금 화제인가요</h2>
+    <p>이번 주에는 Mistral, Meta, NVIDIA 등이 소형·중형 모델을 잇달아 내놓았습니다. 개발자들은 "최고 성능"보다 "같은 돈으로 얼마나 많이 돌릴 수 있나"에 점점 더 관심을 두고 있습니다. K3.2 Flash는 그 흐름 한가운데 놓인 발표입니다. 다만 개발자 반응을 모은 글은 아직 많지 않고, 발표 직전에 나온 유출 보도가 먼저 퍼졌다는 점도 함께 봐야 합니다.</p>
+    <div class="buzz">
+      <div>Moonshot AI가 Kimi 앱·웹·Kimi Code 등에서 바로 쓸 수 있다고 밝혔고, API와 가중치는 "몇 주 안"에 열겠다고 예고했습니다.<span class="who"><a href="https://www.kimi.com/en/blog/kimi-k3-2-flash">Kimi 공식 블로그</a> · 발표 시각 미표기</span></div>
+      <div>2차 보도 매체는 발표 전 X 게시물과 유출 정보를 바탕으로 1M 컨텍스트와 이미지·영상 입력을 먼저 전했습니다. 확정 정보는 공식 발표로 다시 확인해야 합니다.<span class="who"><a href="https://phemex.com/news/article/moonshot-ai-reveals-kimi-k32-flash-first-flashclass-model-with-1m-context-window-107070">Phemex 뉴스</a> · 2026.12.19 (2차 보도)</span></div>
+      <div>12월 릴리스를 정리한 목록에서는 이 발표가 "Moonshot의 첫 빠르고 저렴한 Kimi 모델"로 소개됐습니다.<span class="who"><a href="https://ai-tldr.dev/releases/archive/2026-12/">AI 릴리스 아카이브 (12월)</a> · 12.22 항목</span></div>
+    </div>
+
+    <h2 id="s4"><span class="no">04</span>관련 나라·기업</h2>
+    <div class="tbl"><table>
+      <thead><tr><th>구분</th><th>이름</th><th>어떤 관련이 있나</th></tr></thead>
+      <tbody>
+        <tr><td>나라</td><td>중국</td><td>모델을 만든 Moonshot AI의 본거지</td></tr>
+        <tr><td>기업</td><td>Moonshot AI</td><td>Kimi 시리즈를 개발하고 발표한 회사</td></tr>
+        <tr><td>기업</td><td>Huawei</td><td>공식 발표에서 Ascend 950DT 칩에 맞춰 최적화했다고 밝힌 하드웨어 파트너</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2 id="s5"><span class="no">05</span>기존 방식과 무엇이 다른가</h2>
+    <p>기존에는 긴 문서를 다룰 때 큰 모델을 쓰거나, 글을 잘게 잘라 여러 번 나눠 보내는 방식이 흔했습니다. 전자는 비싸고 느리고, 후자는 문맥이 끊기기 쉽습니다. K3.2 Flash는 긴 입력을 한 번에 넣으면서 가격을 낮추는 쪽을 택했다는 점이 특징입니다. 아래는 공식 발표와 같은 회사의 K3 가격 안내를 나란히 놓은 표입니다.</p>
+    <div class="tbl"><table>
+      <thead><tr><th>비교 항목</th><th>Kimi K3 (기존 상위 모델)</th><th>Kimi K3.2 Flash</th></tr></thead>
+      <tbody>
+        <tr><td>입력 가격 (100만 토큰)</td><td>3.00달러 (캐시 미스 기준)</td><td>0.30달러</td></tr>
+        <tr><td>출력 가격 (100만 토큰)</td><td>15.00달러</td><td>1.20달러</td></tr>
+        <tr><td>컨텍스트 창</td><td>1,048,576 토큰</td><td>1M 컨텍스트 (공식 발표 문구)</td></tr>
+        <tr><td>입력 형식</td><td>이번 확인 범위에서는 명시된 내용 없음</td><td>이미지·영상 입력 지원 (공식 발표 문구)</td></tr>
+        <tr><td>현재 쓸 수 있는 곳</td><td>API 및 Kimi 서비스</td><td>Kimi 앱·웹·Kimi Code 등 (API는 예고 단계)</td></tr>
+      </tbody>
+    </table></div>
+    <p>표의 가격 차이는 두 회사 페이지의 숫자를 나란히 놓은 것이고, 캐시 적중 가격이나 할인 조건은 그대로 반영하지 않았습니다. 실제 청구액은 사용 패턴에 따라 달라지므로 공식 가격표로 확인하세요.</p>
+
+    <h2 id="s6"><span class="no">06</span>직접 해 보기</h2>
+    <p>API와 가중치 공개는 아직 "예고" 단계라서, 오늘 당장 할 수 있는 일은 가격을 직접 계산해 보는 것입니다. 아래 코드는 네트워크 호출이 없고, 위 공식 가격만 넣어 비용을 계산하는 예시입니다. 입문 개발자가 "토큰 한 번에 얼마인가"라는 감각을 익히는 데 쓰세요.</p>
+    <pre><code># 공식 발표 가격 (달러 / 100만 토큰)
+PRICE_IN = 0.30   # 입력
+PRICE_OUT = 1.20  # 출력
+
+def estimate_cost(input_tokens: int, output_tokens: int) -> float:
+    return input_tokens / 1_000_000 * PRICE_IN + output_tokens / 1_000_000 * PRICE_OUT
+
+# 예: 긴 코드베이스 50만 토큰을 읽고 답변 2만 토큰을 받는 경우
+print(f"약 {estimate_cost(500_000, 20_000):.3f} 달러")</code></pre>
+    <div class="actions">
+      <div class="action"><h4>1단계: 공식 가격표 읽기</h4><p>Kimi 공식 블로그에서 입력·출력·캐시 가격을 직접 찾아 메모장에 적어 보세요.</p></div>
+      <div class="action"><h4>2단계: 내 작업의 토큰 수 가늠하기</h4><p>평소 쓰는 코드 파일 하나의 글자 수를 세고, 대략 토큰 수로 바꿔 보세요. 정확한 수치는 모델 제공사가 안내하는 토큰 계산 도구로 확인하는 것이 안전합니다.</p></div>
+      <div class="action"><h4>3단계: API 공개를 기다리며 준비하기</h4><p>API 키 발급과 요금 한도 설정은 공개 시점에 공식 문서에서 확인하세요. 지금은 프롬프트를 "긴 입력 + 짧은 답" 구조로 정리해 두면 나중에 비교 실험하기 좋습니다.</p></div>
+    </div>
+
+    <h2 id="s7"><span class="no">07</span>주의할 점과 한계</h2>
+    <ul>
+      <li>벤치마크 점수는 공식 글에서 그래프 이미지로만 제시됐고, 이 글에서는 숫자를 확인하지 못해 옮기지 않았습니다. 성능 비교는 직접 여러 작업으로 해 보세요.</li>
+      <li>공식 발표 자체가 "상위 모델 K3.1 Pro보다 어려운 작업에서는 여전히 약하다"고 밝혔습니다. 복잡한 설계나 어려운 추론에는 상위 모델이 필요할 수 있습니다.</li>
+      <li>발표 날짜와 시각은 공식 페이지에 적혀 있지 않습니다. 2차 보도는 12월 19일로 적었지만 유출 정보에 기댄 내용이라, 날짜는 확정 정보로 쓰지 않았습니다.</li>
+      <li>API 제공과 가중치 공개는 "몇 주 안"이라는 예고뿐입니다. 라이선스, 파라미터 수, 로컬 실행 가능 여부는 공개 후에 확인해야 합니다.</li>
+      <li>이미지·영상 입력을 실제로 어떤 품질로 다루는지는 아직 독립적인 검증 글이 많지 않습니다.</li>
+    </ul>
+
+    <h2 id="s8"><span class="no">08</span>정리</h2>
+    <div class="conclusion">
+      <p>Kimi K3.2 Flash의 핵심은 "100만 토큰을 싸고 빠르게 읽는 것"입니다. 공식 발표 기준으로 입력 100만 토큰 0.30달러, 출력 1.20달러라는 가격은 긴 문서를 반복해서 다루는 작업에 현실적인 선택지를 줍니다. 입문 개발자라면 모델 이름보다 토큰, 컨텍스트, 가격이라는 세 단어를 먼저 익히는 것이 좋습니다. 이 세 가지를 알면 다음에 어떤 모델이 나와도 비용과 성능을 스스로 따져 볼 수 있습니다.</p>
+      <p>지금은 발표문과 가격표로 감각을 잡아 두고, API와 가중치가 열리면 같은 질문으로 직접 비교해 보세요. 벤치마크 그래프와 실제 사용 후기가 쌓이면 그때 "어떤 일에 쓸지"를 정하면 충분합니다.</p>
+    </div>
+
+    <h2 id="s9"><span class="no">09</span>참고한 글</h2>
+    <ol class="refs">
+      <li><a href="https://www.kimi.com/en/blog/kimi-k3-2-flash">Kimi K3.2 Flash 공식 발표 (Kimi 블로그)</a> <span class="src">Moonshot AI · 발표 날짜 미표기</span></li>
+      <li><a href="https://www.kimi.com/resources/kimi-k3-pricing">Kimi K3 요금제 안내 (K3 API 가격 기준)</a> <span class="src">Kimi · 2026.12.08</span></li>
+      <li><a href="https://ai-tldr.dev/releases/archive/2026-12/">AI 릴리스 아카이브 2026년 12월</a> <span class="src">ai-tldr.dev · 12.22 항목</span></li>
+      <li><a href="https://phemex.com/news/article/moonshot-ai-reveals-kimi-k32-flash-first-flashclass-model-with-1m-context-window-107070">Moonshot AI reveals Kimi K3.2 Flash (2차 보도, 유출 기반)</a> <span class="src">Phemex News · 2026.12.19</span></li>
+    </ol>
+  </article>
+
+  <footer>
+    <span>© 2026 AI 비밀 레시피</span>
+    <a href="../#insights">← 전체 인사이트 보기</a>
+  </footer>
+
+  <script>
+    (function () {
+      try { const t = localStorage.getItem("theme"); if (t) document.documentElement.setAttribute("data-theme", t); } catch (e) {}
+    })();
+  </script>
+  <script src="../assets/article.js?v=20261023g"></script>
+</body>
+</html>

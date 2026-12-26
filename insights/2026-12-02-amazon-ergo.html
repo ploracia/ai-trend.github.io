@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Amazon Ergo 인사이트 | AI 비밀 레시피</title>
+  <meta name="description" content="아마존 오픈 웨이트 모델 Ergo(1.1T, 활성 55B MoE)의 구조, 발표 수치의 한계, 입문 개발자가 해 볼 확인 순서를 정리했다." />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <style>
+    :root {
+      --bg: #f7f6f2; --surface: #ffffff; --text: #1b1b1f; --muted: #62626b; --line: #e3e1da;
+      --accent: #2f5bea; --accent-soft: #e8eefe; --pos: #1f8a5b; --pos-soft: #e5f4ec; --neg: #c2412d; --neg-soft: #fbeae6;
+      --radius: 14px;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #111214; --surface: #1a1b1f; --text: #ececf0; --muted: #9a9aa5; --line: #2c2d33;
+        --accent: #7c9cff; --accent-soft: #1f2640; --pos: #4cc38a; --pos-soft: #16291f; --neg: #f0806c; --neg-soft: #2e1b17;
+      }
+    }
+    :root[data-theme="dark"] {
+      --bg: #111214; --surface: #1a1b1f; --text: #ececf0; --muted: #9a9aa5; --line: #2c2d33;
+      --accent: #7c9cff; --accent-soft: #1f2640; --pos: #4cc38a; --pos-soft: #16291f; --neg: #f0806c; --neg-soft: #2e1b17;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; background: var(--bg); color: var(--text);
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      line-height: 1.8; -webkit-font-smoothing: antialiased; word-break: keep-all;
+    }
+    a { color: var(--accent); }
+    header.site { border-bottom: 1px solid var(--line); background: var(--bg); position: sticky; top: 0; z-index: 10; }
+    header.site .in { max-width: 760px; margin: 0 auto; padding: 0 20px; height: 56px; display: flex; align-items: center; justify-content: space-between; }
+    .logo { font-weight: 800; color: var(--text); text-decoration: none; display: flex; gap: 8px; align-items: center; }
+    .logo-mark { width: 24px; height: 24px; border-radius: 7px; background: var(--accent); color: #fff; display: grid; place-items: center; font-size: 12px; }
+    .back { font-size: 14px; color: var(--muted); text-decoration: none; }
+    .back:hover { color: var(--text); }
+
+    article { max-width: 760px; margin: 0 auto; padding: 48px 20px 64px; }
+    .eyebrow { display: inline-block; font-size: 13px; font-weight: 600; color: var(--accent); background: var(--accent-soft); padding: 4px 10px; border-radius: 999px; }
+    h1 { font-size: clamp(28px, 5vw, 40px); line-height: 1.25; letter-spacing: -0.03em; margin: 16px 0 12px; }
+    .byline { color: var(--muted); font-size: 14px; display: flex; gap: 14px; flex-wrap: wrap; }
+    .lead { font-size: 18px; color: var(--muted); margin: 24px 0 8px; }
+
+    .toc { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 22px; margin: 28px 0 8px; }
+    .toc b { font-size: 14px; }
+    .toc ol { margin: 8px 0 0; padding-left: 20px; columns: 2; column-gap: 28px; font-size: 14px; }
+    .toc a { color: var(--text); text-decoration: none; }
+    .toc a:hover { color: var(--accent); }
+    @media (max-width: 560px) { .toc ol { columns: 1; } }
+
+    h2 { font-size: 23px; letter-spacing: -0.02em; margin: 52px 0 14px; padding-top: 8px; scroll-margin-top: 72px; }
+    h2 .no { color: var(--accent); margin-right: 8px; font-variant-numeric: tabular-nums; }
+    h3 { font-size: 17.5px; margin: 28px 0 8px; }
+    p { margin: 0 0 14px; font-size: 16.5px; }
+    ul, ol { padding-left: 22px; }
+    li { margin: 6px 0; font-size: 16px; }
+    strong { font-weight: 700; }
+
+    .callout { background: var(--accent-soft); border-radius: 12px; padding: 16px 18px; margin: 18px 0; font-size: 15.5px; }
+    .callout b { display: block; margin-bottom: 4px; }
+
+    table { width: 100%; border-collapse: collapse; font-size: 14.5px; margin: 12px 0 18px; background: var(--surface); border-radius: 12px; overflow: hidden; border: 1px solid var(--line); }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { font-size: 13px; color: var(--muted); font-weight: 600; background: var(--bg); }
+    tr:last-child td { border-bottom: 0; }
+    .tbl { overflow-x: auto; }
+
+    .timeline { list-style: none; padding: 0; margin: 16px 0; border-left: 2px solid var(--line); }
+    .timeline li { position: relative; padding: 0 0 14px 20px; margin: 0; }
+    .timeline li::before { content: ""; position: absolute; left: -7px; top: 9px; width: 12px; height: 12px; border-radius: 50%; background: var(--accent); }
+    .timeline time { display: block; font-size: 13px; color: var(--muted); font-weight: 600; }
+
+    .actions { display: grid; gap: 12px; margin: 16px 0; }
+    .action { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; }
+    .action h4 { margin: 0 0 4px; font-size: 16px; }
+    .action p { margin: 0; font-size: 15px; color: var(--muted); }
+    .action code { font-size: 13.5px; background: var(--bg); padding: 1px 6px; border-radius: 5px; color: var(--text); }
+
+    .future { border-radius: 12px; padding: 18px 20px; margin: 12px 0; }
+    .future.pos { background: var(--pos-soft); border-left: 4px solid var(--pos); }
+    .future.neg { background: var(--neg-soft); border-left: 4px solid var(--neg); }
+    .future ul { margin: 6px 0 0; }
+
+    .conclusion { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px 24px; }
+    .conclusion p:last-child { margin-bottom: 0; }
+
+    .refs { font-size: 14.5px; }
+    .refs li { word-break: break-all; }
+    .refs .src { color: var(--muted); font-size: 13px; }
+
+    footer { max-width: 760px; margin: 0 auto; padding: 24px 20px 48px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+    footer a { color: var(--muted); }
+    .summary3 { background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 12px; padding: 16px 20px; margin: 24px 0 12px; }
+    .summary3 b { display: block; font-size: 14px; color: var(--accent); margin-bottom: 6px; }
+    .summary3 ol { margin: 0; padding-left: 20px; }
+    .summary3 li { font-size: 16px; margin: 4px 0; }
+    .newsbox { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: baseline; font-size: 14px; color: var(--muted); background: var(--bg); border: 1px dashed var(--line); border-radius: 10px; padding: 10px 14px; margin: 0 0 8px; }
+    .newsbox .lbl { font-weight: 700; color: var(--text); }
+    .newsbox .what { color: var(--text); flex: 1 1 260px; }
+    .related { max-width: 760px; margin: 0 auto; padding: 0 20px 40px; }
+    .related h2 { font-size: 18px; margin: 0 0 12px; }
+    .related-list { display: grid; gap: 10px; }
+    .related-list a { display: block; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; text-decoration: none; color: var(--text); }
+    .related-list a:hover { border-color: var(--accent); }
+    .related-list .r { font-size: 12.5px; color: var(--accent); font-weight: 700; display: block; }
+    .related-list .t { font-size: 15.5px; font-weight: 600; }
+
+    /* 이슈 전용 */
+    .cats { display: flex; flex-wrap: wrap; gap: 6px 8px; align-items: center; margin: 14px 0 0; font-size: 13px; color: var(--muted); }
+    .cats .lbl { font-weight: 700; margin-right: 2px; }
+    .cats a { font-size: 12.5px; font-weight: 600; text-decoration: none; color: var(--text); border: 1px solid var(--line); background: var(--surface); border-radius: 6px; padding: 2px 8px; }
+    .cats a:hover { border-color: var(--accent); color: var(--accent); }
+    .cats .sep { width: 10px; }
+    figure.fig { margin: 22px 0; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+    figure.fig img, figure.fig svg { display: block; width: 100%; height: auto; }
+    figure.fig figcaption { font-size: 13.5px; color: var(--muted); padding: 10px 16px; border-top: 1px solid var(--line); }
+    figure.fig figcaption .credit { display: block; font-size: 12px; margin-top: 2px; }
+    .srcfig { display: flex; gap: 12px; align-items: center; background: var(--bg); border: 1px dashed var(--line); border-radius: 12px; padding: 12px 16px; margin: 14px 0; font-size: 14.5px; }
+    .srcfig::before { content: "🖼"; font-size: 20px; }
+    .buzz { display: grid; gap: 10px; margin: 14px 0; }
+    .buzz div { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px; font-size: 15px; }
+    .buzz .who { display: block; font-size: 12.5px; color: var(--muted); margin-top: 4px; }
+    pre { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; overflow-x: auto; font-size: 13.5px; line-height: 1.6; }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  </style>
+  <link rel="stylesheet" href="../assets/article.css?v=20261023i" />
+</head>
+<body>
+  <header class="site">
+    <div class="in">
+      <a class="logo" href="../#insights"><span class="logo-mark">AI</span>AI 비밀 레시피</a>
+      <a class="back" href="../#insights">← 인사이트 목록</a>
+    </div>
+  </header>
+
+  <article>
+    <h1>Amazon Ergo: 1.1조 매개변수 중 55B만 쓰는 아마존의 오픈 웨이트 모델, 입문 개발자가 알아야 할 것</h1>
+    <div class="byline"><span><time datetime="2026-12-02T16:12:00+09:00">2026.12.02 16:12 KST</time></span><span>읽는 시간 약 7분</span></div>
+    <div class="cats">
+      <span class="lbl">나라</span>
+      <a href="../#insights/country/미국">미국</a>
+      <span class="sep"></span>
+      <span class="lbl">기업</span>
+      <a href="../#insights/company/Amazon">Amazon</a>
+      <a href="../#insights/company/Moonshot%20AI">Moonshot AI</a>
+      <a href="../#insights/company/Anthropic">Anthropic</a>
+      <a href="../#insights/company/OpenAI">OpenAI</a>
+      <a href="../#insights/company/Hugging%20Face">Hugging Face</a>
+    </div>
+
+    <div class="summary3">
+      <b>3줄 요약</b>
+      <ol>
+        <li>아마존이 2026년 12월 1일 오픈 웨이트 모델 Ergo를 공개했다. 코딩과 에이전트 작업을 겨냥한 1.1조(1.1T) 매개변수 모델이다.</li>
+        <li>전문가 256명 중 토큰마다 8명만 일하는 MoE 구조라서 전체는 크지만 한 번에 계산하는 양은 활성 55B 수준이다. 컨텍스트는 100만 토큰이다.</li>
+        <li>입문 개발자에게 Ergo는 내 PC에서 돌릴 모델이 아니다. Bedrock API로 불러 보며 가격·속도·품질을 직접 재 볼 대상으로 보는 편이 현실적이다.</li>
+      </ol>
+    </div>
+    <div class="newsbox"><span class="lbl">다룬 모델</span><span class="what">Amazon Ergo</span><span>근거 글 3개 (열어서 확인한 글 기준)</span></div>
+
+    <p class="lead">2026년 12월 1일, 아마존이 Ergo를 오픈 웨이트로 풀었다. 아마존이 직접 만든 첫 오픈 웨이트 모델이라는 점과 모델 크기가 화제가 됐다. 공개 직후 Hacker News 스레드에는 109 포인트와 댓글 79개가 붙었고, 토론의 중심은 가격과 속도, 그리고 "아마존은 왜 이걸 공개하나"였다.</p>
+
+    <nav class="toc">
+      <b>목차</b>
+      <ol>
+        <li><a href="#s1">한눈에 보기</a></li>
+        <li><a href="#s2">어떻게 동작하나요</a></li>
+        <li><a href="#s3">왜 지금 화제인가요</a></li>
+        <li><a href="#s4">관련 나라·기업</a></li>
+        <li><a href="#s5">기존 방식과 무엇이 다른가</a></li>
+        <li><a href="#s6">직접 해 보기</a></li>
+        <li><a href="#s7">주의할 점과 한계</a></li>
+        <li><a href="#s8">정리</a></li>
+        <li><a href="#s9">참고한 글</a></li>
+      </ol>
+    </nav>
+
+    <h2 id="s1"><span class="no">01</span>한눈에 보기</h2>
+    <p>Ergo를 큰 병원에 비유해 보자. 진료 과목이 256개인 대형 병원이 있고, 환자(토큰)가 한 명 올 때마다 접수 창구(라우터)가 과목 전문의 8명만 골라 진료를 맡긴다. 병원 건물, 즉 전체 매개변수는 1.1조 개만큼 크지만, 한 번의 진료에 실제로 움직이는 의사는 55B 수준이다. 이런 구조를 MoE(Mixture of Experts, 전문가 혼합)라고 부른다.</p>
+    <figure class="fig">
+      <img src="img/2026-12-02-amazon-ergo-1.svg" alt="토큰 하나가 라우터를 거쳐 전문가 8명만 계산하고 결과를 합쳐 다음 토큰을 만드는 흐름도" />
+      <figcaption>그림 1. Ergo의 MoE 구조를 단순화한 흐름도. 실제 전문가는 256명이고 토큰마다 8명이 선택된다.<span class="credit">출처 글을 바탕으로 다시 그림</span></figcaption>
+    </figure>
+    <div class="callout"><b>용어 풀이</b>매개변수(파라미터): 모델이 학습으로 익힌 숫자 값의 개수. 많을수록 담을 수 있는 것이 많지만 그만큼 무겁다.<br>활성 파라미터: 토큰 하나를 처리할 때 실제로 계산에 쓰이는 파라미터 수.<br>오픈 웨이트: 가중치 파일을 내려받아 자기 환경에서 실행하거나 수정할 수 있게 공개한 모델.</div>
+
+    <h2 id="s2"><span class="no">02</span>어떻게 동작하나요</h2>
+    <p>입력은 문장을 잘게 쪼갠 토큰이다. 라우터는 각 토큰을 보고 256개 전문가 중 8개를 고른다. 모델 카드에 따르면 여기에 공유 전문가(shared expert) 1개가 항상 함께 계산에 들어간다. 선택된 전문가들의 답을 가중치에 따라 합치면 다음 토큰이 나오고, 이 과정을 반복해 답을 완성한다.</p>
+    <p>입문 개발자가 기억할 점은 두 가지다. 모델이 "크다"는 것은 저장 공간의 문제이고, "빠르다"는 것은 토큰 하나당 계산량의 문제다. MoE는 저장 공간은 크게 두되 계산량은 줄이려는 선택이다.</p>
+    <p>모델 카드에 적힌 사양도 함께 보자. 컨텍스트는 100만 토큰(한 번에 읽을 수 있는 글의 양), 최대 출력은 12.8만 토큰이다. 입력은 텍스트만 받으며 이번 릴리스는 이미지·스크린샷·다이어그램을 읽지 못한다고 명시했다.</p>
+    <figure class="fig">
+      <img src="img/2026-12-02-amazon-ergo-2.svg" alt="Ergo와 Kimi K3.1 Pro의 DeepSWE, Terminal-Bench 4.0, Terminal-Bench Science, GDPval-AA 점수를 나란히 그린 막대그래프" />
+      <figcaption>그림 2. 아마존 모델 카드에 실린 비교 수치 일부. 막대 길이는 점수 그대로다. 아마존이 발표한 수치이며 독립적으로 재현한 값이 아니다.<span class="credit">모델 카드 수치를 바탕으로 다시 그림</span></figcaption>
+    </figure>
+    <p>이 표에서 읽어야 할 것은 "Ergo가 어디서 이겼나"보다 "어느 비교에서 졌나"다. 모델 카드가 Kimi K3.1 Pro 수치를 함께 적은 항목에서는 전부 K3.1 Pro가 앞선다. Ergo가 굵게 표시된 항목은 아마존 내부 벤치마크(FMR-Bench)와 FrontierSWE v2인데, 후자는 비교 수치가 같이 적혀 있지 않다.</p>
+
+    <h2 id="s3"><span class="no">03</span>왜 지금 화제인가요</h2>
+    <p>공개는 아마존의 연례 클라우드 행사 시기와 겹쳤다. The Register에 따르면 AWS 키노트에서 Kimi K3.1 Pro 대비 "50% 빠르고 10% 저렴하다", Opus 5.5 대비 "3.5배 빠르고 비용은 10분의 1"이라는 주장이 나왔다. 같은 보도는 Artificial Analysis 지능 지수에서 Ergo가 38, Kimi K3.1 Pro가 47이라고 전했다. 즉 속도와 가격은 강조되고, 종합 지능 점수는 아직 뒤처진다는 그림이다.</p>
+    <div class="buzz">
+      <div>Hacker News 토론의 큰 줄기는 가격과 속도 비교다. 한 댓글은 OpenRouter 엔드포인트에서 약 258 토큰/초를 쟀다고 적었고, 다른 댓글은 GLM 5.3·DeepSeek 계열과 비교했다.<span class="who"><a href="https://news.ycombinator.com/item?id=50718402">Hacker News</a> · 12.02 (정확한 시각 미확인)</span></div>
+      <div>하드웨어 질문도 많았다. 왜 추론을 아마존의 Trainium에서 돌리는지, 다른 추론 칩 위에서도 되는지를 물었다.<span class="who"><a href="https://news.ycombinator.com/item?id=50718402">Hacker News</a> · 12.02 (정확한 시각 미확인)</span></div>
+      <div>AWS의 속셈을 보는 시각도 있었다. Ergo를 공개해 모델 자체를 싸게 만들고, 실제 수익은 Bedrock 호스팅에서 가져간다는 해석이다. 데이터 비보관(zero data retention)을 판매 포인트로 보는 의견도 있었다.<span class="who"><a href="https://news.ycombinator.com/item?id=50718402">Hacker News</a> · 12.02 (정확한 시각 미확인)</span></div>
+      <div>라이선스 조건도 주목받았다. The Register는 모델을 서비스로 제공하는 업체가 연속 12개월 누적 매출 2,000만 달러를 넘기면 아마존과 별도의 서면 계약이 필요하다고 정리했다.<span class="who"><a href="https://www.theregister.com/ai-and-ml/2026/12/02/amazon-is-back-in-the-llm-race-with-open-weights-ergo/5313855">The Register</a> · 12.02 00:19 UTC</span></div>
+    </div>
+
+    <h2 id="s4"><span class="no">04</span>관련 나라·기업</h2>
+    <div class="tbl"><table>
+      <thead><tr><th>구분</th><th>이름</th><th>어떤 관련이 있나</th></tr></thead>
+      <tbody>
+        <tr><td>나라</td><td>미국</td><td>개발사 아마존의 본사 국가. 모델 카드와 발표 모두 미국 기업이 낸 것</td></tr>
+        <tr><td>기업</td><td>Amazon</td><td>모델 개발·공개, Bedrock으로 API 제공, Trainium 칩으로 추론</td></tr>
+        <tr><td>기업</td><td>Hugging Face</td><td>가중치 파일 배포 (Amazon-FMR/Ergo 저장소)</td></tr>
+        <tr><td>기업</td><td>Moonshot AI</td><td>비교 기준으로 쓰인 Kimi K3.1 Pro의 개발사</td></tr>
+        <tr><td>기업</td><td>Anthropic, OpenAI</td><td>발표에서 비교 대상으로 언급된 Opus 5.5, GPT-6.2 Sol의 개발사</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2 id="s5"><span class="no">05</span>기존 방식과 무엇이 다른가</h2>
+    <div class="tbl"><table>
+      <thead><tr><th>비교 항목</th><th>일반적인 밀집(dense) 모델</th><th>Ergo</th></tr></thead>
+      <tbody>
+        <tr><td>토큰당 계산량</td><td>모델 크기 전체를 매번 계산</td><td>전체 1.1T 중 활성 55B만 계산</td></tr>
+        <tr><td>실행 방법</td><td>API 또는 자체 GPU 서버</td><td>가중치 다운로드(MXFP4 626GB) 또는 Bedrock API</td></tr>
+        <tr><td>입력 형식</td><td>이미지 입력을 지원하는 모델이 많음</td><td>텍스트 전용 (이번 릴리스)</td></tr>
+        <tr><td>이용 조건</td><td>제공 방식마다 다름</td><td>상업 이용·수정·재배포 가능, 대형 서비스 업체는 별도 계약</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2 id="s6"><span class="no">06</span>직접 해 보기</h2>
+    <p>1.1조 매개변수 모델을 개인 PC에 올리는 것은 입문 단계에서 현실적이지 않다. 모델 카드 기준 MXFP4 가중치만 626GB다. 대신 아래 순서로 "호출해 보고 비용과 결과를 재 보는" 연습을 권한다.</p>
+    <div class="actions">
+      <div class="action"><h4>1. 모델 카드 읽기</h4><p>Hugging Face에서 Amazon-FMR/Ergo 모델 카드를 열어 라이선스, 컨텍스트 길이, 입력 형식(텍스트 전용)을 직접 확인한다.</p></div>
+      <div class="action"><h4>2. 가격 확인하기</h4><p>모델 카드는 Bedrock 가격을 입력 100만 토큰당 $1, 출력 100만 토큰당 $3으로 적었다. AWS 콘솔에서 지금도 같은 가격인지 확인한다.</p></div>
+      <div class="action"><h4>3. 작은 과제 두 개로 비교하기</h4><p>본인 저장소에서 테스트 하나를 고치는 작업처럼 작은 과제를 Ergo와 평소 쓰는 모델에 똑같이 시킨다. 걸린 시간, 비용, 고친 뒤 테스트 통과 여부를 표로 적는다.</p></div>
+    </div>
+    <pre><code>Amazon-FMR/Ergo   # Hugging Face 저장소 이름 (모델 카드에서 확인한 값)</code></pre>
+
+    <h2 id="s7"><span class="no">07</span>주의할 점과 한계</h2>
+    <ul>
+      <li>벤치마크 수치는 아마존이 낸 값이다. 특히 FMR-Bench는 아마존 내부 벤치마크라서 외부에서 같은 조건으로 재현하기 어렵다.</li>
+      <li>The Register가 전한 Artificial Analysis 지능 지수에서 Ergo는 38, Kimi K3.1 Pro는 47이다. 발표의 "빠르고 싸다"와 종합 품질 사이의 간격을 함께 봐야 한다.</li>
+      <li>"3.5배 빠르다", "400 토큰/초 이상", "2,200 토큰/초(제한 프리뷰)" 같은 속도 수치는 Bedrock 같은 특정 환경의 값이다. 다른 제공자에서 똑같이 나온다는 보장은 없다.</li>
+      <li>라이선스는 상업 이용이 가능하지만 대형 서비스 업체에는 별도 계약 조건이 붙는다. 제품에 넣기 전에 원문 라이선스를 직접 읽어야 한다.</li>
+      <li>Hacker News 댓글에서는 저장소 파일에 표기된 파라미터 수가 589B로 보인다는 지적도 있었다. 확인되지 않은 주장이라 참고만 한다.</li>
+      <li>이번 글은 Ergo의 공개 자료와 몇몇 보도를 기준으로 썼다. 실제 코딩 품질은 자기 코드베이스에서 직접 테스트해야 알 수 있다.</li>
+    </ul>
+
+    <h2 id="s8"><span class="no">08</span>정리</h2>
+    <div class="conclusion">
+      <p>Ergo에서 입문 개발자가 가져갈 핵심은 "1.1조라서 대단하다"가 아니라, "전체는 크고 매번 쓰는 부분은 작다"는 MoE 설계다. 앞으로 나올 대형 모델 대부분이 이 방식을 쓰기 때문에, 이 개념을 한 번 정확히 잡아 두면 발표를 읽을 때 훨씬 수월해진다.</p>
+      <p>성능 주장은 아마존의 발표 수치와 독립 지표가 서로 다른 그림을 보여 준다. 그래서 숫자를 그대로 믿기보다 API 가격과 본인 작업의 결과로 확인하는 습관이 중요하다. 오늘은 모델 카드와 가격표를 직접 열어 보는 것부터 시작해 보자.</p>
+    </div>
+
+    <h2 id="s9"><span class="no">09</span>참고한 글</h2>
+    <ol class="refs">
+      <li><a href="https://huggingface.co/Amazon-FMR/Ergo">Amazon-FMR/Ergo 모델 카드</a> <span class="src">Hugging Face · 2026.12.01 (릴리스 날짜 표기)</span></li>
+      <li><a href="https://www.theregister.com/ai-and-ml/2026/12/02/amazon-is-back-in-the-llm-race-with-open-weights-ergo/5313855">Amazon is back in the LLM race with open-weights Ergo</a> <span class="src">The Register · 2026.12.02 00:19 UTC</span></li>
+      <li><a href="https://news.ycombinator.com/item?id=50718402">Amazon Ergo: A fast, cost-effective open-weights model</a> <span class="src">Hacker News 토론 · 2026.12.02 (정확한 시각 미확인)</span></li>
+    </ol>
+  </article>
+
+  <footer>
+    <span>© 2026 AI 비밀 레시피</span>
+    <a href="../#insights">← 전체 인사이트 보기</a>
+  </footer>
+
+  <script>
+    (function () {
+      try { const t = localStorage.getItem("theme"); if (t) document.documentElement.setAttribute("data-theme", t); } catch (e) {}
+    })();
+  </script>
+  <script src="../assets/article.js?v=20261023g"></script>
+</body>
+</html>

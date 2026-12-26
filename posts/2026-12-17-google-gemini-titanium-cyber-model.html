@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>구글, 사이버 방어 모델 Gemini Titanium 공개… 접근은 검증된 기관으로 제한 | AI 비밀 레시피</title>
+  <meta name="description" content="구글 딥마인드가 보안 점검용 frontier 모델 Gemini Titanium을 공개했다는 보도를 정리했습니다. 접근 제한 방식과 벤치마크 주장을 함께 적었습니다." />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <style>
+    :root {
+      --bg: #f7f6f2; --surface: #ffffff; --text: #1b1b1f; --muted: #62626b; --line: #e3e1da;
+      --accent: #2f5bea; --accent-soft: #e8eefe; --pos: #1f8a5b; --pos-soft: #e5f4ec; --neg: #c2412d; --neg-soft: #fbeae6;
+      --radius: 14px;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #111214; --surface: #1a1b1f; --text: #ececf0; --muted: #9a9aa5; --line: #2c2d33;
+        --accent: #7c9cff; --accent-soft: #1f2640; --pos: #4cc38a; --pos-soft: #16291f; --neg: #f0806c; --neg-soft: #2e1b17;
+      }
+    }
+    :root[data-theme="dark"] {
+      --bg: #111214; --surface: #1a1b1f; --text: #ececf0; --muted: #9a9aa5; --line: #2c2d33;
+      --accent: #7c9cff; --accent-soft: #1f2640; --pos: #4cc38a; --pos-soft: #16291f; --neg: #f0806c; --neg-soft: #2e1b17;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; background: var(--bg); color: var(--text);
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      line-height: 1.8; -webkit-font-smoothing: antialiased; word-break: keep-all;
+    }
+    a { color: var(--accent); }
+    header.site { border-bottom: 1px solid var(--line); background: var(--bg); position: sticky; top: 0; z-index: 10; }
+    header.site .in { max-width: 760px; margin: 0 auto; padding: 0 20px; height: 56px; display: flex; align-items: center; justify-content: space-between; }
+    .logo { font-weight: 800; color: var(--text); text-decoration: none; display: flex; gap: 8px; align-items: center; }
+    .logo-mark { width: 24px; height: 24px; border-radius: 7px; background: var(--accent); color: #fff; display: grid; place-items: center; font-size: 12px; }
+    .back { font-size: 14px; color: var(--muted); text-decoration: none; }
+    .back:hover { color: var(--text); }
+
+    article { max-width: 760px; margin: 0 auto; padding: 48px 20px 64px; }
+    h1 { font-size: clamp(28px, 5vw, 40px); line-height: 1.25; letter-spacing: -0.03em; margin: 16px 0 12px; }
+    .byline { color: var(--muted); font-size: 14px; display: flex; gap: 14px; flex-wrap: wrap; }
+    .lead { font-size: 18px; color: var(--muted); margin: 24px 0 8px; }
+
+    .toc { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 22px; margin: 28px 0 8px; }
+    .toc b { font-size: 14px; }
+    .toc ol { margin: 8px 0 0; padding-left: 20px; columns: 2; column-gap: 28px; font-size: 14px; }
+    .toc a { color: var(--text); text-decoration: none; }
+    .toc a:hover { color: var(--accent); }
+    @media (max-width: 560px) { .toc ol { columns: 1; } }
+
+    h2 { font-size: 23px; letter-spacing: -0.02em; margin: 52px 0 14px; padding-top: 8px; scroll-margin-top: 72px; }
+    h2 .no { color: var(--accent); margin-right: 8px; font-variant-numeric: tabular-nums; }
+    h3 { font-size: 17.5px; margin: 28px 0 8px; }
+    p { margin: 0 0 14px; font-size: 16.5px; }
+    ul, ol { padding-left: 22px; }
+    li { margin: 6px 0; font-size: 16px; }
+    strong { font-weight: 700; }
+
+    .callout { background: var(--accent-soft); border-radius: 12px; padding: 16px 18px; margin: 18px 0; font-size: 15.5px; }
+    .callout b { display: block; margin-bottom: 4px; }
+
+    table { width: 100%; border-collapse: collapse; font-size: 14.5px; margin: 12px 0 18px; background: var(--surface); border-radius: 12px; overflow: hidden; border: 1px solid var(--line); }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { font-size: 13px; color: var(--muted); font-weight: 600; background: var(--bg); }
+    tr:last-child td { border-bottom: 0; }
+    .tbl { overflow-x: auto; }
+
+    .timeline { list-style: none; padding: 0; margin: 16px 0; border-left: 2px solid var(--line); }
+    .timeline li { position: relative; padding: 0 0 14px 20px; margin: 0; }
+    .timeline li::before { content: ""; position: absolute; left: -7px; top: 9px; width: 12px; height: 12px; border-radius: 50%; background: var(--accent); }
+    .timeline time { display: block; font-size: 13px; color: var(--muted); font-weight: 600; }
+
+    .actions { display: grid; gap: 12px; margin: 16px 0; }
+    .action { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; }
+    .action h4 { margin: 0 0 4px; font-size: 16px; }
+    .action p { margin: 0; font-size: 15px; color: var(--muted); }
+    .action code { font-size: 13.5px; background: var(--bg); padding: 1px 6px; border-radius: 5px; color: var(--text); }
+
+    .future { border-radius: 12px; padding: 18px 20px; margin: 12px 0; }
+    .future.pos { background: var(--pos-soft); border-left: 4px solid var(--pos); }
+    .future.neg { background: var(--neg-soft); border-left: 4px solid var(--neg); }
+    .future ul { margin: 6px 0 0; }
+
+    .conclusion { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px 24px; }
+    .conclusion p:last-child { margin-bottom: 0; }
+
+    .refs { font-size: 14.5px; }
+    .refs li { word-break: break-all; }
+    .refs .src { color: var(--muted); font-size: 13px; }
+
+    footer { max-width: 760px; margin: 0 auto; padding: 24px 20px 48px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+    footer a { color: var(--muted); }
+    .summary3 { background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 12px; padding: 16px 20px; margin: 24px 0 12px; }
+    .summary3 b { display: block; font-size: 14px; color: var(--accent); margin-bottom: 6px; }
+    .summary3 ol { margin: 0; padding-left: 20px; }
+    .summary3 li { font-size: 16px; margin: 4px 0; }
+    .newsbox { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: baseline; font-size: 14px; color: var(--muted); background: var(--bg); border: 1px dashed var(--line); border-radius: 10px; padding: 10px 14px; margin: 0 0 8px; }
+    .newsbox .lbl { font-weight: 700; color: var(--text); }
+    .newsbox .what { color: var(--text); flex: 1 1 260px; }
+    .related { max-width: 760px; margin: 0 auto; padding: 0 20px 40px; }
+    .related h2 { font-size: 18px; margin: 0 0 12px; }
+    .related-list { display: grid; gap: 10px; }
+    .related-list a { display: block; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; text-decoration: none; color: var(--text); }
+    .related-list a:hover { border-color: var(--accent); }
+    .related-list .r { font-size: 12.5px; color: var(--accent); font-weight: 700; display: block; }
+    .related-list .t { font-size: 15.5px; font-weight: 600; }
+  </style>
+  <link rel="stylesheet" href="../assets/article.css?v=20261023i" />
+
+</head>
+<body>
+  <header class="site">
+    <div class="in">
+      <a class="logo" href="../"><span class="logo-mark">AI</span>AI 비밀 레시피</a>
+      <a class="back" href="../">← 목록으로</a>
+    </div>
+  </header>
+
+<article>
+<h1>구글, 사이버 방어 모델 Gemini Titanium 공개… 접근은 검증된 기관으로 제한</h1>
+    <div class="byline"><span><time datetime="2026-12-17T08:12:00+09:00">2026.12.17 08:12 KST</time></span><span>읽는 시간 약 5분</span><span>#Google #보안 #모델평가</span></div>
+
+    <div class="summary3">
+      <b>핵심 정리</b>
+      <ol>
+        <li>Wiz와 구글 딥마인드는 12월 16일(미국 시간) 사이버 보안 전용 frontier 모델 Gemini Titanium을 소개했습니다.</li><li>일반 공개가 아니라 Fairwind Beacon 프로그램을 통해 검증을 거친 핵심 인프라 운영자, 동맹국 정부, 승인된 보안 연구 기관에만 직접 접근을 열었습니다.</li><li>개발자에게는 보안 점검 자동화가 강력해지는 만큼, 어떤 조직이 어떤 권한으로 쓰는지가 앞으로 중요한 기준이 된다는 뜻입니다.</li>
+      </ol>
+    </div>
+    <div class="newsbox"><span class="lbl">다룬 뉴스</span><span class="what">구글 딥마인드, 사이버 보안 모델 Gemini Titanium 공개(접근 제한)</span><span>발표 2026.12.16(미국 시간), 한국 시간 12.17</span><span><a href="https://www.wiz.io/blog/gemini-titanium-offensive-security-wiz">Wiz 블로그</a></span></div>
+    <p class="lead">공개 범위를 좁힌 보안 모델이라는 점이 이 발표를 일반 AI 모델 출시와 다르게 만듭니다.</p>
+
+<h2 id="s1"><span class="no">01</span>이 이슈는 무엇인가?</h2>
+<p><strong>Gemini Titanium은 침투 테스트와 취약점 탐색을 목적으로 만든 frontier 수준의 보안 모델입니다.</strong> 공격 시나리오를 자동으로 검토해 방어 측의 취약점을 찾는 데 쓰이도록 설계됐습니다.</p><div class="callout"><b>관련 용어</b><strong>침투 테스트(penetration test)</strong>는 허가를 받고 실제 공격자의 방식으로 시스템의 약점을 찾는 보안 점검입니다.</div>
+<h2 id="s2"><span class="no">02</span>누가 움직이나?</h2>
+<div class="tbl"><table><thead><tr><th>구분</th><th>주체</th><th>역할</th></tr></thead><tbody><tr><td>모델 개발</td><td><strong>구글 딥마인드</strong></td><td>Gemini Titanium 개발·공개</td></tr><tr><td>공동 작업</td><td><strong>Wiz</strong></td><td>보안 시나리오 설계와 벤치마크 공동 수행</td></tr><tr><td>접근 승인</td><td><strong>Fairwind Beacon 프로그램</strong></td><td>핵심 인프라 운영자, 동맹국 정부, 승인된 연구 기관에 접근 허용</td></tr><tr><td>개발자</td><td><strong>보안 점검 도구를 만드는 사람</strong></td><td>접근 권한 없이 쓸 수 있는 대안과 한계를 확인해야 함</td></tr></tbody></table></div>
+<h2 id="s3"><span class="no">03</span>무슨 일이 있었나?</h2>
+<h3>발표 내용</h3><p>Wiz 블로그에 따르면 Gemini Titanium은 구글 딥마인드가 이날 소개한 사이버 보안 모델입니다. 직접 모델 접근은 추가 검증과 강화된 보안 통제를 거친 기관에만 허용됩니다. CodeMender라는 도구는 승인된 Fairwind Beacon 파트너에게 몇 주 안에 제공될 예정이라고 적혀 있습니다.</p><h3>벤치마크 주장</h3><p>회사 측은 Wiz와 함께 만든 자율 침투 테스트 벤치마크(42개 시뮬레이션 환경)에서 Titanium이 과제의 76.19%를 풀었다고 밝혔습니다. 같은 벤치마크에서 Gemini 4 Neon은 46.03%, Gemini 4 Carbon은 11.90%였습니다. 이 수치는 발표 측이 제시한 결과이며, 독립적으로 재현됐는지는 확인하지 못했습니다.</p><p>독립 연구자들이 48시간 동안 시험한 결과 100개 이상의 취약점이 나왔다고 적혀 있으나, 이 취약점들은 조율된 공개 절차 중이라 세부 내용은 공개되지 않았습니다.</p><ul class="timeline"><li><time>12월 16일(미국 시간)</time>구글 딥마인드와 Wiz가 Gemini Titanium 공개</li></ul><div class="callout"><b>입문 개발자를 위한 한 줄 요약</b><strong>강력한 보안 모델일수록 누가 쓸 수 있는지를 제한하는 방식이 함께 등장하고 있습니다.</strong></div>
+<h2 id="s4"><span class="no">04</span>개발자가 해볼 것</h2>
+<div class="actions"><div class="action"><h4>1. 내 서비스의 공격 표면 적어 보기</h4><p>외부에 열린 API, 로그인 경로, 업로드 기능을 목록으로 정리해 두면 어떤 보안 도구든 활용하기 쉽습니다.</p></div><div class="action"><h4>2. 공개 가능한 보안 도구로 먼저 점검</h4><p>접근이 제한된 모델 대신 공개된 정적 분석 도구와 의존성 점검 도구로 기본 점검을 해 보세요.</p></div><div class="action"><h4>3. 점검 허가 범위 문서화</h4><p>자동화된 침투 테스트를 쓰기 전에 대상 도메인과 범위를 문서로 정해 두세요. 발표에서도 검증된 도메인만 다룬다고 강조했습니다.</p></div></div>
+<h2 id="s5"><span class="no">05</span>긍정적인 방향으로 간다면?</h2>
+<div class="future pos"><ul><li><strong>방어 속도가 빨라집니다.</strong> 사람이 몇 주 걸리던 점검을 몇 시간 안에 끝내는 일이 늘 수 있습니다.</li><li><strong>핵심 인프라 보호가 강화됩니다.</strong> 공공 서비스와 중요 설비를 운영하는 곳이 먼저 혜택을 볼 수 있습니다.</li><li><strong>취약점 공개 절차가 체계화됩니다.</strong> 발견된 결함을 조율된 방식으로 공개하는 문화가 자리 잡을 수 있습니다.</li></ul></div>
+<h2 id="s6"><span class="no">06</span>부정적인 방향으로 간다면?</h2>
+<div class="future neg"><ul><li><strong>공격에도 같은 능력이 쓰일 수 있습니다.</strong> 접근 통제가 뚫리면 취약점 탐색 속도도 공격자에게 유리해집니다.</li><li><strong>접근 격차가 커질 수 있습니다.</strong> 큰 기관만 최신 보안 모델을 쓰면 중소 조직은 방어 수준에서 더 뒤처질 수 있습니다.</li><li><strong>벤치마크 해석에 주의가 필요합니다.</strong> 시뮬레이션 환경의 수치가 실제 운영 환경의 안전성을 뜻하지는 않습니다.</li></ul></div>
+<h2 id="s7"><span class="no">07</span>입문 개발자에게 남는 것은?</h2>
+<div class="conclusion"><p>Gemini Titanium 발표는 AI가 보안 점검을 얼마나 자동화할 수 있는지 보여 주는 동시에, 강력한 모델의 공개 범위를 어떻게 정할지도 함께 묻고 있습니다. 입문 개발자는 이 모델을 직접 쓸 수 없더라도, 자신의 서비스가 어디에서 공격받을 수 있는지 목록으로 만드는 습관부터 들이면 됩니다.</p><p>이번 주에 내 프로젝트의 외부 입력 지점을 세 개 적고, 각각 어떤 검증이 있는지 확인해 보세요.</p></div>
+<h2 id="s8"><span class="no">08</span>참고 자료</h2>
+<ol class="refs"><li><a href="https://www.wiz.io/blog/gemini-titanium-offensive-security-wiz">Wiz 블로그, "Collaborating with Google DeepMind on Gemini Titanium, a frontier cybersecurity model" (2026.12.16)</a> <span class="src">— 읽음. 접근 방식, 벤치마크 수치, 공개 시점을 확인함</span></li><li><a href="https://www.cnbc.com/2026/12/16/google-gemini-titanium-cybersecurity-ai-wiz.html">CNBC, "Google unveils Gemini Titanium cybersecurity AI model" (2026.12.16)</a> <span class="src">— 검색 결과의 제목과 날짜만 확인함. 본문은 열지 못함</span></li><li><span class="src">구글 공식 블로그 글은 링크를 확인했으나 열어 보지 못했습니다.</span></li></ol>
+
+
+</article>
+
+<section class="related">
+  <h2>오늘의 다른 뉴스</h2>
+  <div class="related-list"><a href="2026-12-17-google-ftc-children-privacy-settlement.html"><span class="r">오늘의 뉴스 1위</span><span class="t">구글, FTC와 아동 개인정보 소송 10억 달러 합의… 학교는 AI 검색을 끌 수 있다</span></a><a href="2026-12-17-samsung-texas-133b-fabs.html"><span class="r">오늘의 뉴스 3위</span><span class="t">삼성전자, 텍사스 투자 최대 1,330억 달러로 확대… 반도체 공장 3곳 추가</span></a></div>
+</section>
+
+  <footer>
+    <span>© 2026 AI 비밀 레시피</span>
+    <a href="../">← 전체 리포트 보기</a>
+  </footer>
+
+  <script>
+    (function () {
+      try { const t = localStorage.getItem("theme"); if (t) document.documentElement.setAttribute("data-theme", t); } catch (e) {}
+    })();
+  </script>
+  <script src="../assets/article.js?v=20261023g"></script>
+</body>
+</html>

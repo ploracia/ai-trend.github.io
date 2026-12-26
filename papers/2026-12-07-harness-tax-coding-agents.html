@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>코딩 에이전트의 숨은 비용 | AI 비밀 레시피</title>
+  <meta name="description" content="같은 모델이라도 코딩 에이전트의 하네스에 따라 비용이 크게 달라진다는 논문 해설. 성공률은 비슷하고 비용 차이가 컸다." />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <style>
+    :root {
+      --bg: #f7f6f2; --surface: #ffffff; --text: #1b1b1f; --muted: #62626b; --line: #e3e1da;
+      --accent: #2f5bea; --accent-soft: #e8eefe; --radius: 14px;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #111214; --surface: #1a1b1f; --text: #ececf0; --muted: #9a9aa5; --line: #2c2d33;
+        --accent: #7c9cff; --accent-soft: #1f2640;
+      }
+    }
+    :root[data-theme="dark"] {
+      --bg: #111214; --surface: #1a1b1f; --text: #ececf0; --muted: #9a9aa5; --line: #2c2d33;
+      --accent: #7c9cff; --accent-soft: #1f2640;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; background: var(--bg); color: var(--text);
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      line-height: 1.8; -webkit-font-smoothing: antialiased; word-break: keep-all;
+    }
+    a { color: var(--accent); }
+    header.site { border-bottom: 1px solid var(--line); background: var(--bg); position: sticky; top: 0; z-index: 10; }
+    header.site .in { max-width: 760px; margin: 0 auto; padding: 0 20px; height: 56px; display: flex; align-items: center; justify-content: space-between; }
+    .logo { font-weight: 800; color: var(--text); text-decoration: none; display: flex; gap: 8px; align-items: center; }
+    .logo-mark { width: 24px; height: 24px; border-radius: 7px; background: var(--accent); color: #fff; display: grid; place-items: center; font-size: 12px; }
+    .back { font-size: 14px; color: var(--muted); text-decoration: none; }
+    .back:hover { color: var(--text); }
+
+    article { max-width: 760px; margin: 0 auto; padding: 48px 20px 64px; }
+    .eyebrow { display: inline-block; font-size: 13px; font-weight: 600; color: var(--accent); background: var(--accent-soft); padding: 4px 10px; border-radius: 999px; }
+    h1 { font-size: clamp(28px, 5vw, 40px); line-height: 1.25; letter-spacing: -0.03em; margin: 16px 0 12px; }
+    .paper-title { font-size: 15px; color: var(--muted); margin: 0 0 14px; }
+    .byline { color: var(--muted); font-size: 14px; display: flex; gap: 14px; flex-wrap: wrap; }
+
+    .summary3 { background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 12px; padding: 16px 20px; margin: 24px 0 12px; }
+    .summary3 b { display: block; font-size: 14px; color: var(--accent); margin-bottom: 6px; }
+    .summary3 ol { margin: 0; padding-left: 20px; }
+    .summary3 li { font-size: 16px; margin: 4px 0; }
+
+    h2 { font-size: 23px; letter-spacing: -0.02em; margin: 48px 0 14px; padding-top: 8px; scroll-margin-top: 72px; }
+    h2 .no { color: var(--accent); margin-right: 8px; font-variant-numeric: tabular-nums; }
+    h3 { font-size: 17.5px; margin: 26px 0 8px; }
+    p { margin: 0 0 14px; font-size: 16.5px; }
+    ul, ol { padding-left: 22px; }
+    li { margin: 6px 0; font-size: 16px; }
+    strong { font-weight: 700; }
+
+    .opinion { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px 24px; }
+    .opinion p:last-child { margin-bottom: 0; }
+
+    .refs { font-size: 14.5px; }
+    .refs li { word-break: break-all; }
+    .refs .src { color: var(--muted); font-size: 13px; }
+
+    footer { max-width: 760px; margin: 0 auto; padding: 24px 20px 48px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+    footer a { color: var(--muted); }
+  </style>
+  <link rel="stylesheet" href="../assets/article.css?v=20261023i" />
+</head>
+<body>
+  <header class="site">
+    <div class="in">
+      <a class="logo" href="../#papers"><span class="logo-mark">AI</span>AI 비밀 레시피</a>
+      <a class="back" href="../#papers">← 논문 목록</a>
+    </div>
+  </header>
+
+  <article>
+    <h1>코딩 에이전트의 숨은 비용: 같은 모델이라도 '하네스'에 따라 얼마나 더 드는가</h1>
+    <p class="paper-title">HarnessTax: How Much Does the Harness Matter for Coding Agents?</p>
+    <div class="byline"><span><time datetime="2026-12-07T12:01:36+09:00">2026.12.07 12:01 KST</time></span><span>원문 arXiv 2612.05657</span></div>
+
+    <div class="summary3">
+      <b>3줄 요약</b>
+      <ol>
+        <li>코딩 에이전트는 모델을 '하네스'(시스템 프롬프트, 도구 정의, 대화 맥락 관리를 감싼 틀) 안에서 돌린다. 같은 모델이라도 하네스가 다르면 비용이 얼마나 달라지는지 체계적으로 묻는 논문이다.</li>
+        <li>저자들은 모델 8종을 Claude Code, Codex, Pi 세 가지 하네스에서 네 가지 벤치마크로 돌려, 하네스 구성요소가 비용과 성공률에 어떤 영향을 주는지 비교했다.</li>
+        <li>성공률 차이는 작았고 비용 차이는 컸다. 입문 개발자는 에이전트 도구를 고를 때 점수만이 아니라 한 번 실행하는 데 드는 비용도 함께 봐야 한다.</li>
+      </ol>
+    </div>
+
+    <h2 id="s1"><span class="no">01</span>본문 요약</h2>
+    <h3>문제 정의</h3>
+    <p>코딩 에이전트를 고를 때 우리는 보통 모델 이름으로 성능을 이야기한다. 하지만 실제로 모델은 하네스 안에서 움직인다. 하네스는 모델에게 어떤 지침을 주고, 어떤 도구를 쓰게 하며, 지금까지의 대화와 작업 기록을 매번 어떻게 다시 보낼지를 정한다. 논문은 이 틀이 성능에 무엇을 더하고, 그 대가로 비용을 얼마나 늘리는지 체계적으로 알려진 것이 거의 없다고 지적한다.</p>
+    <h3>방법</h3>
+    <p>저자들은 모델 8종을 Claude Code, Codex, Pi라는 세 가지 실제 상용 하네스에서 실행했다. 평가에는 SWE-bench Lite, Terminal-Bench 2.0, Terminal-Bench 4.0, Terminal-Bench Science 0.1을 사용했다. 여기에 더해 하네스의 구성요소 다섯 가지를 한 번에 하나씩 바꿔, 어떤 설계 선택이 비용과 성공률을 움직이는지 따로 떼어 보았다.</p>
+    <h3>결과</h3>
+    <p>초록에 따르면 주요 결과는 다음과 같다. 모델을 고정했을 때 하네스는 성공률에 거의 영향을 주지 않았지만 비용에는 훨씬 큰 차이를 만들었다. 논문은 이를 '하네스 세금(harness tax)'이라고 부른다. 예를 들어 Terminal-Bench 4.0에서 Claude Code는 Pi보다 약 2.1배 비쌌지만, 성공률 차이는 통계적으로 확인되지 않았다. 도구가 4개뿐인 Pi는 네 벤치마크 모두에서 비용과 성공률의 균형이 가장 좋은 쪽에 있었다.</p>
+    <p>추가 비용의 상당 부분은 시스템 프롬프트, 도구 정의, 누적된 맥락이 호출마다 다시 전송되는 데서 나왔다. 여기에는 모델이 한 번도 호출하지 않는 도구의 정의까지 포함된다. 또 Codex에서 하위 에이전트(subagent)를 켜자 Terminal-Bench 2.0에서 비용은 약 3.0배 늘었지만 성공률은 오르지 않았다. 성공률 차이가 실제로 나타난 경우에는 큰 이미지 입력을 처리하는 것 같은 시스템 차원의 기능 차이가 일부 원인이었다.</p>
+    <h3>한계</h3>
+    <ul>
+      <li>이 글은 arXiv 초록을 기준으로 정리했다. 세부 실험 설정, 통계 검정 방식, 과제별 결과는 원문 본문에서 확인해야 정확하다.</li>
+      <li>하네스 제품과 모델은 빠르게 바뀐다. 논문의 수치는 측정 시점의 버전과 요금을 기준으로 한 값이다.</li>
+      <li>비용은 API 사용량과 요금 체계에 따라 달라진다. 요금 정책이 바뀌면 하네스 간 격차의 크기도 달라질 수 있다.</li>
+    </ul>
+
+    <h2 id="s2"><span class="no">02</span>최종 의견</h2>
+    <div class="opinion">
+      <p>입문 개발자에게 이 논문의 실용적인 메시지는 분명하다. 에이전트의 성능과 비용은 모델만으로 정해지지 않고 하네스가 함께 정한다. 같은 모델을 쓰더라도 불필요한 도구를 줄이거나 하위 에이전트를 끄는 것만으로 한 작업의 비용이 크게 달라질 수 있다. 직접 써 볼 때는 같은 과제를 두 도구에서 실행해 보고, 실제로 청구된 비용을 비교하는 것이 가장 확실한 방법이다.</p>
+      <p>다만 "가장 싼 하네스가 항상 최선"이라고 읽으면 곤란하다. 논문은 성공률이 비슷하다고 확인된 조건에서 비용을 비교했고, 큰 이미지 입력처럼 하네스의 기능 차이가 성공률을 가르는 경우도 있다고 밝힌다. 그래서 비용과 성공률을 함께 놓고, 내가 맡을 작업의 특성에 맞춰 고르는 것이 맞다.</p>
+    </div>
+
+    <h2 id="s3"><span class="no">03</span>참고 사이트</h2>
+    <ol class="refs">
+      <li><a href="https://arxiv.org/abs/2612.05657">HarnessTax: How Much Does the Harness Matter for Coding Agents?</a> <span class="src">arXiv · 2026.12.03 제출</span></li>
+    </ol>
+  </article>
+
+  <footer>
+    <span>© 2026 AI 비밀 레시피</span>
+    <a href="../#papers">← 전체 논문 보기</a>
+  </footer>
+
+  <script>
+    (function () {
+      try { const t = localStorage.getItem("theme"); if (t) document.documentElement.setAttribute("data-theme", t); } catch (e) {}
+    })();
+  </script>
+  <script src="../assets/article.js?v=20261023g"></script>
+</body>
+</html>

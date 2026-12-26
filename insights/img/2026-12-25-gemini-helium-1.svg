@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 340" role="img" aria-label="상위 모델이 큰 목표를 나누고 여러 작은 작업자가 병렬로 처리한 뒤 결과를 모으는 구조">
+  <rect x="0" y="0" width="720" height="340" rx="14" fill="#f7f6f2"/>
+  <text x="360" y="34" text-anchor="middle" font-family="Pretendard, sans-serif" font-size="17" font-weight="700" fill="#1b1b1f">큰 목표를 나눠 병렬로 처리하는 구조</text>
+  <rect x="40" y="140" width="150" height="70" rx="12" fill="#e8eefe" stroke="#2f5bea" stroke-width="2"/>
+  <text x="115" y="170" text-anchor="middle" font-family="Pretendard, sans-serif" font-size="15" font-weight="700" fill="#1b1b1f">큰 목표 1개</text>
+  <text x="115" y="192" text-anchor="middle" font-family="Pretendard, sans-serif" font-size="12" fill="#1b1b1f">예: 저장소 버그 찾기</text>
+  <path d="M196 175 L232 175" stroke="#62626b" stroke-width="3" fill="none"/>
+  <path d="M226 168 L236 175 L226 182 Z" fill="#62626b"/>
+  <rect x="240" y="130" width="160" height="90" rx="12" fill="#2f5bea"/>
+  <text x="320" y="162" text-anchor="middle" font-family="Pretendard, sans-serif" font-size="15" font-weight="700" fill="#ffffff">상위 모델</text>
+  <text x="320" y="184" text-anchor="middle" font-family="Pretendard, sans-serif" font-size="12" fill="#ffffff">계획 세우기·조율</text>
+  <text x="320" y="202" text-anchor="middle" font-family="Pretendard, sans-serif" font-size="12" fill="#ffffff">(블로그 기준 Neon)</text>
+  <path d="M400 150 L446 80" stroke="#62626b" stroke-width="2.5" fill="none"/>
+  <path d="M400 175 L446 175" stroke="#62626b" stroke-width="2.5" fill="none"/>
+  <path d="M400 200 L446 270" stroke="#62626b" stroke-width="2.5" fill="none"/>
+  <rect x="450" y="58" width="230" height="44" rx="10" fill="#ffffff" stroke="#e3e1da" stroke-width="1.5"/>
+  <text x="565" y="85" text-anchor="middle" font-family="Pretendard, sans-serif" font-size="14" fill="#1b1b1f">작업자 A: 파일 1 요약</text>
+  <rect x="450" y="153" width="230" height="44" rx="10" fill="#ffffff" stroke="#e3e1da" stroke-width="1.5"/>
+  <text x="565" y="180" text-anchor="middle" font-family="Pretendard, sans-serif" font-size="14" fill="#1b1b1f">작업자 B: 파일 2 요약</text>
+  <rect x="450" y="248" width="230" height="44" rx="10" fill="#ffffff" stroke="#e3e1da" stroke-width="1.5"/>
+  <text x="565" y="275" text-anchor="middle" font-family="Pretendard, sans-serif" font-size="14" fill="#1b1b1f">작업자 C: 파일 3 요약</text>
+  <text x="565" y="124" text-anchor="middle" font-family="Pretendard, sans-serif" font-size="12" fill="#62626b">서브에이전트 (Helium 계열)</text>
+  <text x="360" y="320" text-anchor="middle" font-family="Pretendard, sans-serif" font-size="12" fill="#62626b">개념도입니다. 실제 작업 분배 방식은 개발 도구마다 다를 수 있습니다.</text>
+</svg>

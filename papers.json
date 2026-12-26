@@ -1,0 +1,75 @@
+[
+  {
+    "date": "2026-12-11",
+    "publishedAt": "2026-12-11T12:01:32+09:00",
+    "title": "도구는 잘 쓰는데 일은 못 끝내는 AI 에이전트, 무엇이 부족할까",
+    "paperTitle": "Cooperation Bench: Tools Are Easy, People Are Hard",
+    "summary": "사무 업무를 맡은 AI 에이전트가 도구 호출은 잘해도 동료에게 묻고, 기다리고, 알리지 못해 일을 끝내지 못한다는 벤치마크 연구.",
+    "tags": [
+      "AI 에이전트",
+      "평가",
+      "LLM"
+    ],
+    "url": "papers/2026-12-11-cooperation-bench-agents-ask-wait-tell.html",
+    "arxivId": "2612.15271",
+    "arxivUrl": "https://arxiv.org/abs/2612.15271"
+  },
+  {
+    "date": "2026-12-08",
+    "publishedAt": "2026-12-08T12:08:46+09:00",
+    "title": "강화학습으로 키운 AI 에이전트, 더 많이 이기지만 생각까지 더 믿을 만할까?",
+    "paperTitle": "RLVR Makes Agents Win More, but Not Necessarily Reason More Reliably",
+    "summary": "검증 가능한 보상으로 강화학습한 AI 에이전트는 작업 성공률이 오르지만, 그 중간 추론이 항상 더 믿을 만해지지는 않는다는 분석 결과.",
+    "tags": [
+      "AI 에이전트",
+      "추론",
+      "평가"
+    ],
+    "url": "papers/2026-12-08-rlvr-agent-reasoning-reliability.html",
+    "arxivId": "2612.06002",
+    "arxivUrl": "https://arxiv.org/abs/2612.06002"
+  },
+  {
+    "date": "2026-12-07",
+    "publishedAt": "2026-12-07T12:01:36+09:00",
+    "title": "코딩 에이전트의 숨은 비용: 같은 모델이라도 '하네스'에 따라 얼마나 더 드는가",
+    "paperTitle": "HarnessTax: How Much Does the Harness Matter for Coding Agents?",
+    "summary": "같은 모델이라도 코딩 에이전트의 하네스에 따라 비용이 최대 2~3배까지 달라질 수 있으며, 성공률 차이는 작다.",
+    "tags": [
+      "AI 에이전트",
+      "평가",
+      "LLM"
+    ],
+    "url": "papers/2026-12-07-harness-tax-coding-agents.html",
+    "arxivId": "2612.05657",
+    "arxivUrl": "https://arxiv.org/abs/2612.05657"
+  },
+  {
+    "date": "2026-11-29",
+    "publishedAt": "2026-11-29T12:01:52+09:00",
+    "title": "에이전트 '스킬'은 정말 성능을 올릴까? 벤치마크 수치를 다시 따져 보기",
+    "paperTitle": "What Does Skill Lift Actually Measure? A Source-Code-Level Audit and Noise-Aware Reanalysis of SkillsBench",
+    "summary": "코딩 에이전트 스킬의 성능 향상 주장을 벤치마크 소스코드와 실행 기록으로 다시 검증한 논문",
+    "tags": [
+      "AI 에이전트",
+      "평가"
+    ],
+    "url": "papers/2026-11-29-skill-lift-benchmark-audit.html",
+    "arxivId": "2611.33943",
+    "arxivUrl": "https://arxiv.org/abs/2611.33943"
+  },
+  {
+    "date": "2026-11-27",
+    "publishedAt": "2026-11-27T12:02:05+09:00",
+    "title": "AI가 스스로 대화 기억을 정리하게 하면 어떻게 달라질까",
+    "paperTitle": "Letting Models Manage Their Own Context: Where We Stand",
+    "summary": "모델이 직접 컨텍스트를 관리하게 했을 때 예산이 빠듯한 상황에서 정확도가 오르고 토큰이 줄어든 연구",
+    "tags": [
+      "AI 에이전트",
+      "LLM"
+    ],
+    "url": "papers/2026-11-27-model-managed-context.html",
+    "arxivId": "2611.34147",
+    "arxivUrl": "https://arxiv.org/abs/2611.34147"
+  }
+]

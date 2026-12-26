@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>강화학습 에이전트의 추론, 더 믿을 만해졌을까 | AI 비밀 레시피</title>
+  <meta name="description" content="검증 가능한 보상으로 강화학습한 AI 에이전트는 성공률이 오르지만, 그 중간 추론이 항상 더 믿을 만하지는 않다는 분석 결과를 입문자용으로 정리했습니다." />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <style>
+    :root {
+      --bg: #f7f6f2; --surface: #ffffff; --text: #1b1b1f; --muted: #62626b; --line: #e3e1da;
+      --accent: #2f5bea; --accent-soft: #e8eefe; --radius: 14px;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #111214; --surface: #1a1b1f; --text: #ececf0; --muted: #9a9aa5; --line: #2c2d33;
+        --accent: #7c9cff; --accent-soft: #1f2640;
+      }
+    }
+    :root[data-theme="dark"] {
+      --bg: #111214; --surface: #1a1b1f; --text: #ececf0; --muted: #9a9aa5; --line: #2c2d33;
+      --accent: #7c9cff; --accent-soft: #1f2640;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; background: var(--bg); color: var(--text);
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      line-height: 1.8; -webkit-font-smoothing: antialiased; word-break: keep-all;
+    }
+    a { color: var(--accent); }
+    header.site { border-bottom: 1px solid var(--line); background: var(--bg); position: sticky; top: 0; z-index: 10; }
+    header.site .in { max-width: 760px; margin: 0 auto; padding: 0 20px; height: 56px; display: flex; align-items: center; justify-content: space-between; }
+    .logo { font-weight: 800; color: var(--text); text-decoration: none; display: flex; gap: 8px; align-items: center; }
+    .logo-mark { width: 24px; height: 24px; border-radius: 7px; background: var(--accent); color: #fff; display: grid; place-items: center; font-size: 12px; }
+    .back { font-size: 14px; color: var(--muted); text-decoration: none; }
+    .back:hover { color: var(--text); }
+
+    article { max-width: 760px; margin: 0 auto; padding: 48px 20px 64px; }
+    .eyebrow { display: inline-block; font-size: 13px; font-weight: 600; color: var(--accent); background: var(--accent-soft); padding: 4px 10px; border-radius: 999px; }
+    h1 { font-size: clamp(28px, 5vw, 40px); line-height: 1.25; letter-spacing: -0.03em; margin: 16px 0 12px; }
+    .paper-title { font-size: 15px; color: var(--muted); margin: 0 0 14px; }
+    .byline { color: var(--muted); font-size: 14px; display: flex; gap: 14px; flex-wrap: wrap; }
+
+    .summary3 { background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 12px; padding: 16px 20px; margin: 24px 0 12px; }
+    .summary3 b { display: block; font-size: 14px; color: var(--accent); margin-bottom: 6px; }
+    .summary3 ol { margin: 0; padding-left: 20px; }
+    .summary3 li { font-size: 16px; margin: 4px 0; }
+
+    h2 { font-size: 23px; letter-spacing: -0.02em; margin: 48px 0 14px; padding-top: 8px; scroll-margin-top: 72px; }
+    h2 .no { color: var(--accent); margin-right: 8px; font-variant-numeric: tabular-nums; }
+    h3 { font-size: 17.5px; margin: 26px 0 8px; }
+    p { margin: 0 0 14px; font-size: 16.5px; }
+    ul, ol { padding-left: 22px; }
+    li { margin: 6px 0; font-size: 16px; }
+    strong { font-weight: 700; }
+
+    .opinion { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px 24px; }
+    .opinion p:last-child { margin-bottom: 0; }
+
+    .refs { font-size: 14.5px; }
+    .refs li { word-break: break-all; }
+    .refs .src { color: var(--muted); font-size: 13px; }
+
+    footer { max-width: 760px; margin: 0 auto; padding: 24px 20px 48px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+    footer a { color: var(--muted); }
+  </style>
+  <link rel="stylesheet" href="../assets/article.css?v=20261023i" />
+</head>
+<body>
+  <header class="site">
+    <div class="in">
+      <a class="logo" href="../#papers"><span class="logo-mark">AI</span>AI 비밀 레시피</a>
+      <a class="back" href="../#papers">← 논문 목록</a>
+    </div>
+  </header>
+
+  <article>
+    <h1>강화학습으로 키운 AI 에이전트, 더 많이 이기지만 생각까지 더 믿을 만할까?</h1>
+    <p class="paper-title">RLVR Makes Agents Win More, but Not Necessarily Reason More Reliably</p>
+    <div class="byline"><span><time datetime="2026-12-08T12:08:46+09:00">2026.12.08 12:08 KST</time></span><span>원문 arXiv 2612.06002</span></div>
+
+    <div class="summary3">
+      <b>3줄 요약</b>
+      <ol>
+        <li>정답 여부로 보상을 주는 강화학습(RLVR)으로 키운 에이전트는 작업 성공률이 오르지만, 그 과정에서 적는 추론이 믿을 만한지는 따로 봐야 한다.</li>
+        <li>저자들은 추론을 "현재 화면에 근거하는가", "행동과 맞는가", "지금까지의 대화와 모순이 없는가"의 세 기준으로 나눠 학습 과정 전체에서 측정했다.</li>
+        <li>성공률과 추론 신뢰도가 함께 오르기도 하지만, 성공한 경로의 추론이 꼭 더 믿을 만하지 않았고 대화 후반으로 갈수록 신뢰도가 떨어졌다. 에이전트를 실무에 넣을 때 결과 외에 과정도 확인해야 한다는 뜻이다.</li>
+      </ol>
+    </div>
+
+    <h2 id="s1"><span class="no">01</span>본문 요약</h2>
+    <h3>문제 정의</h3>
+    <p>에이전트는 한 번에 끝나지 않는 일을 여러 턴에 걸쳐 처리한다. 웹 페이지를 열고, 양식을 채우고, 결과를 보고 다음 행동을 고르는 식이다. 이때 최종 성공 여부만 보면 에이전트가 잘 작동하는 것처럼 보이지만, 사람이 에이전트의 판단을 이해하거나 감사하려면 중간에 적은 추론이 실제 상황을 제대로 반영하고 있는지가 중요하다. 이 논문은 RLVR 같은 강화학습이 결과 성능은 올리지만, 이 "추론의 신뢰성"까지 함께 올려 주는지는 충분히 검증되지 않았다고 문제를 잡았다.</p>
+    <h3>방법</h3>
+    <p>RLVR은 정답인지 자동으로 확인할 수 있는 보상만으로 모델을 강화학습하는 방식이다. 저자들은 이 학습이 진행되는 동안 상호작용형 에이전트(언어 모델과 시각-언어 모델 기반)가 남긴 추론 기록(trace)을 가져와 세 가지 루브릭으로 평가했다.</p>
+    <ul>
+      <li><strong>근거성</strong>: 추론이 지금 보고 있는 관찰 내용에 근거하는가</li>
+      <li><strong>일관성</strong>: 추론과 실제로 고른 행동이 서로 맞는가</li>
+      <li><strong>시간적 일관성</strong>: 앞선 턴까지의 상호작용 기록과 모순되지 않는가</li>
+    </ul>
+    <p>즉, 추론의 신뢰도를 하나의 점수로 뭉개지 않고 여러 차원으로 나눠 본 것이 이 연구의 설계 포인트다.</p>
+    <h3>결과</h3>
+    <p>초록 기준으로 정리하면 결과는 다음과 같다. 학습이 진행되면서 작업 성능과 추론 신뢰도가 함께 좋아지는 경향이 있었다. 그러나 같은 체크포인트 안에서 비교하면, 성능이 높은 궤적(trajectory)의 추론이 눈에 띄게 더 믿을 만하지는 않았다. 또 턴이 뒤쪽으로 갈수록 추론 신뢰도가 떨어졌고, 결국 성공하는 경로에서도 그랬다. 질적 분석에서는 실패한 행동 이후 에이전트가 오래되었거나 근거가 없는 작업 상태 믿음을 뒤쪽 턴의 추론에 그대로 끌고 가는 모습이 관찰되었다. 초록에는 구체적인 모델 이름, 벤치마크, 수치가 나오지 않으므로 이 글에서도 수치는 다루지 않는다.</p>
+    <h3>한계</h3>
+    <ul>
+      <li>이 글은 arXiv 초록을 기준으로 작성했다. 실험에 쓰인 모델, 데이터셋, 세부 수치, 루브릭을 어떻게 채점했는지(사람이 했는지 자동 판정인지)는 원문 본문에서 확인해야 한다.</li>
+      <li>논문이 초록에서 스스로 밝힌 한계 항목은 보이지 않는다. 대신 RLVR이 신뢰할 만한 추론을 만드는 데 어떤 한계가 있는지 "보여 주는" 분석이라고 정리한다.</li>
+      <li>세 가지 루브릭이 추론의 신뢰성을 빠짐없이 담는다고 보기는 어렵다. 측정 도구 자체가 해석의 여지를 남긴다.</li>
+    </ul>
+
+    <h2 id="s2"><span class="no">02</span>최종 의견</h2>
+    <div class="opinion">
+      <p>입문 개발자 입장에서 이 연구가 주는 가장 실용적인 메시지는 "성공률만 보고 에이전트를 믿으면 안 된다"는 것이다. 에이전트 데모에서 작업이 끝나는 장면만 보면 판단이 쉽지만, 실제 운영에서는 긴 대화의 뒤쪽 턴에서 엉뚱한 전제를 붙들고 움직이는 일이 생길 수 있다. 도입 단계라면 성공률 지표 옆에 긴 상호작용의 중간 추론을 샘플로 읽어 보는 확인 절차를 하나 더 두는 것이 좋다.</p>
+      <p>다만 과장하지 않으려면 이 결과를 "RLVR은 쓸모없다"로 읽어서는 안 된다. 초록 수준에서 보이는 것은 성능과 추론 신뢰도가 같은 방향으로 움직이지만 자동으로 같이 올라가지는 않는다는 점이다. 수치와 세부 조건은 원문을 봐야 판단할 수 있으므로, 이 글은 "무엇을 더 확인해야 하는가"를 알려 주는 질문 목록으로 받아들이는 편이 적절하다.</p>
+    </div>
+
+    <h2 id="s3"><span class="no">03</span>참고 사이트</h2>
+    <ol class="refs">
+      <li><a href="https://arxiv.org/abs/2612.06002">RLVR Makes Agents Win More, but Not Necessarily Reason More Reliably</a> <span class="src">arXiv · 2026.12.03</span></li>
+      <li><a href="https://github.com/LukasWill/tracerigor">tracerigor (논문 페이지에 표기된 코드 저장소)</a> <span class="src">GitHub</span></li>
+    </ol>
+  </article>
+
+  <footer>
+    <span>© 2026 AI 비밀 레시피</span>
+    <a href="../#papers">← 전체 논문 보기</a>
+  </footer>
+
+  <script>
+    (function () {
+      try { const t = localStorage.getItem("theme"); if (t) document.documentElement.setAttribute("data-theme", t); } catch (e) {}
+    })();
+  </script>
+  <script src="../assets/article.js?v=20261023g"></script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 320" role="img" aria-label="Helium과 Hydrogen의 가격, 컨텍스트 길이, 출시 시점 비교">
+  <rect x="0" y="0" width="720" height="320" rx="14" fill="#f7f6f2"/>
+  <text x="360" y="34" text-anchor="middle" font-family="Pretendard, sans-serif" font-size="17" font-weight="700" fill="#1b1b1f">Gemini Helium과 Hydrogen 주요 수치 비교</text>
+  <rect x="40" y="56" width="640" height="40" rx="8" fill="#e8eefe"/>
+  <text x="60" y="81" font-family="Pretendard, sans-serif" font-size="14" font-weight="700" fill="#1b1b1f">항목</text>
+  <text x="330" y="81" text-anchor="middle" font-family="Pretendard, sans-serif" font-size="14" font-weight="700" fill="#1b1b1f">Helium</text>
+  <text x="530" y="81" text-anchor="middle" font-family="Pretendard, sans-serif" font-size="14" font-weight="700" fill="#1b1b1f">Hydrogen</text>
+  <line x1="40" y1="104" x2="680" y2="104" stroke="#e3e1da" stroke-width="1.5"/>
+  <text x="60" y="134" font-family="Pretendard, sans-serif" font-size="14" fill="#1b1b1f">공개일</text>
+  <text x="330" y="134" text-anchor="middle" font-family="Pretendard, sans-serif" font-size="14" fill="#1b1b1f">12월 18일</text>
+  <text x="530" y="134" text-anchor="middle" font-family="Pretendard, sans-serif" font-size="14" fill="#1b1b1f">11월 중순 (약 한 달 전)</text>
+  <line x1="40" y1="148" x2="680" y2="148" stroke="#e3e1da" stroke-width="1"/>
+  <text x="60" y="178" font-family="Pretendard, sans-serif" font-size="14" fill="#1b1b1f">입력 100만 토큰당 가격</text>
+  <text x="330" y="178" text-anchor="middle" font-family="Pretendard, sans-serif" font-size="14" fill="#1b1b1f">1.50달러</text>
+  <text x="530" y="178" text-anchor="middle" font-family="Pretendard, sans-serif" font-size="14" fill="#1b1b1f">1.50달러</text>
+  <line x1="40" y1="192" x2="680" y2="192" stroke="#e3e1da" stroke-width="1"/>
+  <text x="60" y="222" font-family="Pretendard, sans-serif" font-size="14" fill="#1b1b1f">출력 100만 토큰당 가격</text>
+  <text x="330" y="222" text-anchor="middle" font-family="Pretendard, sans-serif" font-size="14" fill="#1b1b1f">7.50달러</text>
+  <text x="530" y="222" text-anchor="middle" font-family="Pretendard, sans-serif" font-size="14" fill="#1b1b1f">7.50달러</text>
+  <line x1="40" y1="236" x2="680" y2="236" stroke="#e3e1da" stroke-width="1"/>
+  <text x="60" y="266" font-family="Pretendard, sans-serif" font-size="14" fill="#1b1b1f">컨텍스트 길이</text>
+  <text x="330" y="266" text-anchor="middle" font-family="Pretendard, sans-serif" font-size="14" fill="#1b1b1f">100만 토큰</text>
+  <text x="530" y="266" text-anchor="middle" font-family="Pretendard, sans-serif" font-size="14" fill="#1b1b1f">확인하지 못함</text>
+  <text x="360" y="304" text-anchor="middle" font-family="Pretendard, sans-serif" font-size="12" fill="#62626b">가격·컨텍스트는 Google 블로그와 9to5Google 보도 기준. 성능 수치는 Google 자체 발표라 그림에서 뺐습니다.</text>
+</svg>

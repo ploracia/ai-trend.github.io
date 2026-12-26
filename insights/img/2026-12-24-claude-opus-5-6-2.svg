@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 320" role="img" aria-label="Opus 5.6과 Sonnet 5.6의 100만 토큰당 입력·출력 가격 막대 그래프">
+  <rect x="0" y="0" width="720" height="320" rx="14" fill="#f7f6f2"/>
+  <text x="360" y="34" text-anchor="middle" font-family="Pretendard, sans-serif" font-size="17" font-weight="700" fill="#1b1b1f">100만 토큰당 API 가격 (달러)</text>
+  <line x1="120" y1="260" x2="660" y2="260" stroke="#62626b" stroke-width="1.5"/>
+  <text x="104" y="104" text-anchor="end" font-family="Pretendard, sans-serif" font-size="13" fill="#1b1b1f">Opus 5.6</text>
+  <rect x="120" y="86" width="72" height="30" rx="6" fill="#2f5bea"/>
+  <text x="200" y="106" font-family="Pretendard, sans-serif" font-size="13" fill="#1b1b1f">입력 $4</text>
+  <rect x="120" y="124" width="360" height="30" rx="6" fill="#7c9cff"/>
+  <text x="490" y="144" font-family="Pretendard, sans-serif" font-size="13" fill="#1b1b1f">출력 $20</text>
+  <text x="104" y="190" text-anchor="end" font-family="Pretendard, sans-serif" font-size="13" fill="#1b1b1f">Sonnet 5.6</text>
+  <rect x="120" y="172" width="36" height="30" rx="6" fill="#1f8a5b"/>
+  <text x="164" y="192" font-family="Pretendard, sans-serif" font-size="13" fill="#1b1b1f">입력 $2</text>
+  <rect x="120" y="210" width="180" height="30" rx="6" fill="#4cc38a"/>
+  <text x="308" y="230" font-family="Pretendard, sans-serif" font-size="13" fill="#1b1b1f">출력 $10</text>
+  <text x="360" y="296" text-anchor="middle" font-family="Pretendard, sans-serif" font-size="13" fill="#62626b">막대 길이는 가격에 비례. 출처 보도 기준 수치이며 공식 가격표로 재확인이 필요</text>
+</svg>

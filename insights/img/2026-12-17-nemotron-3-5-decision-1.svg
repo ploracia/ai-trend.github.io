@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 340" role="img" aria-label="에이전트가 결정 모델에 질문하고 신뢰도에 따라 분기하는 흐름도">
+  <rect x="0" y="0" width="760" height="340" fill="#f4f6fb"/>
+  <defs>
+    <marker id="ar" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2f5bea"/>
+    </marker>
+  </defs>
+  <text x="30" y="36" font-family="Pretendard, Malgun Gothic, sans-serif" font-size="17" font-weight="700" fill="#1b1b1f">에이전트 안의 작은 판단 한 번</text>
+
+  <rect x="30" y="140" width="150" height="80" rx="12" fill="#ffffff" stroke="#2f5bea" stroke-width="2"/>
+  <text x="105" y="172" text-anchor="middle" font-family="Pretendard, Malgun Gothic, sans-serif" font-size="15" font-weight="700" fill="#1b1b1f">에이전트</text>
+  <text x="105" y="196" text-anchor="middle" font-family="Pretendard, Malgun Gothic, sans-serif" font-size="13" fill="#4a4a55">다음 행동을 고민</text>
+
+  <rect x="230" y="140" width="170" height="80" rx="12" fill="#2f5bea"/>
+  <text x="315" y="172" text-anchor="middle" font-family="Pretendard, Malgun Gothic, sans-serif" font-size="15" font-weight="700" fill="#ffffff">결정 모델 (8B)</text>
+  <text x="315" y="196" text-anchor="middle" font-family="Pretendard, Malgun Gothic, sans-serif" font-size="13" fill="#e8eefe">질문에 확률로 답함</text>
+
+  <rect x="450" y="60" width="270" height="70" rx="12" fill="#e5f4ec" stroke="#1f8a5b" stroke-width="2"/>
+  <text x="585" y="90" text-anchor="middle" font-family="Pretendard, Malgun Gothic, sans-serif" font-size="14" font-weight="700" fill="#14553a">신뢰도가 충분히 높음</text>
+  <text x="585" y="113" text-anchor="middle" font-family="Pretendard, Malgun Gothic, sans-serif" font-size="13" fill="#14553a">바로 다음 단계 실행</text>
+
+  <rect x="450" y="240" width="270" height="70" rx="12" fill="#fbeae6" stroke="#c2412d" stroke-width="2"/>
+  <text x="585" y="270" text-anchor="middle" font-family="Pretendard, Malgun Gothic, sans-serif" font-size="14" font-weight="700" fill="#7a2c1d">신뢰도가 낮음</text>
+  <text x="585" y="293" text-anchor="middle" font-family="Pretendard, Malgun Gothic, sans-serif" font-size="13" fill="#7a2c1d">더 큰 모델이나 사람에게 넘김</text>
+
+  <line x1="180" y1="180" x2="226" y2="180" stroke="#2f5bea" stroke-width="2.5" marker-end="url(#ar)"/>
+  <line x1="400" y1="165" x2="446" y2="105" stroke="#2f5bea" stroke-width="2.5" marker-end="url(#ar)"/>
+  <line x1="400" y1="195" x2="446" y2="265" stroke="#2f5bea" stroke-width="2.5" marker-end="url(#ar)"/>
+</svg>

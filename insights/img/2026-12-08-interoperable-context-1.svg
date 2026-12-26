@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 310" role="img" aria-labelledby="t1">
+  <title id="t1">네 회사가 공통 맥락 규격을 두고 기존 표준 네 가지 위에서 확장하는 구상</title>
+  <defs><marker id="ar" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2f5bea"/></marker></defs>
+  <g stroke="#2f5bea" stroke-width="2" fill="none" marker-end="url(#ar)">
+    <path d="M110,68 L250,128"/>
+    <path d="M320,68 L320,128"/>
+    <path d="M530,68 L390,128"/>
+    <path d="M90,162 L190,160" />
+  </g>
+  <g fill="#e8eefe" stroke="#2f5bea" stroke-width="1.5">
+    <rect x="40" y="24" width="140" height="44" rx="10"/>
+    <rect x="250" y="24" width="140" height="44" rx="10"/>
+    <rect x="460" y="24" width="140" height="44" rx="10"/>
+    <rect x="20" y="140" width="140" height="44" rx="10"/>
+  </g>
+  <g fill="#e8eefe" stroke="#2f5bea" stroke-width="2">
+    <rect x="190" y="128" width="260" height="64" rx="14"/>
+  </g>
+  <g fill="#1b1b1f" font-family="sans-serif" font-size="15" text-anchor="middle">
+    <text x="110" y="51">OpenAI</text>
+    <text x="320" y="51">NVIDIA</text>
+    <text x="530" y="51">Microsoft</text>
+    <text x="90" y="167">Notion</text>
+  </g>
+  <g fill="#1b1b1f" font-family="sans-serif" text-anchor="middle">
+    <text x="320" y="156" font-size="17" font-weight="700">공통 맥락 규격</text>
+    <text x="320" y="178" font-size="13">Interoperable Context</text>
+  </g>
+  <text x="320" y="222" fill="#2f5bea" font-family="sans-serif" font-size="14" font-weight="700" text-anchor="middle">기존 공개 표준 위에서 확장</text>
+  <path d="M320,192 L320,216" stroke="#2f5bea" stroke-width="2" fill="none"/>
+  <g fill="#e8eefe" stroke="#2f5bea" stroke-width="1.5">
+    <rect x="32" y="240" width="135" height="58" rx="10"/>
+    <rect x="179" y="240" width="135" height="58" rx="10"/>
+    <rect x="326" y="240" width="135" height="58" rx="10"/>
+    <rect x="473" y="240" width="135" height="58" rx="10"/>
+  </g>
+  <g fill="#1b1b1f" font-family="sans-serif" text-anchor="middle">
+    <text x="99" y="264" font-size="15" font-weight="700">MCP</text>
+    <text x="99" y="284" font-size="12">도구 연결 규약</text>
+    <text x="246" y="264" font-size="15" font-weight="700">AGENTS.md</text>
+    <text x="246" y="284" font-size="12">프로젝트 안내 파일</text>
+    <text x="393" y="264" font-size="15" font-weight="700">Agent Skills</text>
+    <text x="393" y="284" font-size="12">작업 절차 묶음</text>
+    <text x="540" y="264" font-size="15" font-weight="700">Agent Plugins</text>
+    <text x="540" y="284" font-size="12">기능 묶음 배포</text>
+  </g>
+</svg>

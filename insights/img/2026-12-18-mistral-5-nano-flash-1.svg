@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 270" role="img" aria-labelledby="t1 d1">
+  <title id="t1">전체 파라미터와 활성 파라미터 비교</title>
+  <desc id="d1">Nano는 전체 95B 중 활성 7B, Flash는 전체 422B 중 활성 24B를 막대로 비교한 개념도</desc>
+  <text x="20" y="28" font-family="sans-serif" font-size="16" font-weight="700" fill="#2f5bea">같은 이름, 다른 크기: 저장량과 계산량</text>
+  <text x="20" y="48" font-family="sans-serif" font-size="12" fill="#6b6b75">막대 길이는 실제 비율을 따른 개념도입니다.</text>
+
+  <text x="20" y="86" font-family="sans-serif" font-size="15" font-weight="700" fill="#1b1b1f">Nano</text>
+  <rect x="110" y="68" width="85" height="22" rx="4" fill="#5b7fe0"/>
+  <text x="203" y="84" font-family="sans-serif" font-size="13" fill="#6b6b75">전체 95B</text>
+  <rect x="110" y="98" width="6" height="22" rx="2" fill="#1f8a5b"/>
+  <text x="124" y="114" font-family="sans-serif" font-size="13" fill="#6b6b75">활성 7B</text>
+
+  <text x="20" y="196" font-family="sans-serif" font-size="15" font-weight="700" fill="#1b1b1f">Flash</text>
+  <rect x="110" y="178" width="380" height="22" rx="4" fill="#5b7fe0"/>
+  <text x="498" y="194" font-family="sans-serif" font-size="13" fill="#6b6b75">전체 422B</text>
+  <rect x="110" y="208" width="23" height="22" rx="2" fill="#1f8a5b"/>
+  <text x="140" y="224" font-family="sans-serif" font-size="13" fill="#6b6b75">활성 24B</text>
+
+  <rect x="20" y="246" width="12" height="12" fill="#5b7fe0"/>
+  <text x="38" y="257" font-family="sans-serif" font-size="12" fill="#6b6b75">전체 파라미터: 모델이 가진 가중치 전부</text>
+  <rect x="340" y="246" width="12" height="12" fill="#1f8a5b"/>
+  <text x="358" y="257" font-family="sans-serif" font-size="12" fill="#6b6b75">활성: 답변 한 번에 실제로 쓰는 양</text>
+</svg>

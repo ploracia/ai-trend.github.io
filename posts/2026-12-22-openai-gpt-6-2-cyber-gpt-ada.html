@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OpenAI, 올해 모델 51개 출시… 최신 두 모델은 신청자 선별제 | AI 비밀 레시피</title>
+  <meta name="description" content="OpenAI가 2026년 모델 51개 출시를 밝혔고, 새 GPT-6.2 Cyber와 GPT-Ada는 신청자 선별 방식으로 열린다고 보도됐습니다. 개발자가 확인할 접근 조건을 정리했습니다." />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <style>
+    :root {
+      --bg: #f7f6f2; --surface: #ffffff; --text: #1b1b1f; --muted: #62626b; --line: #e3e1da;
+      --accent: #2f5bea; --accent-soft: #e8eefe; --pos: #1f8a5b; --pos-soft: #e5f4ec; --neg: #c2412d; --neg-soft: #fbeae6;
+      --radius: 14px;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #111214; --surface: #1a1b1f; --text: #ececf0; --muted: #9a9aa5; --line: #2c2d33;
+        --accent: #7c9cff; --accent-soft: #1f2640; --pos: #4cc38a; --pos-soft: #16291f; --neg: #f0806c; --neg-soft: #2e1b17;
+      }
+    }
+    :root[data-theme="dark"] {
+      --bg: #111214; --surface: #1a1b1f; --text: #ececf0; --muted: #9a9aa5; --line: #2c2d33;
+      --accent: #7c9cff; --accent-soft: #1f2640; --pos: #4cc38a; --pos-soft: #16291f; --neg: #f0806c; --neg-soft: #2e1b17;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; background: var(--bg); color: var(--text);
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      line-height: 1.8; -webkit-font-smoothing: antialiased; word-break: keep-all;
+    }
+    a { color: var(--accent); }
+    header.site { border-bottom: 1px solid var(--line); background: var(--bg); position: sticky; top: 0; z-index: 10; }
+    header.site .in { max-width: 760px; margin: 0 auto; padding: 0 20px; height: 56px; display: flex; align-items: center; justify-content: space-between; }
+    .logo { font-weight: 800; color: var(--text); text-decoration: none; display: flex; gap: 8px; align-items: center; }
+    .logo-mark { width: 24px; height: 24px; border-radius: 7px; background: var(--accent); color: #fff; display: grid; place-items: center; font-size: 12px; }
+    .back { font-size: 14px; color: var(--muted); text-decoration: none; }
+    .back:hover { color: var(--text); }
+
+    article { max-width: 760px; margin: 0 auto; padding: 48px 20px 64px; }
+    h1 { font-size: clamp(28px, 5vw, 40px); line-height: 1.25; letter-spacing: -0.03em; margin: 16px 0 12px; }
+    .byline { color: var(--muted); font-size: 14px; display: flex; gap: 14px; flex-wrap: wrap; }
+    .lead { font-size: 18px; color: var(--muted); margin: 24px 0 8px; }
+
+    .toc { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 22px; margin: 28px 0 8px; }
+    .toc b { font-size: 14px; }
+    .toc ol { margin: 8px 0 0; padding-left: 20px; columns: 2; column-gap: 28px; font-size: 14px; }
+    .toc a { color: var(--text); text-decoration: none; }
+    .toc a:hover { color: var(--accent); }
+    @media (max-width: 560px) { .toc ol { columns: 1; } }
+
+    h2 { font-size: 23px; letter-spacing: -0.02em; margin: 52px 0 14px; padding-top: 8px; scroll-margin-top: 72px; }
+    h2 .no { color: var(--accent); margin-right: 8px; font-variant-numeric: tabular-nums; }
+    h3 { font-size: 17.5px; margin: 28px 0 8px; }
+    p { margin: 0 0 14px; font-size: 16.5px; }
+    ul, ol { padding-left: 22px; }
+    li { margin: 6px 0; font-size: 16px; }
+    strong { font-weight: 700; }
+
+    .callout { background: var(--accent-soft); border-radius: 12px; padding: 16px 18px; margin: 18px 0; font-size: 15.5px; }
+    .callout b { display: block; margin-bottom: 4px; }
+
+    table { width: 100%; border-collapse: collapse; font-size: 14.5px; margin: 12px 0 18px; background: var(--surface); border-radius: 12px; overflow: hidden; border: 1px solid var(--line); }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { font-size: 13px; color: var(--muted); font-weight: 600; background: var(--bg); }
+    tr:last-child td { border-bottom: 0; }
+    .tbl { overflow-x: auto; }
+
+    .timeline { list-style: none; padding: 0; margin: 16px 0; border-left: 2px solid var(--line); }
+    .timeline li { position: relative; padding: 0 0 14px 20px; margin: 0; }
+    .timeline li::before { content: ""; position: absolute; left: -7px; top: 9px; width: 12px; height: 12px; border-radius: 50%; background: var(--accent); }
+    .timeline time { display: block; font-size: 13px; color: var(--muted); font-weight: 600; }
+
+    .actions { display: grid; gap: 12px; margin: 16px 0; }
+    .action { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; }
+    .action h4 { margin: 0 0 4px; font-size: 16px; }
+    .action p { margin: 0; font-size: 15px; color: var(--muted); }
+    .action code { font-size: 13.5px; background: var(--bg); padding: 1px 6px; border-radius: 5px; color: var(--text); }
+
+    .future { border-radius: 12px; padding: 18px 20px; margin: 12px 0; }
+    .future.pos { background: var(--pos-soft); border-left: 4px solid var(--pos); }
+    .future.neg { background: var(--neg-soft); border-left: 4px solid var(--neg); }
+    .future ul { margin: 6px 0 0; }
+
+    .conclusion { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px 24px; }
+    .conclusion p:last-child { margin-bottom: 0; }
+
+    .refs { font-size: 14.5px; }
+    .refs li { word-break: break-all; }
+    .refs .src { color: var(--muted); font-size: 13px; }
+
+    footer { max-width: 760px; margin: 0 auto; padding: 24px 20px 48px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+    footer a { color: var(--muted); }
+    .summary3 { background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 12px; padding: 16px 20px; margin: 24px 0 12px; }
+    .summary3 b { display: block; font-size: 14px; color: var(--accent); margin-bottom: 6px; }
+    .summary3 ol { margin: 0; padding-left: 20px; }
+    .summary3 li { font-size: 16px; margin: 4px 0; }
+    .newsbox { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: baseline; font-size: 14px; color: var(--muted); background: var(--bg); border: 1px dashed var(--line); border-radius: 10px; padding: 10px 14px; margin: 0 0 8px; }
+    .newsbox .lbl { font-weight: 700; color: var(--text); }
+    .newsbox .what { color: var(--text); flex: 1 1 260px; }
+    .related { max-width: 760px; margin: 0 auto; padding: 0 20px 40px; }
+    .related h2 { font-size: 18px; margin: 0 0 12px; }
+    .related-list { display: grid; gap: 10px; }
+    .related-list a { display: block; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; text-decoration: none; color: var(--text); }
+    .related-list a:hover { border-color: var(--accent); }
+    .related-list .r { font-size: 12.5px; color: var(--accent); font-weight: 700; display: block; }
+    .related-list .t { font-size: 15.5px; font-weight: 600; }
+  </style>
+  <link rel="stylesheet" href="../assets/article.css?v=20261023i" />
+
+</head>
+<body>
+  <header class="site">
+    <div class="in">
+      <a class="logo" href="../"><span class="logo-mark">AI</span>AI 비밀 레시피</a>
+      <a class="back" href="../">← 목록으로</a>
+    </div>
+  </header>
+
+<article>
+<h1>OpenAI, 올해 모델 51개 출시… 최신 두 모델은 신청자 선별제</h1>
+    <div class="byline"><span><time datetime="2026-12-22T08:11:19+09:00">2026.12.22 08:11 KST</time></span><span>읽는 시간 약 4분</span><span>#OpenAI #보안 #모델평가</span></div>
+
+    <div class="summary3">
+      <b>핵심 정리</b>
+      <ol>
+        <li>Fortune에 따르면 OpenAI는 2026년에 모델 51개를 출시했다고 밝혔습니다. 거의 일주일에 한 번꼴입니다.</li>
+        <li>새로 공개된 GPT-6.2 Cyber와 GPT-Ada는 신청을 받아 선별된 고객에게만 열립니다. 가격은 밝히지 않았습니다.</li>
+        <li>개발자에게는 새 모델이 나와도 내 계정에서 바로 쓸 수 있다고 가정하지 말고, 접근 조건을 먼저 확인해야 한다는 뜻입니다.</li>
+      </ol>
+    </div>
+<div class="newsbox"><span class="lbl">다룬 뉴스</span><span class="what">OpenAI 모델 출시 현황과 GPT-6.2 Cyber·GPT-Ada 선별 제공 발표</span><span>보도 2026.12.22 05:30 KST(미국 시간 12월 21일 오후 3시 30분)</span><span><a href="https://fortune.com/2026/12/21/openai-debuts-gpt-6-2-cyber-and-gpt-ada-bringing-its-model-release-count-to-over-50-for-the-year/">Fortune 보도</a></span></div>
+    <p class="lead">모델을 자주 내놓는 회사일수록, 발표된 모델을 누구나 쓸 수 있는지가 더 중요해지고 있습니다.</p>
+
+
+<h2 id="s1"><span class="no">01</span>이 이슈는 무엇인가?</h2>
+<p><strong>OpenAI가 올해 모델을 51개 출시했고, 가장 최근 두 모델은 아무나 쓸 수 없는 방식으로 열렸습니다.</strong> Fortune은 회사가 이 숫자를 직접 밝혔다고 전했습니다. 출시 모델 중 19개는 범용, 13개는 특정 분야용, 19개는 멀티모달 모델로 나뉘며, 업종 전용 모델은 집계에서 뺐다고 합니다.</p>
+<div class="callout"><b>관련 용어</b><strong>선별 제공(gated access)</strong>은 모델이 공개돼도 신청서를 내고 회사의 심사를 통과한 고객만 쓸 수 있는 방식을 말합니다.</div>
+
+<h2 id="s2"><span class="no">02</span>누가 움직이나?</h2>
+<div class="tbl"><table><thead><tr><th>구분</th><th>주체</th><th>역할</th></tr></thead><tbody>
+<tr><td>발표</td><td><strong>OpenAI</strong></td><td>2026년 모델 51개 출시 집계 공개, 신규 두 모델의 선별 제공 결정</td></tr>
+<tr><td>사이버 보안 모델</td><td><strong>GPT-6.2 Cyber</strong></td><td>'Daybreak Red' 프로그램 신청으로 접근, Amazon Bedrock에서도 제공된다고 보도됨</td></tr>
+<tr><td>신규 프로그램</td><td><strong>Voyager</strong></td><td>GPT-Ada가 이 프로그램의 첫 모델이며 일부 고객만 사용</td></tr>
+<tr><td>개발자</td><td><strong>API와 제품 팀</strong></td><td>신규 모델을 계획에 넣기 전에 접근 가능 여부와 대기 조건 확인 필요</td></tr>
+</tbody></table></div>
+
+<h2 id="s3"><span class="no">03</span>무슨 일이 있었나?</h2>
+<h3>출시 횟수</h3>
+<p>Fortune에 따르면 OpenAI는 2026년에 51개 모델을 냈습니다. 같은 보도는 "거의 일주일에 한 번"이라는 표현을 썼습니다. 다만 집계 기준은 범용·특정 분야·멀티모달 모델이며, 업종 전용 모델은 포함하지 않았습니다.</p>
+<h3>GPT-6.2 Cyber</h3>
+<p>보도에 따르면 GPT-6.2 Cyber는 신청 방식으로 열리는 'Daybreak Red' 프로그램을 통해 제공됩니다. 같은 모델은 Amazon Bedrock에서도 쓸 수 있다고 전해졌습니다.</p>
+<h3>GPT-Ada</h3>
+<p>GPT-Ada는 새 프로그램 Voyager의 첫 모델이며, 선택된 고객에게만 열립니다. 회사는 이용 요금을 밝히지 않았고, 관심 있는 곳은 신청 양식을 작성하도록 안내되었습니다.</p>
+<div class="callout"><b>입문 개발자를 위한 한 줄 요약</b><strong>모델 이름이 발표돼도 내 API 키로 바로 호출할 수 있는지는 별개의 문제입니다.</strong></div>
+
+<h2 id="s4"><span class="no">04</span>개발자가 해볼 것</h2>
+<div class="actions">
+<div class="action"><h4>1. 모델 접근 조건을 먼저 확인하기</h4><p>신규 모델을 설계에 넣기 전에 공식 문서에서 공개 범위, 신청 절차, 지역 제한을 확인하세요.</p></div>
+<div class="action"><h4>2. 모델 이름을 설정값으로 빼기</h4><p>코드에 모델 이름을 직접 적지 말고 환경 변수나 설정 파일에 두면, 접근이 열렸을 때 바꾸기 쉽습니다.</p></div>
+<div class="action"><h4>3. 대체 모델로 먼저 돌려 보기</h4><p>선별 모델이 막혀 있는 동안에도 서비스가 돌아가도록, 공개된 모델로 같은 테스트 세트를 먼저 통과시켜 두세요.</p></div>
+<div class="action"><h4>4. 출시 목록을 주간으로 확인하기</h4><p>1년에 51개라는 속도라면 매주 바뀌는 목록을 따로 기록해 두는 편이 낫습니다.</p></div>
+</div>
+
+<h2 id="s5"><span class="no">05</span>긍정적인 방향으로 간다면?</h2>
+<div class="future pos"><ul>
+<li><strong>전문 용도 모델이 늘어납니다.</strong> 보안처럼 위험이 큰 분야는 신청과 심사를 거쳐 전문 모델을 쓰게 하면, 일반 사용자 대상 서비스와 분리해 관리할 수 있습니다.</li>
+<li><strong>유통 경로가 여러 개가 됩니다.</strong> Amazon Bedrock 같은 클라우드 채널에서도 쓸 수 있다면 이미 그 환경에 있는 팀은 진입이 쉬워집니다.</li>
+<li><strong>빠른 실험 주기가 생깁니다.</strong> 자주 나오는 모델을 비교하는 습관이 생기면 작은 팀도 새 기능을 빨리 시험해 볼 수 있습니다.</li>
+</ul></div>
+
+<h2 id="s6"><span class="no">06</span>부정적인 방향으로 간다면?</h2>
+<div class="future neg"><ul>
+<li><strong>발표와 사용이 어긋납니다.</strong> 이름이 공개돼도 대부분의 개발자는 쓸 수 없다면, 뉴스만 보고 제품 계획을 세우는 일이 생길 수 있습니다.</li>
+<li><strong>모델 선택 부담이 커집니다.</strong> 1년에 51개가 나오면 어떤 모델을 기준으로 삼을지 정하는 일 자체가 비용이 됩니다.</li>
+<li><strong>비용 정보가 부족합니다.</strong> 이번 보도에서는 Voyager 이용 요금이 공개되지 않았습니다. 예산을 잡기 어렵습니다.</li>
+</ul></div>
+
+<h2 id="s7"><span class="no">07</span>입문 개발자에게 남는 것은?</h2>
+<div class="conclusion"><p>이번 발표에서 눈여겨볼 점은 모델의 성능보다 접근 방식입니다. 회사가 모델을 많이 내놓으면서도 가장 새로운 모델은 신청과 선별을 거치게 하고 있습니다. 입문 개발자에게는 새 모델을 써 보는 일 못지않게, 그 모델을 내 계정에서 실제로 호출할 수 있는지 확인하는 습관이 중요해졌습니다.</p><p>이번 주에는 쓰고 있는 모델 목록을 정리하고, 모델 이름을 설정값으로 옮겨 두는 것부터 해 보세요.</p></div>
+
+<h2 id="s8"><span class="no">08</span>참고 자료</h2>
+<ol class="refs">
+<li><a href="https://fortune.com/2026/12/21/openai-debuts-gpt-6-2-cyber-and-gpt-ada-bringing-its-model-release-count-to-over-50-for-the-year/">Fortune, "OpenAI released 51 AI models this year—nearly one a week—and its newest two are only for customers who apply and get picked"</a> <span class="src">— 발표일 2026년 12월 21일 오후 3시 30분(ET) 확인. 이 글의 출시 수, 제공 방식, 요금 미공개 내용은 이 보도에 따른 것입니다.</span></li>
+</ol>
+
+</article>
+
+  <footer>
+    <span>© 2026 AI 비밀 레시피</span>
+    <a href="../">← 전체 리포트 보기</a>
+  </footer>
+
+  <script>
+    (function () {
+      try { const t = localStorage.getItem("theme"); if (t) document.documentElement.setAttribute("data-theme", t); } catch (e) {}
+    })();
+  </script>
+  <script src="../assets/article.js?v=20261023g"></script>
+</body>
+</html>

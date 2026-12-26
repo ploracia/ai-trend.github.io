@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Muse Glimmer 1.5: 노트북에서 도는 30B 오픈 모델 | AI 비밀 레시피</title>
+  <meta name="description" content="Meta가 공개한 30B 오픈 웨이트 모델 Muse Glimmer 1.5를 입문 개발자 눈높이로 정리했다. 무엇이 새롭고, 무엇을 주의해야 하는지." />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <style>
+    :root {
+      --bg: #f7f6f2; --surface: #ffffff; --text: #1b1b1f; --muted: #62626b; --line: #e3e1da;
+      --accent: #2f5bea; --accent-soft: #e8eefe; --pos: #1f8a5b; --pos-soft: #e5f4ec; --neg: #c2412d; --neg-soft: #fbeae6;
+      --radius: 14px;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #111214; --surface: #1a1b1f; --text: #ececf0; --muted: #9a9aa5; --line: #2c2d33;
+        --accent: #7c9cff; --accent-soft: #1f2640; --pos: #4cc38a; --pos-soft: #16291f; --neg: #f0806c; --neg-soft: #2e1b17;
+      }
+    }
+    :root[data-theme="dark"] {
+      --bg: #111214; --surface: #1a1b1f; --text: #ececf0; --muted: #9a9aa5; --line: #2c2d33;
+      --accent: #7c9cff; --accent-soft: #1f2640; --pos: #4cc38a; --pos-soft: #16291f; --neg: #f0806c; --neg-soft: #2e1b17;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; background: var(--bg); color: var(--text);
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      line-height: 1.8; -webkit-font-smoothing: antialiased; word-break: keep-all;
+    }
+    a { color: var(--accent); }
+    header.site { border-bottom: 1px solid var(--line); background: var(--bg); position: sticky; top: 0; z-index: 10; }
+    header.site .in { max-width: 760px; margin: 0 auto; padding: 0 20px; height: 56px; display: flex; align-items: center; justify-content: space-between; }
+    .logo { font-weight: 800; color: var(--text); text-decoration: none; display: flex; gap: 8px; align-items: center; }
+    .logo-mark { width: 24px; height: 24px; border-radius: 7px; background: var(--accent); color: #fff; display: grid; place-items: center; font-size: 12px; }
+    .back { font-size: 14px; color: var(--muted); text-decoration: none; }
+    .back:hover { color: var(--text); }
+
+    article { max-width: 760px; margin: 0 auto; padding: 48px 20px 64px; }
+    .eyebrow { display: inline-block; font-size: 13px; font-weight: 600; color: var(--accent); background: var(--accent-soft); padding: 4px 10px; border-radius: 999px; }
+    h1 { font-size: clamp(28px, 5vw, 40px); line-height: 1.25; letter-spacing: -0.03em; margin: 16px 0 12px; }
+    .byline { color: var(--muted); font-size: 14px; display: flex; gap: 14px; flex-wrap: wrap; }
+    .lead { font-size: 18px; color: var(--muted); margin: 24px 0 8px; }
+
+    .toc { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 22px; margin: 28px 0 8px; }
+    .toc b { font-size: 14px; }
+    .toc ol { margin: 8px 0 0; padding-left: 20px; columns: 2; column-gap: 28px; font-size: 14px; }
+    .toc a { color: var(--text); text-decoration: none; }
+    .toc a:hover { color: var(--accent); }
+    @media (max-width: 560px) { .toc ol { columns: 1; } }
+
+    h2 { font-size: 23px; letter-spacing: -0.02em; margin: 52px 0 14px; padding-top: 8px; scroll-margin-top: 72px; }
+    h2 .no { color: var(--accent); margin-right: 8px; font-variant-numeric: tabular-nums; }
+    h3 { font-size: 17.5px; margin: 28px 0 8px; }
+    p { margin: 0 0 14px; font-size: 16.5px; }
+    ul, ol { padding-left: 22px; }
+    li { margin: 6px 0; font-size: 16px; }
+    strong { font-weight: 700; }
+
+    .callout { background: var(--accent-soft); border-radius: 12px; padding: 16px 18px; margin: 18px 0; font-size: 15.5px; }
+    .callout b { display: block; margin-bottom: 4px; }
+
+    table { width: 100%; border-collapse: collapse; font-size: 14.5px; margin: 12px 0 18px; background: var(--surface); border-radius: 12px; overflow: hidden; border: 1px solid var(--line); }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { font-size: 13px; color: var(--muted); font-weight: 600; background: var(--bg); }
+    tr:last-child td { border-bottom: 0; }
+    .tbl { overflow-x: auto; }
+
+    .timeline { list-style: none; padding: 0; margin: 16px 0; border-left: 2px solid var(--line); }
+    .timeline li { position: relative; padding: 0 0 14px 20px; margin: 0; }
+    .timeline li::before { content: ""; position: absolute; left: -7px; top: 9px; width: 12px; height: 12px; border-radius: 50%; background: var(--accent); }
+    .timeline time { display: block; font-size: 13px; color: var(--muted); font-weight: 600; }
+
+    .actions { display: grid; gap: 12px; margin: 16px 0; }
+    .action { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; }
+    .action h4 { margin: 0 0 4px; font-size: 16px; }
+    .action p { margin: 0; font-size: 15px; color: var(--muted); }
+    .action code { font-size: 13.5px; background: var(--bg); padding: 1px 6px; border-radius: 5px; color: var(--text); }
+
+    .future { border-radius: 12px; padding: 18px 20px; margin: 12px 0; }
+    .future.pos { background: var(--pos-soft); border-left: 4px solid var(--pos); }
+    .future.neg { background: var(--neg-soft); border-left: 4px solid var(--neg); }
+    .future ul { margin: 6px 0 0; }
+
+    .conclusion { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px 24px; }
+    .conclusion p:last-child { margin-bottom: 0; }
+
+    .refs { font-size: 14.5px; }
+    .refs li { word-break: break-all; }
+    .refs .src { color: var(--muted); font-size: 13px; }
+
+    footer { max-width: 760px; margin: 0 auto; padding: 24px 20px 48px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+    footer a { color: var(--muted); }
+    .summary3 { background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 12px; padding: 16px 20px; margin: 24px 0 12px; }
+    .summary3 b { display: block; font-size: 14px; color: var(--accent); margin-bottom: 6px; }
+    .summary3 ol { margin: 0; padding-left: 20px; }
+    .summary3 li { font-size: 16px; margin: 4px 0; }
+    .newsbox { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: baseline; font-size: 14px; color: var(--muted); background: var(--bg); border: 1px dashed var(--line); border-radius: 10px; padding: 10px 14px; margin: 0 0 8px; }
+    .newsbox .lbl { font-weight: 700; color: var(--text); }
+    .newsbox .what { color: var(--text); flex: 1 1 260px; }
+    .related { max-width: 760px; margin: 0 auto; padding: 0 20px 40px; }
+    .related h2 { font-size: 18px; margin: 0 0 12px; }
+    .related-list { display: grid; gap: 10px; }
+    .related-list a { display: block; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; text-decoration: none; color: var(--text); }
+    .related-list a:hover { border-color: var(--accent); }
+    .related-list .r { font-size: 12.5px; color: var(--accent); font-weight: 700; display: block; }
+    .related-list .t { font-size: 15.5px; font-weight: 600; }
+
+    .cats { display: flex; flex-wrap: wrap; gap: 6px 8px; align-items: center; margin: 14px 0 0; font-size: 13px; color: var(--muted); }
+    .cats .lbl { font-weight: 700; margin-right: 2px; }
+    .cats a { font-size: 12.5px; font-weight: 600; text-decoration: none; color: var(--text); border: 1px solid var(--line); background: var(--surface); border-radius: 6px; padding: 2px 8px; }
+    .cats a:hover { border-color: var(--accent); color: var(--accent); }
+    .cats .sep { width: 10px; }
+    figure.fig { margin: 22px 0; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+    figure.fig img, figure.fig svg { display: block; width: 100%; height: auto; }
+    figure.fig figcaption { font-size: 13.5px; color: var(--muted); padding: 10px 16px; border-top: 1px solid var(--line); }
+    figure.fig figcaption .credit { display: block; font-size: 12px; margin-top: 2px; }
+    .srcfig { display: flex; gap: 12px; align-items: center; background: var(--bg); border: 1px dashed var(--line); border-radius: 12px; padding: 12px 16px; margin: 14px 0; font-size: 14.5px; }
+    .srcfig::before { content: "🖼"; font-size: 20px; }
+    .buzz { display: grid; gap: 10px; margin: 14px 0; }
+    .buzz div { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px; font-size: 15px; }
+    .buzz .who { display: block; font-size: 12.5px; color: var(--muted); margin-top: 4px; }
+    pre { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; overflow-x: auto; font-size: 13.5px; line-height: 1.6; }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  </style>
+  <link rel="stylesheet" href="../assets/article.css?v=20261023i" />
+</head>
+<body>
+  <header class="site">
+    <div class="in">
+      <a class="logo" href="../#insights"><span class="logo-mark">AI</span>AI 비밀 레시피</a>
+      <a class="back" href="../#insights">← 인사이트 목록</a>
+    </div>
+  </header>
+
+  <article>
+    <h1>Muse Glimmer 1.5: 노트북에서 도는 30B 오픈 모델, 입문 개발자가 알아야 할 것</h1>
+    <div class="byline"><span><time datetime="2026-12-20T16:15:56+09:00">2026.12.20 16:15 KST</time></span><span>읽는 시간 약 7분</span></div>
+    <div class="cats">
+      <span class="lbl">나라</span>
+      <a href="../#insights/country/미국">미국</a>
+      <span class="sep"></span>
+      <span class="lbl">기업</span>
+      <a href="../#insights/company/Meta">Meta</a>
+      <a href="../#insights/company/Alibaba">Alibaba</a>
+    </div>
+
+    <div class="summary3">
+      <b>3줄 요약</b>
+      <ol>
+        <li>Meta가 30B 규모의 오픈 웨이트 모델 Muse Glimmer 1.5를 공개했다. 소비자용 GPU 한 장이 있는 Mac이나 PC에서 로컬로 돌릴 수 있다고 밝혔다.</li>
+        <li>같은 구조를 쓰면서 에이전트·코딩 성능을 끌어올렸다. 공개 자료에서는 같은 크기대 경쟁 모델보다 여러 벤치마크 점수가 높게 나왔지만, 모두 Meta가 발표한 수치다.</li>
+        <li>입문 개발자에게는 API 비용 없이 내 컴퓨터에서 코딩 보조와 도구 호출을 실험해 볼 수 있는 선택지가 하나 더 생겼다는 뜻이다.</li>
+      </ol>
+    </div>
+    <div class="newsbox"><span class="lbl">다룬 모델</span><span class="what">Muse Glimmer 1.5</span><span>근거 글 3개 (직접 연 글 기준)</span></div>
+
+    <p class="lead">오늘 개발자 커뮤니티와 AI 뉴스레터에서 가장 많이 언급된 것은 Meta의 새 오픈 모델 Muse Glimmer 1.5였다. 이 모델은 지난 12월 초 소개된 1.0의 후속작이다. 특히 "한 장의 소비자 GPU로 돌아간다"는 문장이 로컬 LLM을 해 보고 싶은 사람들에게 크게 읽혔다.</p>
+
+    <nav class="toc">
+      <b>목차</b>
+      <ol>
+        <li><a href="#s1">한눈에 보기</a></li>
+        <li><a href="#s2">어떻게 동작하나요</a></li>
+        <li><a href="#s3">왜 지금 화제인가요</a></li>
+        <li><a href="#s4">관련 나라·기업</a></li>
+        <li><a href="#s5">기존 방식과 무엇이 다른가</a></li>
+        <li><a href="#s6">직접 해 보기</a></li>
+        <li><a href="#s7">주의할 점과 한계</a></li>
+        <li><a href="#s8">정리</a></li>
+        <li><a href="#s9">참고한 글</a></li>
+      </ol>
+    </nav>
+
+    <h2 id="s1"><span class="no">01</span>한눈에 보기</h2>
+    <p>모델의 "30B"는 파라미터 수가 약 300억 개라는 뜻이다. 파라미터는 모델이 학습으로 얻은 숫자 묶음이고, 보통 이 수가 클수록 더 많이 알지만 더 많은 메모리가 필요하다. 쉽게 말해 도서관의 책 수와 비슷하다. 책이 많을수록 답을 잘 찾지만, 책장(메모리)도 그만큼 커야 한다. Glimmer 1.5는 "책장을 큰 서버 대신 집에 있는 PC 한 대에 맞춘" 모델이라고 이해하면 된다.</p>
+    <figure class="fig">
+      <img src="img/2026-12-20-muse-glimmer-1-5-1.svg" alt="클라우드 API 방식과 로컬 실행 방식을 나란히 비교한 개념도" />
+      <figcaption>그림 1. 클라우드에 요청을 보내는 방식과, 내 PC의 GPU에서 직접 돌리는 방식의 차이<span class="credit">출처 글을 바탕으로 다시 그림</span></figcaption>
+    </figure>
+    <div class="callout"><b>용어 풀이</b>
+      오픈 웨이트: 모델의 학습 결과(가중치) 파일을 내려받아 직접 실행할 수 있게 공개한 모델.<br/>
+      GPU: 그래픽 카드. 요즘은 AI 계산에도 많이 쓴다.<br/>
+      양자화(INT4 등): 숫자를 더 작은 비트로 줄여 메모리를 아끼는 방법. 정확도는 조금 내려간다.<br/>
+      에이전트: 스스로 계획을 세우고 도구(검색, 파일 편집 등)를 골라 쓰는 AI 프로그램.
+    </div>
+
+    <h2 id="s2"><span class="no">02</span>어떻게 동작하나요</h2>
+    <p>과정은 셋으로 나눠 보면 된다. 먼저 입력(질문이나 코드, 긴 문서)이 들어온다. 그다음 모델이 가중치를 읽으며 다음 토큰을 한 개씩 계산한다. 마지막으로 그 결과가 화면이나 프로그램으로 나온다. 로컬 실행에서는 두 번째 단계가 내 GPU 안에서 일어나므로 데이터가 밖으로 나가지 않는다. 대신 GPU 메모리에 모델이 얼마나 잘 들어가는지가 속도를 좌우한다.</p>
+    <p>공개 자료에 따르면 Glimmer 1.5는 INT4로 줄였을 때 RTX 5090에서 디코딩 속도가 초당 약 272토큰이라고 한다. 또 4비트 KV 캐시를 쓰면 100만 토큰짜리 긴 문맥을 32GB 메모리에서 다룰 수 있다고 적혀 있다. 다만 이 수치는 Meta가 발표한 것이고, 실제 속도는 설정과 드라이버에 따라 달라진다.</p>
+    <figure class="fig">
+      <img src="img/2026-12-20-muse-glimmer-1-5-2.svg" alt="입력, 로컬 처리, 출력 세 단계 흐름도와 메모리 조건" />
+      <figcaption>그림 2. 로컬 실행의 세 단계와, 속도를 좌우하는 메모리 조건<span class="credit">출처 글을 바탕으로 다시 그림</span></figcaption>
+    </figure>
+
+    <h2 id="s3"><span class="no">03</span>왜 지금 화제인가요</h2>
+    <p>Meta는 Glimmer 1.5를 "노트북에서 돌아가는 30B 오픈 웨이트 모델"로 소개했다. 뉴스레터들은 Glimmer 1.0의 DeepSWE 점수가 4.4 수준이었던 데 비해 1.5가 74.1을 기록했다고 전했다. 동시에 Qwen4-35B-A3B와 비교한 표가 함께 돌았다. 이 비교는 Meta 발표 수치를 바탕으로 한 것이라, 독립 검증이 끝난 결과로 보기는 어렵다.</p>
+    <div class="buzz">
+      <div>"소비자 GPU 한 장으로 돌아간다"는 점이 로컬 LLM 사용자에게 가장 크게 읽혔다. 큰 서버 없이 시험해 볼 수 있다는 기대다.<span class="who"><a href="https://riorundown.substack.com/p/ai-news-dec-19-2026-open-models-and">RIO Rundown 뉴스레터</a> · 12.19 (시각 미표기)</span></div>
+      <div>벤치마크 비교에 대한 경고도 함께 나왔다. 1.0은 high, 1.5는 xhigh 추론 설정으로 돌렸기 때문에 단순 비교는 어렵다는 지적이다.<span class="who"><a href="https://riorundown.substack.com/p/ai-news-dec-19-2026-open-models-and">RIO Rundown 뉴스레터</a> · 12.19 (시각 미표기)</span></div>
+      <div>Terminal-Bench 4.1에서 34.9점, 같은 항목의 Qwen4-35B-A3B 21.2점과 비교한 수치가 개발자 블로그 요약에 실렸다. 에이전트형 작업 능력을 강조한 것이다.<span class="who"><a href="https://dev.to/hiroki-ii-ai/ai-daily-digest-december-20-2026-anthropic-ships-rattle-inkling-goes-realtime-openai-writes-2360">DEV Community 일일 요약</a> · 12.19 (시각 미표기)</span></div>
+    </div>
+
+    <h2 id="s4"><span class="no">04</span>관련 나라·기업</h2>
+    <div class="tbl"><table>
+      <thead><tr><th>구분</th><th>이름</th><th>어떤 관련이 있나</th></tr></thead>
+      <tbody>
+        <tr><td>기업</td><td>Meta</td><td>Glimmer 1.5 개발·공개. 1.0 이후 후속 모델을 오픈 웨이트로 냈다.</td></tr>
+        <tr><td>기업</td><td>Alibaba</td><td>비교 대상으로 쓰인 Qwen4-35B-A3B의 제작사. 같은 체급 오픈 모델 경쟁의 상대다.</td></tr>
+        <tr><td>나라</td><td>미국</td><td>Meta 소속 개발팀이 있는 나라.</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2 id="s5"><span class="no">05</span>기존 방식과 무엇이 다른가</h2>
+    <div class="tbl"><table>
+      <thead><tr><th>비교 항목</th><th>기존(클라우드 API)</th><th>Muse Glimmer 1.5 (로컬)</th></tr></thead>
+      <tbody>
+        <tr><td>실행 위치</td><td>제공사의 서버</td><td>내 Mac·PC의 GPU</td></tr>
+        <tr><td>비용</td><td>토큰 사용량만큼 과금</td><td>하드웨어 비용과 전기만 듦 (발표된 API 가격은 확인하지 못함)</td></tr>
+        <tr><td>데이터 위치</td><td>서버로 전송됨</td><td>기기 안에 머묾</td></tr>
+        <tr><td>성능 기준</td><td>가장 큰 상용 모델 수준</td><td>같은 체급의 오픈 모델과 비교 (Meta 발표 수치 기준)</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2 id="s6"><span class="no">06</span>직접 해 보기</h2>
+    <p>아래는 실행 명령을 확인하지 못해서 단계만 적는다. 공식 모델 페이지에서 실행 환경과 설치 방법을 찾은 뒤 따라 하면 된다.</p>
+    <div class="actions">
+      <div class="action"><h4>1. 내 기기 사양부터 확인하기</h4><p>GPU 종류와 VRAM(그래픽 메모리) 크기를 먼저 본다. 공개 자료는 소비자 GPU 한 장을 말하지만, 정확한 최소 사양은 공식 페이지에서 확인해야 한다.</p></div>
+      <div class="action"><h4>2. 공식 모델 페이지 찾기</h4><p>Meta 공식 발표문과 모델 카드에서 라이선스, 지원 실행 도구, 양자화 파일 종류를 확인한다.</p></div>
+      <div class="action"><h4>3. 작은 질문으로 시험하기</h4><p>코드 설명이나 간단한 함수 작성처럼 결과를 눈으로 확인하기 쉬운 질문부터 던진다. 같은 질문을 클라우드 모델에도 던져 답을 비교하면 감을 잡기 좋다.</p></div>
+    </div>
+
+    <h2 id="s7"><span class="no">07</span>주의할 점과 한계</h2>
+    <ul>
+      <li>벤치마크 수치는 모두 Meta와 요약 블로그가 전한 값이다. 독립 기관의 재현 결과는 아직 확인하지 못했다.</li>
+      <li>Glimmer 1.0과 1.5는 추론 설정(high와 xhigh)이 달라서, 단순 점수 비교로 성능 향상폭을 판단하면 안 된다.</li>
+      <li>출시일이 자료마다 다르다. 12월 18일로 쓴 곳이 있고, 12월 19일로 쓴 곳도 있다. 공식 발표 시각은 확인하지 못했다.</li>
+      <li>라이선스는 뉴스레터에서 Apache 2.0이라고 했지만, 이 글에서는 공식 모델 카드로 다시 확인하지 못했다. 상업적으로 쓰기 전에 반드시 원문 라이선스를 봐야 한다.</li>
+      <li>로컬 실행은 GPU 메모리에 따라 속도와 가능 여부가 크게 달라진다. 노트북 내장 그래픽에서는 기대만큼 나오지 않을 수 있다.</li>
+    </ul>
+
+    <h2 id="s8"><span class="no">08</span>정리</h2>
+    <div class="conclusion">
+      <p>Muse Glimmer 1.5의 핵심은 "30B급 모델을 내 PC에서 돌려 볼 수 있다"는 점이다. 큰 서버 없이 에이전트형 작업과 코딩 보조를 실험할 수 있다는 것은 입문 개발자에게 분명히 의미가 있다. 반대로 지금 보이는 성능 수치는 대부분 발표자가 제시한 값이라, 직접 같은 작업을 돌려 보고 판단하는 것이 가장 확실하다.</p>
+      <p>이번 주에는 모델의 벤치마크 표를 읽는 연습을 같이 해 보자. 어떤 설정으로 측정했는지, 누가 발표했는지, 같은 조건의 비교인지를 확인하는 습관이 모델 선택에서 실수를 줄여 준다.</p>
+    </div>
+
+    <h2 id="s9"><span class="no">09</span>참고한 글</h2>
+    <ol class="refs">
+      <li><a href="https://dev.to/hiroki-ii-ai/ai-daily-digest-december-20-2026-anthropic-ships-rattle-inkling-goes-realtime-openai-writes-2360">AI Daily Digest December 20, 2026</a> <span class="src">DEV Community · 2026.12.19 게시</span></li>
+      <li><a href="https://riorundown.substack.com/p/ai-news-dec-19-2026-open-models-and">AI News - Dec 19, 2026 - Open Models and Inference Speed</a> <span class="src">RIO Rundown · 2026.12.19</span></li>
+      <li><a href="https://aienews.org/digest/2026-12-19/">AI News December 19, 2026: Top AI Stories So Far Today</a> <span class="src">AI News 요약 · 2026.12.19 (일부 요약 기반)</span></li>
+    </ol>
+  </article>
+
+  <footer>
+    <span>© 2026 AI 비밀 레시피</span>
+    <a href="../#insights">← 전체 인사이트 보기</a>
+  </footer>
+
+  <script>
+    (function () {
+      try { const t = localStorage.getItem("theme"); if (t) document.documentElement.setAttribute("data-theme", t); } catch (e) {}
+    })();
+  </script>
+  <script src="../assets/article.js?v=20261023g"></script>
+</body>
+</html>
