@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>구글, 차세대 모델 Gemini 4 코드 유출 공개… 클라우드 테스트 환경이 뚫렸다 | AI 비밀 레시피</title>
+  <meta name="description" content="구글이 Gemini 4 Hydrogen과 Carbon의 코드가 클라우드 테스트 환경에서 도난당했다고 밝혔습니다. 고객 데이터와 학습 데이터는 영향이 없다고 전해졌으며, 개발자가 테스트 환경을 점검할 때 볼 점을 정리했습니다." />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <style>
+    :root {
+      --bg: #f7f6f2; --surface: #ffffff; --text: #1b1b1f; --muted: #62626b; --line: #e3e1da;
+      --accent: #2f5bea; --accent-soft: #e8eefe; --pos: #1f8a5b; --pos-soft: #e5f4ec; --neg: #c2412d; --neg-soft: #fbeae6;
+      --radius: 14px;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #111214; --surface: #1a1b1f; --text: #ececf0; --muted: #9a9aa5; --line: #2c2d33;
+        --accent: #7c9cff; --accent-soft: #1f2640; --pos: #4cc38a; --pos-soft: #16291f; --neg: #f0806c; --neg-soft: #2e1b17;
+      }
+    }
+    :root[data-theme="dark"] {
+      --bg: #111214; --surface: #1a1b1f; --text: #ececf0; --muted: #9a9aa5; --line: #2c2d33;
+      --accent: #7c9cff; --accent-soft: #1f2640; --pos: #4cc38a; --pos-soft: #16291f; --neg: #f0806c; --neg-soft: #2e1b17;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; background: var(--bg); color: var(--text);
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      line-height: 1.8; -webkit-font-smoothing: antialiased; word-break: keep-all;
+    }
+    a { color: var(--accent); }
+    header.site { border-bottom: 1px solid var(--line); background: var(--bg); position: sticky; top: 0; z-index: 10; }
+    header.site .in { max-width: 760px; margin: 0 auto; padding: 0 20px; height: 56px; display: flex; align-items: center; justify-content: space-between; }
+    .logo { font-weight: 800; color: var(--text); text-decoration: none; display: flex; gap: 8px; align-items: center; }
+    .logo-mark { width: 24px; height: 24px; border-radius: 7px; background: var(--accent); color: #fff; display: grid; place-items: center; font-size: 12px; }
+    .back { font-size: 14px; color: var(--muted); text-decoration: none; }
+    .back:hover { color: var(--text); }
+
+    article { max-width: 760px; margin: 0 auto; padding: 48px 20px 64px; }
+    h1 { font-size: clamp(28px, 5vw, 40px); line-height: 1.25; letter-spacing: -0.03em; margin: 16px 0 12px; }
+    .byline { color: var(--muted); font-size: 14px; display: flex; gap: 14px; flex-wrap: wrap; }
+    .lead { font-size: 18px; color: var(--muted); margin: 24px 0 8px; }
+
+    .toc { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 22px; margin: 28px 0 8px; }
+    .toc b { font-size: 14px; }
+    .toc ol { margin: 8px 0 0; padding-left: 20px; columns: 2; column-gap: 28px; font-size: 14px; }
+    .toc a { color: var(--text); text-decoration: none; }
+    .toc a:hover { color: var(--accent); }
+    @media (max-width: 560px) { .toc ol { columns: 1; } }
+
+    h2 { font-size: 23px; letter-spacing: -0.02em; margin: 52px 0 14px; padding-top: 8px; scroll-margin-top: 72px; }
+    h2 .no { color: var(--accent); margin-right: 8px; font-variant-numeric: tabular-nums; }
+    h3 { font-size: 17.5px; margin: 28px 0 8px; }
+    p { margin: 0 0 14px; font-size: 16.5px; }
+    ul, ol { padding-left: 22px; }
+    li { margin: 6px 0; font-size: 16px; }
+    strong { font-weight: 700; }
+
+    .callout { background: var(--accent-soft); border-radius: 12px; padding: 16px 18px; margin: 18px 0; font-size: 15.5px; }
+    .callout b { display: block; margin-bottom: 4px; }
+
+    table { width: 100%; border-collapse: collapse; font-size: 14.5px; margin: 12px 0 18px; background: var(--surface); border-radius: 12px; overflow: hidden; border: 1px solid var(--line); }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { font-size: 13px; color: var(--muted); font-weight: 600; background: var(--bg); }
+    tr:last-child td { border-bottom: 0; }
+    .tbl { overflow-x: auto; }
+
+    .timeline { list-style: none; padding: 0; margin: 16px 0; border-left: 2px solid var(--line); }
+    .timeline li { position: relative; padding: 0 0 14px 20px; margin: 0; }
+    .timeline li::before { content: ""; position: absolute; left: -7px; top: 9px; width: 12px; height: 12px; border-radius: 50%; background: var(--accent); }
+    .timeline time { display: block; font-size: 13px; color: var(--muted); font-weight: 600; }
+
+    .actions { display: grid; gap: 12px; margin: 16px 0; }
+    .action { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; }
+    .action h4 { margin: 0 0 4px; font-size: 16px; }
+    .action p { margin: 0; font-size: 15px; color: var(--muted); }
+    .action code { font-size: 13.5px; background: var(--bg); padding: 1px 6px; border-radius: 5px; color: var(--text); }
+
+    .future { border-radius: 12px; padding: 18px 20px; margin: 12px 0; }
+    .future.pos { background: var(--pos-soft); border-left: 4px solid var(--pos); }
+    .future.neg { background: var(--neg-soft); border-left: 4px solid var(--neg); }
+    .future ul { margin: 6px 0 0; }
+
+    .conclusion { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px 24px; }
+    .conclusion p:last-child { margin-bottom: 0; }
+
+    .refs { font-size: 14.5px; }
+    .refs li { word-break: break-all; }
+    .refs .src { color: var(--muted); font-size: 13px; }
+
+    footer { max-width: 760px; margin: 0 auto; padding: 24px 20px 48px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+    footer a { color: var(--muted); }
+    .summary3 { background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 12px; padding: 16px 20px; margin: 24px 0 12px; }
+    .summary3 b { display: block; font-size: 14px; color: var(--accent); margin-bottom: 6px; }
+    .summary3 ol { margin: 0; padding-left: 20px; }
+    .summary3 li { font-size: 16px; margin: 4px 0; }
+    .newsbox { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: baseline; font-size: 14px; color: var(--muted); background: var(--bg); border: 1px dashed var(--line); border-radius: 10px; padding: 10px 14px; margin: 0 0 8px; }
+    .newsbox .lbl { font-weight: 700; color: var(--text); }
+    .newsbox .what { color: var(--text); flex: 1 1 260px; }
+    .related { max-width: 760px; margin: 0 auto; padding: 0 20px 40px; }
+    .related h2 { font-size: 18px; margin: 0 0 12px; }
+    .related-list { display: grid; gap: 10px; }
+    .related-list a { display: block; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; text-decoration: none; color: var(--text); }
+    .related-list a:hover { border-color: var(--accent); }
+    .related-list .r { font-size: 12.5px; color: var(--accent); font-weight: 700; display: block; }
+    .related-list .t { font-size: 15.5px; font-weight: 600; }
+  </style>
+  <link rel="stylesheet" href="../assets/article.css?v=20261023i" />
+
+</head>
+<body>
+  <header class="site">
+    <div class="in">
+      <a class="logo" href="../"><span class="logo-mark">AI</span>AI 비밀 레시피</a>
+      <a class="back" href="../">← 목록으로</a>
+    </div>
+  </header>
+
+<article>
+
+<h1>구글, 차세대 모델 Gemini 4 코드 유출 공개… 클라우드 테스트 환경이 뚫렸다</h1>
+    <div class="byline"><span><time datetime="2026-12-31T08:08:06+09:00">2026.12.31 08:08 KST</time></span><span>읽는 시간 약 5분</span><span>#Google #보안</span></div>
+
+    <div class="summary3">
+      <b>핵심 정리</b>
+      <ol>
+        <li>구글은 12월 29일 Gemini 4 Hydrogen과 Carbon의 코드가 클라우드 테스트 환경에서 도난당했다고 밝혔고, 알파벳은 이 사실을 미국 SEC 제출 서류에도 담았습니다.</li><li>구글은 모델 변조나 고객·사용자·학습 데이터에 대한 무단 접근은 확인되지 않았다고 설명했습니다. 침입은 크리스마스 연휴 무렵 일어난 것으로 전해졌습니다.</li><li>개발자에게 중요한 점은 모델 자체보다 테스트 환경의 권한 관리입니다. 운영 데이터와 분리된 환경, 최소 권한, 계정 자격증명 관리부터 다시 점검해 볼 시점입니다.</li>
+      </ol>
+    </div>
+<div class="newsbox"><span class="lbl">다룬 뉴스</span><span class="what">구글 Gemini 4 코드 도난 공개 (클라우드 테스트 환경 침입, 12월 29일 발표)</span><span>발표 2026.12.29 · 침입은 크리스마스 연휴 무렵 (보도 기준)</span><span><a href="https://www.aiaffairs.com/news/google-gemini-4-code-cloud-testing-breach/">AI Affairs</a> · <a href="https://riorundown.substack.com/p/ai-news-dec-30-2026-ai-security-governance">RIO Rundown</a></span></div>
+    <p class="lead">최신 모델의 코드가 밖으로 새어 나간 사건입니다. 아직 확인된 피해는 보도에 나온 범위에 그치며, 전체 경위는 구글의 후속 발표를 기다려야 합니다.</p>
+
+<h2 id="s1"><span class="no">01</span>이 이슈는 무엇인가?</h2>
+<p><strong>구글이 차세대 모델의 코드를 도난당했다고 밝힌 보안 사고입니다.</strong> 보도에 따르면 도난된 것은 Gemini 4 Hydrogen과 Gemini 4 Carbon 두 모델의 코드입니다. 모델 가중치 전체가 나갔는지, 어느 범위의 코드인지는 보도에서 명확히 나오지 않습니다.</p>
+<div class="callout"><b>관련 용어</b><strong>클라우드 테스트 환경(cloud testing environment)</strong>은 실제 서비스 전에 모델과 도구를 시험하려고 따로 만든 클라우드 공간입니다. 운영 시스템과 분리되어 있다고 보통 가정하지만, 권한이 느슨하면 이곳도 공격 경로가 됩니다.</div>
+
+<h2 id="s2"><span class="no">02</span>누가 움직이나?</h2>
+<div class="tbl"><table><thead><tr><th>구분</th><th>주체</th><th>역할</th></tr></thead><tbody>
+<tr><td>피해 기업</td><td><strong>구글(알파벳)</strong></td><td>사고를 공개하고 침입자를 차단했다고 밝힘. 법 집행기관과 협력 중이라고 보도됨</td></tr>
+<tr><td>공시</td><td><strong>알파벳 · 미국 SEC</strong></td><td>사고 사실을 SEC 제출 서류에 기재한 것으로 전해짐</td></tr>
+<tr><td>침입자</td><td>미확인</td><td>직원 계정 자격증명을 이용했다는 보도가 있으나, 주체는 밝혀지지 않음</td></tr>
+<tr><td>시장</td><td><strong>사이버보안 기업</strong></td><td>보도에 따르면 CrowdStrike와 Palo Alto Networks 주가가 약 1.5% 올랐음</td></tr>
+</tbody></table></div>
+
+<h2 id="s3"><span class="no">03</span>무슨 일이 있었나?</h2>
+<p>보도를 종합하면 흐름은 다음과 같습니다.</p>
+<ul class="timeline" style="list-style:none">
+<li><time>12월 24~25일 (크리스마스 연휴)</time>보도에 따르면 공격자가 직원의 계정 자격증명을 써서 클라우드 테스트 환경에 들어갔습니다.</li>
+<li><time>12월 29일</time>구글이 Gemini 4 Hydrogen과 Carbon 코드가 도난당했다고 밝혔습니다. 알파벳은 이 사실을 SEC 제출 서류로도 알린 것으로 전해졌지만, 제출 날짜는 보도에 나오지 않습니다.</li>
+<li><time>발표 이후</time>구글은 모델 변조나 고객·사용자·학습 데이터에 대한 무단 접근의 흔적은 찾지 못했다고 설명했습니다.</li>
+</ul>
+<h3>확인되지 않은 부분</h3>
+<p>도난된 코드의 범위, 침입자의 정체, 침입이 시작된 정확한 날짜는 보도에 나오지 않습니다. 이 글의 내용은 대부분 여러 매체가 전한 구글의 발표와 공시에 기대고 있어서, 구글의 후속 발표가 나오면 달라질 수 있습니다.</p>
+<div class="callout"><b>입문 개발자를 위한 한 줄 요약</b><strong>사고의 시작점은 대개 권한이 넓은 계정 하나입니다. 모델이 아니라 계정과 환경을 먼저 점검하세요.</strong></div>
+
+<h2 id="s4"><span class="no">04</span>개발자가 해볼 것</h2>
+<div class="actions">
+<div class="action"><h4>1. 테스트 환경과 운영 환경 분리하기</h4><p>테스트용 클라우드 계정에 실제 고객 데이터나 운영 키를 넣지 마세요. 샘플 데이터로 충분한지부터 확인하세요.</p></div>
+<div class="action"><h4>2. 최소 권한 원칙 적용하기</h4><p>사람과 서비스 계정 모두 지금 필요한 권한만 주고, 쓰지 않는 권한은 주기적으로 회수하세요.</p></div>
+<div class="action"><h4>3. 자격증명 교체와 다중 인증 확인하기</h4><p>장기간 쓰는 API 키와 토큰은 주기적으로 교체하고, 모든 계정에 다중 인증을 켜 두세요.</p></div>
+<div class="action"><h4>4. 접근 기록 남기기</h4><p>누가 언제 어떤 환경에 들어갔는지 로그로 남기고, 이상 접속 알림을 설정하세요. 사고가 난 뒤 경위를 확인하는 데 필요합니다.</p></div>
+<div class="action"><h4>5. 사고 대응 절차 한 장으로 정리하기</h4><p>키 폐기, 접근 차단, 담당자 연락 순서를 한 장짜리 문서로 만들어 팀이 공유하세요.</p></div>
+</div>
+
+<h2 id="s5"><span class="no">05</span>긍정적인 방향으로 간다면?</h2>
+<div class="future pos"><ul>
+<li><strong>공개와 공시가 빠르면 업계 전체가 배울 수 있습니다.</strong> 사고를 숨기지 않고 알리는 관행이 자리 잡으면 같은 실수를 줄일 수 있습니다.</li>
+<li><strong>테스트 환경 보안 기준이 올라갑니다.</strong> 모델 개발사들이 테스트 환경을 운영 환경과 같은 수준으로 관리하게 되면 작은 팀도 따라 할 기준이 생깁니다.</li>
+<li><strong>모델 도난 대응 도구가 발전합니다.</strong> 코드 유출을 빨리 찾아내는 탐지 기술이 늘어날 가능성이 있습니다.</li>
+</ul></div>
+
+<h2 id="s6"><span class="no">06</span>부정적인 방향으로 간다면?</h2>
+<div class="future neg"><ul>
+<li><strong>도난된 코드가 악용될 수 있습니다.</strong> 모델 구조가 알려지면 모방 모델이나 악성 도구를 만드는 데 쓰일 위험이 있습니다.</li>
+<li><strong>같은 방식의 공격이 다른 기업에도 생길 수 있습니다.</strong> 자격증명 하나가 뚫리면 테스트 환경이 공격 통로가 되는 구조는 흔합니다.</li>
+<li><strong>신뢰 문제가 커질 수 있습니다.</strong> 고객이 AI 서비스에 데이터를 맡기는 데 주저하게 되면 도입 속도가 느려질 수 있습니다.</li>
+</ul></div>
+
+<h2 id="s7"><span class="no">07</span>입문 개발자에게 남는 것은?</h2>
+<div class="conclusion"><p>이번 사고에서 기억할 점은 모델 이름보다 계정 하나가 전체를 흔들 수 있다는 사실입니다. 구글은 고객 데이터에는 영향이 없었다고 설명했지만, 이 주장은 구글의 발표에 기댄 것입니다. 독립된 검증이 나오기 전까지는 그대로 믿기보다 확인 가능한 범위에서 판단하는 편이 안전합니다.</p><p>이번 주에는 여러분의 프로젝트에서 테스트 환경이 운영 데이터와 연결되어 있는지, 장기 사용 키가 몇 개인지만 먼저 확인해 보세요.</p></div>
+
+<h2 id="s8"><span class="no">08</span>참고 자료</h2>
+<ol class="refs">
+<li><a href="https://www.aiaffairs.com/news/google-gemini-4-code-cloud-testing-breach/">AI Affairs, "Google says Gemini 4 code stolen in cloud test breach"</a> <span class="src">— 2026년 12월 29일 게재. 코드 도난, SEC 제출, 데이터 영향 없음 주장은 이 기사에 따른 것입니다.</span></li>
+<li><a href="https://riorundown.substack.com/p/ai-news-dec-30-2026-ai-security-governance">RIO Rundown, "AI News - Dec 30, 2026"</a> <span class="src">— 2026년 12월 30일 게재. 직원 자격증명 사용, 크리스마스 연휴 기간, 보안주 주가 움직임은 이 요약에 따른 것입니다. 원 기사는 직접 확인하지 못했습니다.</span></li>
+</ol>
+
+</article>
+
+<section class="related">
+  <h2>오늘의 다른 뉴스</h2>
+  <div class="related-list"><a href="2026-12-31-oracle-openai-jalapeno-financing.html"><span class="r">오늘의 뉴스 2위</span><span class="t">오라클, 오픈AI 칩 구입 위해 최대 160억 달러 차입… 제팔리뇨 칩 금융의 새 국면</span></a><a href="2026-12-31-house-ai-ceo-hearing.html"><span class="r">오늘의 뉴스 3위</span><span class="t">미 하원, 오픈AI·앤트로픽·구글·메타·머스크 등 AI 수장 5명 청문회 출석 합의</span></a></div>
+</section>
+
+  <footer>
+    <span>© 2026 AI 비밀 레시피</span>
+    <a href="../">← 전체 리포트 보기</a>
+  </footer>
+
+  <script>
+    (function () {
+      try { const t = localStorage.getItem("theme"); if (t) document.documentElement.setAttribute("data-theme", t); } catch (e) {}
+    })();
+  </script>
+  <script src="../assets/article.js?v=20261023g"></script>
+</body>
+</html>

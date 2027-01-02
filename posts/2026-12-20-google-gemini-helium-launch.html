@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>구글, 새 모델 Gemini Helium 공개… 같은 작업에 출력 토큰을 덜 쓴다고 주장 | AI 비밀 레시피</title>
+  <meta name="description" content="구글이 Gemini Helium을 공개했다는 보도를 정리했습니다. 출력 토큰 절감과 코딩 비용 주장, 그리고 개발자가 모델을 고를 때 볼 기준을 함께 적었습니다." />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <style>
+    :root {
+      --bg: #f7f6f2; --surface: #ffffff; --text: #1b1b1f; --muted: #62626b; --line: #e3e1da;
+      --accent: #2f5bea; --accent-soft: #e8eefe; --pos: #1f8a5b; --pos-soft: #e5f4ec; --neg: #c2412d; --neg-soft: #fbeae6;
+      --radius: 14px;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #111214; --surface: #1a1b1f; --text: #ececf0; --muted: #9a9aa5; --line: #2c2d33;
+        --accent: #7c9cff; --accent-soft: #1f2640; --pos: #4cc38a; --pos-soft: #16291f; --neg: #f0806c; --neg-soft: #2e1b17;
+      }
+    }
+    :root[data-theme="dark"] {
+      --bg: #111214; --surface: #1a1b1f; --text: #ececf0; --muted: #9a9aa5; --line: #2c2d33;
+      --accent: #7c9cff; --accent-soft: #1f2640; --pos: #4cc38a; --pos-soft: #16291f; --neg: #f0806c; --neg-soft: #2e1b17;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; background: var(--bg); color: var(--text);
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      line-height: 1.8; -webkit-font-smoothing: antialiased; word-break: keep-all;
+    }
+    a { color: var(--accent); }
+    header.site { border-bottom: 1px solid var(--line); background: var(--bg); position: sticky; top: 0; z-index: 10; }
+    header.site .in { max-width: 760px; margin: 0 auto; padding: 0 20px; height: 56px; display: flex; align-items: center; justify-content: space-between; }
+    .logo { font-weight: 800; color: var(--text); text-decoration: none; display: flex; gap: 8px; align-items: center; }
+    .logo-mark { width: 24px; height: 24px; border-radius: 7px; background: var(--accent); color: #fff; display: grid; place-items: center; font-size: 12px; }
+    .back { font-size: 14px; color: var(--muted); text-decoration: none; }
+    .back:hover { color: var(--text); }
+
+    article { max-width: 760px; margin: 0 auto; padding: 48px 20px 64px; }
+    h1 { font-size: clamp(28px, 5vw, 40px); line-height: 1.25; letter-spacing: -0.03em; margin: 16px 0 12px; }
+    .byline { color: var(--muted); font-size: 14px; display: flex; gap: 14px; flex-wrap: wrap; }
+    .lead { font-size: 18px; color: var(--muted); margin: 24px 0 8px; }
+
+    .toc { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 22px; margin: 28px 0 8px; }
+    .toc b { font-size: 14px; }
+    .toc ol { margin: 8px 0 0; padding-left: 20px; columns: 2; column-gap: 28px; font-size: 14px; }
+    .toc a { color: var(--text); text-decoration: none; }
+    .toc a:hover { color: var(--accent); }
+    @media (max-width: 560px) { .toc ol { columns: 1; } }
+
+    h2 { font-size: 23px; letter-spacing: -0.02em; margin: 52px 0 14px; padding-top: 8px; scroll-margin-top: 72px; }
+    h2 .no { color: var(--accent); margin-right: 8px; font-variant-numeric: tabular-nums; }
+    h3 { font-size: 17.5px; margin: 28px 0 8px; }
+    p { margin: 0 0 14px; font-size: 16.5px; }
+    ul, ol { padding-left: 22px; }
+    li { margin: 6px 0; font-size: 16px; }
+    strong { font-weight: 700; }
+
+    .callout { background: var(--accent-soft); border-radius: 12px; padding: 16px 18px; margin: 18px 0; font-size: 15.5px; }
+    .callout b { display: block; margin-bottom: 4px; }
+
+    table { width: 100%; border-collapse: collapse; font-size: 14.5px; margin: 12px 0 18px; background: var(--surface); border-radius: 12px; overflow: hidden; border: 1px solid var(--line); }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { font-size: 13px; color: var(--muted); font-weight: 600; background: var(--bg); }
+    tr:last-child td { border-bottom: 0; }
+    .tbl { overflow-x: auto; }
+
+    .timeline { list-style: none; padding: 0; margin: 16px 0; border-left: 2px solid var(--line); }
+    .timeline li { position: relative; padding: 0 0 14px 20px; margin: 0; }
+    .timeline li::before { content: ""; position: absolute; left: -7px; top: 9px; width: 12px; height: 12px; border-radius: 50%; background: var(--accent); }
+    .timeline time { display: block; font-size: 13px; color: var(--muted); font-weight: 600; }
+
+    .actions { display: grid; gap: 12px; margin: 16px 0; }
+    .action { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; }
+    .action h4 { margin: 0 0 4px; font-size: 16px; }
+    .action p { margin: 0; font-size: 15px; color: var(--muted); }
+    .action code { font-size: 13.5px; background: var(--bg); padding: 1px 6px; border-radius: 5px; color: var(--text); }
+
+    .future { border-radius: 12px; padding: 18px 20px; margin: 12px 0; }
+    .future.pos { background: var(--pos-soft); border-left: 4px solid var(--pos); }
+    .future.neg { background: var(--neg-soft); border-left: 4px solid var(--neg); }
+    .future ul { margin: 6px 0 0; }
+
+    .conclusion { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px 24px; }
+    .conclusion p:last-child { margin-bottom: 0; }
+
+    .refs { font-size: 14.5px; }
+    .refs li { word-break: break-all; }
+    .refs .src { color: var(--muted); font-size: 13px; }
+
+    footer { max-width: 760px; margin: 0 auto; padding: 24px 20px 48px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+    footer a { color: var(--muted); }
+    .summary3 { background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 12px; padding: 16px 20px; margin: 24px 0 12px; }
+    .summary3 b { display: block; font-size: 14px; color: var(--accent); margin-bottom: 6px; }
+    .summary3 ol { margin: 0; padding-left: 20px; }
+    .summary3 li { font-size: 16px; margin: 4px 0; }
+    .newsbox { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: baseline; font-size: 14px; color: var(--muted); background: var(--bg); border: 1px dashed var(--line); border-radius: 10px; padding: 10px 14px; margin: 0 0 8px; }
+    .newsbox .lbl { font-weight: 700; color: var(--text); }
+    .newsbox .what { color: var(--text); flex: 1 1 260px; }
+    .related { max-width: 760px; margin: 0 auto; padding: 0 20px 40px; }
+    .related h2 { font-size: 18px; margin: 0 0 12px; }
+    .related-list { display: grid; gap: 10px; }
+    .related-list a { display: block; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; text-decoration: none; color: var(--text); }
+    .related-list a:hover { border-color: var(--accent); }
+    .related-list .r { font-size: 12.5px; color: var(--accent); font-weight: 700; display: block; }
+    .related-list .t { font-size: 15.5px; font-weight: 600; }
+  </style>
+  <link rel="stylesheet" href="../assets/article.css?v=20261023i" />
+
+</head>
+<body>
+  <header class="site">
+    <div class="in">
+      <a class="logo" href="../"><span class="logo-mark">AI</span>AI 비밀 레시피</a>
+      <a class="back" href="../">← 목록으로</a>
+    </div>
+  </header>
+
+<article>
+<h1>구글, 새 모델 Gemini Helium 공개… 같은 작업에 출력 토큰을 덜 쓴다고 주장</h1>
+    <div class="byline"><span><time datetime="2026-12-20T08:14:00+09:00">2026.12.20 08:14 KST</time></span><span>읽는 시간 약 5분</span><span>#Google #모델평가 #AI도구</span></div>
+
+
+    <div class="summary3">
+      <b>핵심 정리</b>
+      <ol>
+        <li>구글이 12월 18일(미국 시간) 새 모델 Gemini Helium을 내놓았다는 보도가 여러 AI 뉴스 정리에서 확인됩니다.</li><li>보도에 따르면 이전 모델 Gemini Hydrogen보다 출력 토큰을 약 40% 적게 쓰고, 코딩 작업 비용도 20~30% 낮아졌다고 회사는 설명합니다.</li><li>개발자에게는 모델 점수만큼 '작업 한 건을 끝내는 데 드는 토큰 수'를 비교하는 습관이 중요해진다는 신호입니다.</li>
+      </ol>
+    </div>
+    <div class="newsbox"><span class="lbl">다룬 뉴스</span><span class="what">구글, 새 모델 Gemini Helium 공개(출력 토큰·코딩 비용 절감 주장)</span><span>발표 2026.12.18(미국 시간)</span><span><a href="https://worldattention.com/daily-briefing/2026-12-19">데일리 브리핑 요약</a></span></div>
+    <p class="lead">성능 점수보다 실제로 쓰는 비용이 얼마나 줄었는지를 내세운 모델 발표입니다.</p>
+
+<h2 id="s1"><span class="no">01</span>이 이슈는 무엇인가?</h2>
+<p><strong>Gemini Helium은 구글이 새로 내놓은 Gemini 계열 모델입니다.</strong> 이번 발표의 초점은 최고 점수보다 같은 일을 할 때 필요한 출력 토큰과 비용을 줄였다는 점입니다.</p><div class="callout"><b>관련 용어</b><strong>토큰</strong>은 모델이 글을 읽고 쓰는 최소 단위입니다. 보통 입력 토큰과 출력 토큰으로 나누어 요금을 매기므로, 같은 답을 더 짧게 내면 비용이 줄어듭니다.</div>
+<h2 id="s2"><span class="no">02</span>누가 움직이나?</h2>
+<div class="tbl"><table><thead><tr><th>구분</th><th>주체</th><th>역할</th></tr></thead><tbody><tr><td>모델 개발·출시</td><td><strong>구글</strong></td><td>Gemini Helium 공개와 가격 정책 발표</td></tr><tr><td>적용 제품</td><td><strong>Gemini 앱, 검색, Workspace</strong></td><td>보도에 따르면 순차적으로 적용 중</td></tr><tr><td>개발 도구</td><td><strong>코딩 도구 사용자</strong></td><td>Antigravity와 GitHub Copilot 등에서 쓸 수 있다고 전해짐</td></tr><tr><td>경쟁 모델</td><td><strong>OpenAI, Anthropic</strong></td><td>구글은 비교 대상 모델보다 가격이 낮다고 주장</td></tr></tbody></table></div>
+<h2 id="s3"><span class="no">03</span>무슨 일이 있었나?</h2>
+<h3>발표 내용</h3><p>데일리 브리핑들은 Helium이 12월 18일 출시됐다고 전합니다. 한 요약은 이전 세대 Gemini Hydrogen 대비 출력 토큰을 약 40% 적게 쓴다고 적었고, 다른 요약은 같은 작업에서 코딩 비용을 최대 30% 줄였다고 정리했습니다. 두 수치의 폭이 조금 다르므로, 실제 절감률은 작업 종류에 따라 달라질 수 있습니다.</p><h3>가격과 성능 주장</h3><p>한 매체에 따르면 입력 100만 토큰당 1.5달러, 출력 100만 토큰당 7.5달러로 책정됐습니다. 독립 지수인 Artificial Analysis의 Intelligence Index v5.1에서는 Helium 55점, Hydrogen 50점으로 나왔다고 전해졌습니다. 다만 이 수치들은 회사와 요약 매체가 옮긴 것이며, 이 글을 쓰는 시점에 공식 가격표나 발표문을 직접 열어 확인하지는 못했습니다.</p><ul class="timeline"><li><time>12월 18일(미국 시간)</time>구글, Gemini Helium 출시 보도</li><li><time>12월 19일</time>여러 데일리 브리핑이 가격과 토큰 절감 수치를 함께 소개</li></ul><div class="callout"><b>입문 개발자를 위한 한 줄 요약</b><strong>모델 가격은 '토큰 한 개당 얼마'보다 '작업 한 건당 얼마'로 따져야 실제 비용이 보입니다.</strong></div>
+<h2 id="s4"><span class="no">04</span>개발자가 해볼 것</h2>
+<div class="actions"><div class="action"><h4>1. 같은 질문을 두 모델에 넣고 토큰 수 세기</h4><p>지금 쓰는 프롬프트 20개 정도를 골라 현재 모델과 새 모델에 각각 넣고, 입력·출력 토큰 수와 응답 시간을 기록해 보세요.</p></div><div class="action"><h4>2. 점수 대신 내 작업 기준으로 평가</h4><p>공개 벤치마크 점수보다 내 서비스에서 실제로 자주 나오는 요청으로 정답률을 따로 재면 판단이 빨라집니다.</p></div><div class="action"><h4>3. 모델 이름을 설정 파일에 두기</h4><p>코드에 모델 이름을 박아 두지 말고 설정으로 빼 두면, 가격과 성능이 바뀔 때 코드를 고치지 않고 교체할 수 있습니다.</p></div></div>
+<h2 id="s5"><span class="no">05</span>긍정적인 방향으로 간다면?</h2>
+<div class="future pos"><ul><li><strong>소규모 개발 비용이 낮아집니다.</strong> 토큰당 단가와 출력 길이가 함께 줄면 개인 프로젝트나 스타트업도 AI 기능을 더 자주 쓸 수 있습니다.</li><li><strong>코딩 도구의 응답이 빨라질 수 있습니다.</strong> 출력이 짧아지면 대기 시간도 줄어드는 효과가 생깁니다.</li><li><strong>모델 선택 기준이 성숙해집니다.</strong> 점수 경쟁을 넘어 비용 대비 성능을 비교하는 문화가 자리 잡을 수 있습니다.</li></ul></div>
+<h2 id="s6"><span class="no">06</span>부정적인 방향으로 간다면?</h2>
+<div class="future neg"><ul><li><strong>수치가 작업마다 다를 수 있습니다.</strong> 보도마다 절감률이 30%, 20~30%로 다르게 적혀 있어, 내 작업에서도 같은 효과가 나온다고 단정하기 어렵습니다.</li><li><strong>출시 초기의 평가입니다.</strong> 회사 발표와 요약 매체의 수치는 독립적으로 재현되기 전까지 참고 자료로만 보는 것이 안전합니다.</li><li><strong>생태계 의존이 깊어집니다.</strong> 구글 제품과 연결해 쓸수록 다른 모델로 옮기는 비용이 커질 수 있습니다.</li></ul></div>
+<h2 id="s7"><span class="no">07</span>입문 개발자에게 남는 것은?</h2>
+<div class="conclusion"><p>Gemini Helium 공개는 모델 경쟁이 점수에서 비용으로 옮겨 가고 있음을 보여 줍니다. 입문 개발자에게 중요한 것은 가장 싼 모델을 고르는 일이 아니라, 내 작업에서 정답률과 비용을 함께 재 보는 습관입니다.</p><p>이번 주에 쓰고 있는 프롬프트 10개를 골라 두 모델의 토큰 수와 정답 여부를 표로 적어 보세요.</p></div>
+<h2 id="s8"><span class="no">08</span>참고 자료</h2>
+<ol class="refs"><li><a href="https://worldattention.com/daily-briefing/2026-12-19">WorldAttention, "Daily Technology and Business Briefing" (2026.12.19)</a> <span class="src">— 읽음. 출시일과 가격 수치를 확인함(단일 출처)</span></li><li><a href="https://riorundown.substack.com/p/ai-news-dec-19-2026-open-models-and">Rio Rundown, "AI News - Dec 19, 2026" (2026.12.19)</a> <span class="src">— 읽음. 코딩 비용 절감과 적용 제품을 확인함</span></li><li><a href="https://aienews.org/digest/2026-12-19/">AI News Digest, 2026.12.19</a> <span class="src">— 일부 읽음. 출력 토큰 약 40% 절감과 출시 시각을 확인함(뒷부분은 요약본)</span></li><li><a href="https://agihunt.info/en/daily/2026-12-19">AGI HUNT, "AI News Daily 2026-12-19" (2026.12.19)</a> <span class="src">— 일부 읽음. 지수 점수와 개발 도구 적용 내용을 확인함</span></li><li><span class="src">원 발표문과 CNBC 기사는 이 작업에서 열지 못했습니다. 위 수치는 공식 자료로 재확인되지 않았습니다.</span></li></ol>
+
+
+</article>
+
+<section class="related">
+  <h2>오늘의 다른 뉴스</h2>
+  <div class="related-list"><a href="2026-12-20-us-commerce-47-entities-export-list.html"><span class="r">오늘의 뉴스 2위</span><span class="t">미 상무부, 고성능 AI 칩 우회 공급 의혹 기업 47곳 수출 제한 명단에 추가</span></a></div>
+</section>
+
+  <footer>
+    <span>© 2026 AI 비밀 레시피</span>
+    <a href="../">← 전체 리포트 보기</a>
+  </footer>
+
+  <script>
+    (function () {
+      try { const t = localStorage.getItem("theme"); if (t) document.documentElement.setAttribute("data-theme", t); } catch (e) {}
+    })();
+  </script>
+  <script src="../assets/article.js?v=20261023g"></script>
+</body>
+</html>

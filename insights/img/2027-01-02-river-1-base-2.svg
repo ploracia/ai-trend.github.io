@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" role="img" aria-label="입력 토큰이 라우터를 거쳐 일부 전문가만 계산하고 출력으로 나가는 흐름">
+  <rect x="0" y="0" width="640" height="300" fill="#eef2fb"/>
+  <text x="320" y="34" text-anchor="middle" font-size="18" font-weight="700" fill="#1b1b1f">한 토큰이 처리되는 흐름 (개념도)</text>
+  <rect x="20" y="120" width="110" height="60" rx="12" fill="#2f5bea"/>
+  <text x="75" y="156" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">입력 토큰</text>
+  <rect x="166" y="120" width="120" height="60" rx="12" fill="#ffffff" stroke="#2f5bea" stroke-width="2"/>
+  <text x="226" y="147" text-anchor="middle" font-size="14" font-weight="700" fill="#1b1b1f">라우터</text>
+  <text x="226" y="167" text-anchor="middle" font-size="12" fill="#62626b">어느 전문가?</text>
+  <rect x="322" y="70" width="140" height="44" rx="10" fill="#c9d4f2" stroke="#2f5bea"/>
+  <text x="392" y="97" text-anchor="middle" font-size="13" fill="#1b1b1f">전문가 A (선택)</text>
+  <rect x="322" y="126" width="140" height="44" rx="10" fill="#c9d4f2" stroke="#2f5bea"/>
+  <text x="392" y="153" text-anchor="middle" font-size="13" fill="#1b1b1f">전문가 B (선택)</text>
+  <rect x="322" y="182" width="140" height="44" rx="10" fill="#e4e6ea" stroke="#9a9aa5" stroke-dasharray="4 3"/>
+  <text x="392" y="209" text-anchor="middle" font-size="13" fill="#62626b">나머지 (쉼)</text>
+  <rect x="504" y="120" width="116" height="60" rx="12" fill="#1f8a5b"/>
+  <text x="562" y="156" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">출력 토큰</text>
+  <g stroke="#62626b" stroke-width="2.5" fill="none">
+    <path d="M130 150 L162 150"/>
+    <path d="M286 150 L318 92"/>
+    <path d="M286 150 L318 148"/>
+    <path d="M286 150 L318 204" stroke-dasharray="4 3" stroke="#9a9aa5"/>
+    <path d="M462 92 L500 140"/>
+    <path d="M462 148 L500 150"/>
+  </g>
+  <text x="320" y="262" text-anchor="middle" font-size="13" fill="#1b1b1f">선택된 전문가만 계산하므로, 전체 크기보다 계산량이 적게 든다</text>
+</svg>

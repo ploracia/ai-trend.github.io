@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" role="img" aria-labelledby="t1">
+  <title id="t1">같은 사이버 시험을 치른 두 모델: 닫힌 최상위 모델과 공개 가중치 모델의 결과 비교 구도</title>
+  <defs><marker id="ar" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2f5bea"/></marker></defs>
+  <g fill="#e8eefe" stroke="#2f5bea" stroke-width="1.5">
+    <rect x="40" y="30" width="220" height="96" rx="14"/>
+    <rect x="380" y="30" width="220" height="96" rx="14"/>
+  </g>
+  <g fill="#1b1b1f" font-family="sans-serif" text-anchor="middle">
+    <text x="150" y="62" font-size="16" font-weight="700">Claude Mythos 5</text>
+    <text x="150" y="88" font-size="13">2026년 6월 모델 · 가중치 비공개</text>
+    <text x="150" y="110" font-size="13">DL 2/10 · DL Advanced 근접</text>
+    <text x="490" y="62" font-size="16" font-weight="700">Kimi K3.1 Pro</text>
+    <text x="490" y="88" font-size="13">Moonshot AI · 가중치 공개</text>
+    <text x="490" y="110" font-size="13">DL 3/10 · DL Advanced 1/10</text>
+  </g>
+  <g fill="#fbeae6" stroke="#c2412d" stroke-width="1.5">
+    <rect x="240" y="160" width="160" height="52" rx="12"/>
+  </g>
+  <text x="320" y="182" font-family="sans-serif" font-size="14" font-weight="700" fill="#1b1b1f" text-anchor="middle">같은 시험 · 같은 조건</text>
+  <text x="320" y="200" font-family="sans-serif" font-size="12" fill="#1b1b1f" text-anchor="middle">Kimi는 거부한 작업 0건</text>
+  <g stroke="#2f5bea" stroke-width="2" fill="none" marker-end="url(#ar)">
+    <path d="M262,130 L240,170"/>
+    <path d="M378,130 L400,170"/>
+  </g>
+  <text x="320" y="248" font-family="sans-serif" font-size="13" fill="#62626b" text-anchor="middle">그림 속 수치는 AISI 공개 보고서 기준 시도 횟수 대비 성공 횟수입니다.</text>
+  <text x="320" y="270" font-family="sans-serif" font-size="13" fill="#62626b" text-anchor="middle">Zero Energy 시험은 두 모델 모두 완료하지 못했습니다.</text>
+</svg>

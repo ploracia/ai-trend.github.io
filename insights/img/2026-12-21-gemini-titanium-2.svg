@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 340" role="img" aria-label="취약점 발견부터 패치까지의 흐름">
+  <rect x="0" y="0" width="720" height="340" rx="16" fill="#f4f6fb"/>
+  <text x="360" y="38" text-anchor="middle" font-size="20" font-weight="700" fill="#1b1b1f">보안 모델이 하는 일의 흐름</text>
+  <rect x="30" y="90" width="150" height="90" rx="12" fill="#e8eefe" stroke="#2f5bea" stroke-width="2"/>
+  <text x="105" y="126" text-anchor="middle" font-size="16" font-weight="700" fill="#1b1b1f">1. 코드 분석</text>
+  <text x="105" y="152" text-anchor="middle" font-size="13" fill="#4a4a52">소프트웨어 읽기</text>
+  <rect x="215" y="90" width="150" height="90" rx="12" fill="#e8eefe" stroke="#2f5bea" stroke-width="2"/>
+  <text x="290" y="126" text-anchor="middle" font-size="16" font-weight="700" fill="#1b1b1f">2. 취약점 찾기</text>
+  <text x="290" y="152" text-anchor="middle" font-size="13" fill="#4a4a52">아직 모르는 결함</text>
+  <rect x="400" y="90" width="150" height="90" rx="12" fill="#e8eefe" stroke="#2f5bea" stroke-width="2"/>
+  <text x="475" y="126" text-anchor="middle" font-size="16" font-weight="700" fill="#1b1b1f">3. 패치 제안</text>
+  <text x="475" y="152" text-anchor="middle" font-size="13" fill="#4a4a52">고치는 코드 작성</text>
+  <rect x="585" y="90" width="110" height="90" rx="12" fill="#e5f4ec" stroke="#1f8a5b" stroke-width="2"/>
+  <text x="640" y="126" text-anchor="middle" font-size="16" font-weight="700" fill="#1b1b1f">4. 사람 검토</text>
+  <text x="640" y="152" text-anchor="middle" font-size="13" fill="#4a4a52">배포 전 확인</text>
+  <line x1="180" y1="135" x2="213" y2="135" stroke="#4a4a52" stroke-width="2"/>
+  <line x1="365" y1="135" x2="398" y2="135" stroke="#4a4a52" stroke-width="2"/>
+  <line x1="550" y1="135" x2="583" y2="135" stroke="#4a4a52" stroke-width="2"/>
+  <text x="360" y="230" text-anchor="middle" font-size="15" fill="#1b1b1f">발표에 따르면 외부 연구자 5명이 48시간 동안 써서 100개 이상의 결함을 보고했다</text>
+  <text x="360" y="256" text-anchor="middle" font-size="13" fill="#4a4a52">(회사 발표 수치, 독립 검증 전)</text>
+  <text x="360" y="312" text-anchor="middle" font-size="13" fill="#4a4a52">출처 글을 바탕으로 다시 그림</text>
+</svg>

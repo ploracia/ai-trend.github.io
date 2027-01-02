@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 200" role="img" aria-label="입력, 고정 질문, 점수 출력으로 이어지는 처리 흐름">
+  <style>
+    text { font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; }
+    .box { fill: #f2f2f6; stroke: #8a8a96; stroke-width: 1.5; }
+    .acc { fill: #e8eefe; stroke: #2f5bea; stroke-width: 1.5; }
+    .lbl { fill: #1b1b1f; font-size: 15px; font-weight: 700; }
+    .sub { fill: #4a4a55; font-size: 13px; }
+    .arrow { stroke: #62626b; stroke-width: 1.8; fill: none; marker-end: url(#ah); }
+    @media (prefers-color-scheme: dark) {
+      .box { fill: #23242a; stroke: #6d6d78; }
+      .acc { fill: #1f2640; stroke: #7c9cff; }
+      .lbl { fill: #ececf0; }
+      .sub { fill: #b8b8c2; }
+      .arrow { stroke: #9a9aa5; }
+    }
+  </style>
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#62626b"/>
+    </marker>
+  </defs>
+  <rect x="20" y="60" width="170" height="80" rx="12" class="box"/>
+  <text x="105" y="92" text-anchor="middle" class="lbl">① 입력</text>
+  <text x="105" y="116" text-anchor="middle" class="sub">텍스트·이미지·PDF 등</text>
+
+  <path d="M190 100 L230 100" class="arrow"/>
+
+  <rect x="230" y="60" width="200" height="80" rx="12" class="acc"/>
+  <text x="330" y="92" text-anchor="middle" class="lbl">② 고정 질문 + 선택지</text>
+  <text x="330" y="116" text-anchor="middle" class="sub">"계약서인가? 보고서인가?"</text>
+
+  <path d="M430 100 L470 100" class="arrow"/>
+
+  <rect x="470" y="60" width="230" height="80" rx="12" class="box"/>
+  <text x="585" y="92" text-anchor="middle" class="lbl">③ 선택지별 점수</text>
+  <text x="585" y="116" text-anchor="middle" class="sub">한 번의 단계로 반환</text>
+
+  <text x="360" y="180" text-anchor="middle" class="sub">출처 글을 바탕으로 다시 그림 · 응답 지연 120~170ms (구글 발표)</text>
+</svg>

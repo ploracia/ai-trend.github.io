@@ -1,0 +1,62 @@
+[
+  {
+    "date": "2026-12-27",
+    "publishedAt": "2026-12-27T12:06:30+09:00",
+    "title": "질문을 바꾸면 답이 바뀐다: LLM 사업 판단의 표현 민감성",
+    "paperTitle": "Ask It Differently, Get a Different Verdict: How Rewording Steers the Business Judgments of Large Language Models",
+    "summary": "같은 사실을 다른 문장으로 물으면 LLM의 사업 판단이 크게 달라진다는 32만 회 실험 연구로, 여러 표현으로 검증해야 한다는 교훈을 준다.",
+    "tags": [
+      "LLM",
+      "평가",
+      "AI 연구"
+    ],
+    "url": "papers/2026-12-27-rewording-business-verdicts.html",
+    "arxivId": "2612.40778",
+    "arxivUrl": "https://arxiv.org/abs/2612.40778"
+  },
+  {
+    "date": "2026-12-11",
+    "publishedAt": "2026-12-11T12:01:32+09:00",
+    "title": "도구는 잘 쓰는데 일은 못 끝내는 AI 에이전트, 무엇이 부족할까",
+    "paperTitle": "Cooperation Bench: Tools Are Easy, People Are Hard",
+    "summary": "사무 업무를 맡은 AI 에이전트가 도구 호출은 잘해도 동료에게 묻고, 기다리고, 알리지 못해 일을 끝내지 못한다는 벤치마크 연구.",
+    "tags": [
+      "AI 에이전트",
+      "평가",
+      "LLM"
+    ],
+    "url": "papers/2026-12-11-cooperation-bench-agents-ask-wait-tell.html",
+    "arxivId": "2612.15271",
+    "arxivUrl": "https://arxiv.org/abs/2612.15271"
+  },
+  {
+    "date": "2026-12-08",
+    "publishedAt": "2026-12-08T12:08:46+09:00",
+    "title": "강화학습으로 키운 AI 에이전트, 더 많이 이기지만 생각까지 더 믿을 만할까?",
+    "paperTitle": "RLVR Makes Agents Win More, but Not Necessarily Reason More Reliably",
+    "summary": "검증 가능한 보상으로 강화학습한 AI 에이전트는 작업 성공률이 오르지만, 그 중간 추론이 항상 더 믿을 만해지지는 않는다는 분석 결과.",
+    "tags": [
+      "AI 에이전트",
+      "추론",
+      "평가"
+    ],
+    "url": "papers/2026-12-08-rlvr-agent-reasoning-reliability.html",
+    "arxivId": "2612.06002",
+    "arxivUrl": "https://arxiv.org/abs/2612.06002"
+  },
+  {
+    "date": "2026-12-07",
+    "publishedAt": "2026-12-07T12:01:36+09:00",
+    "title": "코딩 에이전트의 숨은 비용: 같은 모델이라도 '하네스'에 따라 얼마나 더 드는가",
+    "paperTitle": "HarnessTax: How Much Does the Harness Matter for Coding Agents?",
+    "summary": "같은 모델이라도 코딩 에이전트의 하네스에 따라 비용이 최대 2~3배까지 달라질 수 있으며, 성공률 차이는 작다.",
+    "tags": [
+      "AI 에이전트",
+      "평가",
+      "LLM"
+    ],
+    "url": "papers/2026-12-07-harness-tax-coding-agents.html",
+    "arxivId": "2612.05657",
+    "arxivUrl": "https://arxiv.org/abs/2612.05657"
+  }
+]

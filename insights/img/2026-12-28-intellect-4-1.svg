@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" role="img" aria-label="INTELLECT-4 개념도: 전체 284B 중 한 번에 13B만 사용">
+  <rect x="10" y="10" width="620" height="280" rx="14" fill="#f2f4f8" stroke="#8a93a6" stroke-width="2"/>
+  <text x="32" y="44" font-family="sans-serif" font-size="18" font-weight="700" fill="#1b1b1f">전체 모델: 284B 파라미터 (전문가 창고)</text>
+  <g fill="#dfe5f2" stroke="#8a93a6" stroke-width="1.5">
+    <rect x="32" y="62" width="120" height="70" rx="10"/>
+    <rect x="164" y="62" width="120" height="70" rx="10"/>
+    <rect x="296" y="62" width="120" height="70" rx="10"/>
+    <rect x="428" y="62" width="120" height="70" rx="10"/>
+    <rect x="32" y="146" width="120" height="70" rx="10"/>
+    <rect x="164" y="146" width="120" height="70" rx="10"/>
+    <rect x="296" y="146" width="120" height="70" rx="10"/>
+    <rect x="428" y="146" width="120" height="70" rx="10"/>
+  </g>
+  <g fill="#2f5bea" stroke="#1d3fb0" stroke-width="2">
+    <rect x="164" y="146" width="120" height="70" rx="10" fill="#2f5bea"/>
+    <rect x="428" y="62" width="120" height="70" rx="10" fill="#2f5bea"/>
+  </g>
+  <g font-family="sans-serif" font-size="13" fill="#1b1b1f" text-anchor="middle">
+    <text x="92" y="100">전문가 1</text>
+    <text x="224" y="100">전문가 2</text>
+    <text x="356" y="100">전문가 3</text>
+    <text x="488" y="100" fill="#ffffff" font-weight="700">전문가 4 ✔</text>
+    <text x="92" y="184">전문가 5</text>
+    <text x="224" y="184" fill="#ffffff" font-weight="700">전문가 6 ✔</text>
+    <text x="356" y="184">전문가 7</text>
+    <text x="488" y="184">전문가 8</text>
+  </g>
+  <text x="32" y="252" font-family="sans-serif" font-size="15" fill="#1b1b1f">✔ 표시: 한 토큰을 처리할 때 실제로 켜지는 전문가 (활성 13B)</text>
+  <text x="32" y="274" font-family="sans-serif" font-size="13" fill="#4a4f5c">나머지는 대기만 하고 계산에는 참여하지 않는다</text>
+</svg>

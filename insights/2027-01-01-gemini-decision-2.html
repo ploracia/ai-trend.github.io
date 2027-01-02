@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gemini Decision 2: 생성 대신 '판단'만 하는 구글 모델, 입문 개발자가 알아야 할 것 | AI 비밀 레시피</title>
+  <meta name="description" content="구글이 12월 15일 공개한 판단 전용 모델 Gemini Decision 2의 동작 방식, 가격, 쓰임새를 정리했습니다." />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <style>
+    :root {
+      --bg: #f7f6f2; --surface: #ffffff; --text: #1b1b1f; --muted: #62626b; --line: #e3e1da;
+      --accent: #2f5bea; --accent-soft: #e8eefe; --pos: #1f8a5b; --pos-soft: #e5f4ec; --neg: #c2412d; --neg-soft: #fbeae6;
+      --radius: 14px;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #111214; --surface: #1a1b1f; --text: #ececf0; --muted: #9a9aa5; --line: #2c2d33;
+        --accent: #7c9cff; --accent-soft: #1f2640; --pos: #4cc38a; --pos-soft: #16291f; --neg: #f0806c; --neg-soft: #2e1b17;
+      }
+    }
+    :root[data-theme="dark"] {
+      --bg: #111214; --surface: #1a1b1f; --text: #ececf0; --muted: #9a9aa5; --line: #2c2d33;
+      --accent: #7c9cff; --accent-soft: #1f2640; --pos: #4cc38a; --pos-soft: #16291f; --neg: #f0806c; --neg-soft: #2e1b17;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; background: var(--bg); color: var(--text);
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      line-height: 1.8; -webkit-font-smoothing: antialiased; word-break: keep-all;
+    }
+    a { color: var(--accent); }
+    header.site { border-bottom: 1px solid var(--line); background: var(--bg); position: sticky; top: 0; z-index: 10; }
+    header.site .in { max-width: 760px; margin: 0 auto; padding: 0 20px; height: 56px; display: flex; align-items: center; justify-content: space-between; }
+    .logo { font-weight: 800; color: var(--text); text-decoration: none; display: flex; gap: 8px; align-items: center; }
+    .logo-mark { width: 24px; height: 24px; border-radius: 7px; background: var(--accent); color: #fff; display: grid; place-items: center; font-size: 12px; }
+    .back { font-size: 14px; color: var(--muted); text-decoration: none; }
+    .back:hover { color: var(--text); }
+
+    article { max-width: 760px; margin: 0 auto; padding: 48px 20px 64px; }
+    .eyebrow { display: inline-block; font-size: 13px; font-weight: 600; color: var(--accent); background: var(--accent-soft); padding: 4px 10px; border-radius: 999px; }
+    h1 { font-size: clamp(28px, 5vw, 40px); line-height: 1.25; letter-spacing: -0.03em; margin: 16px 0 12px; }
+    .byline { color: var(--muted); font-size: 14px; display: flex; gap: 14px; flex-wrap: wrap; }
+    .lead { font-size: 18px; color: var(--muted); margin: 24px 0 8px; }
+
+    .toc { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 22px; margin: 28px 0 8px; }
+    .toc b { font-size: 14px; }
+    .toc ol { margin: 8px 0 0; padding-left: 20px; columns: 2; column-gap: 28px; font-size: 14px; }
+    .toc a { color: var(--text); text-decoration: none; }
+    .toc a:hover { color: var(--accent); }
+    @media (max-width: 560px) { .toc ol { columns: 1; } }
+
+    h2 { font-size: 23px; letter-spacing: -0.02em; margin: 52px 0 14px; padding-top: 8px; scroll-margin-top: 72px; }
+    h2 .no { color: var(--accent); margin-right: 8px; font-variant-numeric: tabular-nums; }
+    h3 { font-size: 17.5px; margin: 28px 0 8px; }
+    p { margin: 0 0 14px; font-size: 16.5px; }
+    ul, ol { padding-left: 22px; }
+    li { margin: 6px 0; font-size: 16px; }
+    strong { font-weight: 700; }
+
+    .callout { background: var(--accent-soft); border-radius: 12px; padding: 16px 18px; margin: 18px 0; font-size: 15.5px; }
+    .callout b { display: block; margin-bottom: 4px; }
+
+    table { width: 100%; border-collapse: collapse; font-size: 14.5px; margin: 12px 0 18px; background: var(--surface); border-radius: 12px; overflow: hidden; border: 1px solid var(--line); }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { font-size: 13px; color: var(--muted); font-weight: 600; background: var(--bg); }
+    tr:last-child td { border-bottom: 0; }
+    .tbl { overflow-x: auto; }
+
+    .timeline { list-style: none; padding: 0; margin: 16px 0; border-left: 2px solid var(--line); }
+    .timeline li { position: relative; padding: 0 0 14px 20px; margin: 0; }
+    .timeline li::before { content: ""; position: absolute; left: -7px; top: 9px; width: 12px; height: 12px; border-radius: 50%; background: var(--accent); }
+    .timeline time { display: block; font-size: 13px; color: var(--muted); font-weight: 600; }
+
+    .actions { display: grid; gap: 12px; margin: 16px 0; }
+    .action { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; }
+    .action h4 { margin: 0 0 4px; font-size: 16px; }
+    .action p { margin: 0; font-size: 15px; color: var(--muted); }
+    .action code { font-size: 13.5px; background: var(--bg); padding: 1px 6px; border-radius: 5px; color: var(--text); }
+
+    .future { border-radius: 12px; padding: 18px 20px; margin: 12px 0; }
+    .future.pos { background: var(--pos-soft); border-left: 4px solid var(--pos); }
+    .future.neg { background: var(--neg-soft); border-left: 4px solid var(--neg); }
+    .future ul { margin: 6px 0 0; }
+
+    .conclusion { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px 24px; }
+    .conclusion p:last-child { margin-bottom: 0; }
+
+    .refs { font-size: 14.5px; }
+    .refs li { word-break: break-all; }
+    .refs .src { color: var(--muted); font-size: 13px; }
+
+    footer { max-width: 760px; margin: 0 auto; padding: 24px 20px 48px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+    footer a { color: var(--muted); }
+    .summary3 { background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 12px; padding: 16px 20px; margin: 24px 0 12px; }
+    .summary3 b { display: block; font-size: 14px; color: var(--accent); margin-bottom: 6px; }
+    .summary3 ol { margin: 0; padding-left: 20px; }
+    .summary3 li { font-size: 16px; margin: 4px 0; }
+    .newsbox { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: baseline; font-size: 14px; color: var(--muted); background: var(--bg); border: 1px dashed var(--line); border-radius: 10px; padding: 10px 14px; margin: 0 0 8px; }
+    .newsbox .lbl { font-weight: 700; color: var(--text); }
+    .newsbox .what { color: var(--text); flex: 1 1 260px; }
+    .related { max-width: 760px; margin: 0 auto; padding: 0 20px 40px; }
+    .related h2 { font-size: 18px; margin: 0 0 12px; }
+    .related-list { display: grid; gap: 10px; }
+    .related-list a { display: block; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; text-decoration: none; color: var(--text); }
+    .related-list a:hover { border-color: var(--accent); }
+    .related-list .r { font-size: 12.5px; color: var(--accent); font-weight: 700; display: block; }
+    .related-list .t { font-size: 15.5px; font-weight: 600; }
+
+    /* 인사이트 전용 */
+    .cats { display: flex; flex-wrap: wrap; gap: 6px 8px; align-items: center; margin: 14px 0 0; font-size: 13px; color: var(--muted); }
+    .cats .lbl { font-weight: 700; margin-right: 2px; }
+    .cats a { font-size: 12.5px; font-weight: 600; text-decoration: none; color: var(--text); border: 1px solid var(--line); background: var(--surface); border-radius: 6px; padding: 2px 8px; }
+    .cats a:hover { border-color: var(--accent); color: var(--accent); }
+    .cats .sep { width: 10px; }
+    figure.fig { margin: 22px 0; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+    figure.fig img, figure.fig svg { display: block; width: 100%; height: auto; }
+    figure.fig figcaption { font-size: 13.5px; color: var(--muted); padding: 10px 16px; border-top: 1px solid var(--line); }
+    figure.fig figcaption .credit { display: block; font-size: 12px; margin-top: 2px; }
+    .srcfig { display: flex; gap: 12px; align-items: center; background: var(--bg); border: 1px dashed var(--line); border-radius: 12px; padding: 12px 16px; margin: 14px 0; font-size: 14.5px; }
+    .srcfig::before { content: "🖼"; font-size: 20px; }
+    .buzz { display: grid; gap: 10px; margin: 14px 0; }
+    .buzz div { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px; font-size: 15px; }
+    .buzz .who { display: block; font-size: 12.5px; color: var(--muted); margin-top: 4px; }
+    pre { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; overflow-x: auto; font-size: 13.5px; line-height: 1.6; }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  </style>
+  <link rel="stylesheet" href="../assets/article.css?v=20261023i" />
+</head>
+<body>
+  <header class="site">
+    <div class="in">
+      <a class="logo" href="../#insights"><span class="logo-mark">AI</span>AI 비밀 레시피</a>
+      <a class="back" href="../#insights">← 인사이트 목록</a>
+    </div>
+  </header>
+
+  <article>
+    <h1>Gemini Decision 2: 글을 쓰지 않고 '판단'만 하는 구글 모델, 입문 개발자가 알아야 할 것</h1>
+    <div class="byline"><span><time datetime="2027-01-01T16:15:08+09:00">2027.01.01 16:15 KST</time></span><span>읽는 시간 약 6분</span></div>
+    <div class="cats">
+      <span class="lbl">나라</span>
+      <a href="../#insights/country/미국">미국</a>
+      <span class="sep"></span>
+      <span class="lbl">기업</span>
+      <a href="../#insights/company/Google">Google</a>
+    </div>
+
+    <div class="summary3">
+      <b>3줄 요약</b>
+      <ol>
+        <li>구글이 12월 15일 공개한 Gemini Decision 2는 글을 만들어 내는 대신, 주어진 선택지의 점수만 내는 '판단 전용' 모델입니다.</li>
+        <li>입력을 넣고 고정된 질문을 던지면 선택지마다 확률 점수를 한 번에 돌려주며, 입력 토큰 100만 개당 0.10달러, 출력은 0달러입니다.</li>
+        <li>입문 개발자에게는 분류, 라우팅, 검색 결과 순위 매기기처럼 '정답 고르기' 작업에 챗봇보다 싸고 빠른 선택지가 생겼다는 뜻입니다.</li>
+      </ol>
+    </div>
+    <div class="newsbox"><span class="lbl">다룬 모델</span><span class="what">Gemini Decision 2 (모델 ID: gemini-decision-2)</span><span>근거 글 1개 (구글 공식 블로그)</span></div>
+
+    <p class="lead">챗봇은 문장을 씁니다. 그런데 실제 서비스에서는 문장을 쓸 일보다 "이 문서는 어느 카테고리인가", "이 도구를 호출할까 말까", "검색 결과 중 어느 것이 위에 와야 하나"처럼 <strong>고르는 일</strong>이 훨씬 많습니다. 구글은 이 고르기 작업만 따로 떼어 최적화한 모델을 내놓았고, 그것이 Gemini Decision 2입니다. 아래에서 무엇이 다른지, 어디에 쓰는지, 무엇을 조심해야 하는지 차례로 정리합니다.</p>
+
+    <nav class="toc">
+      <b>목차</b>
+      <ol>
+        <li><a href="#s1">한눈에 보기</a></li>
+        <li><a href="#s2">어떻게 동작하나요</a></li>
+        <li><a href="#s3">왜 지금 화제인가요</a></li>
+        <li><a href="#s4">관련 나라·기업</a></li>
+        <li><a href="#s5">기존 방식과 무엇이 다른가</a></li>
+        <li><a href="#s6">직접 해 보기</a></li>
+        <li><a href="#s7">주의할 점과 한계</a></li>
+        <li><a href="#s8">정리</a></li>
+        <li><a href="#s9">참고한 글</a></li>
+      </ol>
+    </nav>
+
+    <h2 id="s1"><span class="no">01</span>한눈에 보기</h2>
+    <p>식당 주방을 떠올려 보세요. 요리사(생성 모델)는 새 메뉴를 만들 수 있지만, 매일 수백 장의 주문서를 "이건 매운 메뉴, 이건 포장, 이건 배달"처럼 분류하는 일에는 숙련된 직원 한 명이 더 빠르고 저렴합니다. Gemini Decision 2는 바로 이 분류 직원에 가깝습니다. 글을 길게 쓰지 않고, 정해진 선택지 위에 점수를 매기는 데 집중합니다.</p>
+    <figure class="fig">
+      <img src="img/2027-01-01-gemini-decision-2-1.svg" alt="생성형 모델과 판단 모델의 입력·출력 차이를 비교한 그림" />
+      <figcaption>그림 1. 생성형 모델은 글을 이어 쓰고, 판단 모델은 정해진 선택지마다 점수를 매깁니다. <span class="credit">출처 글을 바탕으로 다시 그림</span></figcaption>
+    </figure>
+    <div class="callout"><b>용어 풀이</b>
+      <ul>
+        <li><strong>판단 모델(decision model)</strong>: 입력을 보고 미리 정한 선택지 각각에 확률 점수를 매기는 모델입니다.</li>
+        <li><strong>라우팅(routing)</strong>: 들어온 요청을 어느 담당자(모델, 도구, 부서)에게 보낼지 정하는 일입니다.</li>
+        <li><strong>토큰(token)</strong>: 모델이 글을 읽고 쓰는 최소 단위입니다. 가격은 보통 100만 토큰 단위로 매겨집니다.</li>
+      </ul>
+    </div>
+
+    <h2 id="s2"><span class="no">02</span>어떻게 동작하나요</h2>
+    <p>구글 공식 블로그에 따르면, 판단 모델은 생성 모델과 달리 입력과 함께 <strong>고정된 질문</strong>을 받아 들이고, 선택지마다 확률 점수를 <strong>한 번의 단계로</strong> 돌려줍니다. 흐름은 세 단계로 보면 쉽습니다.</p>
+    <p>① 입력: 텍스트, 이미지, 오디오, 영상, PDF 중 하나 이상을 넣습니다. ② 질문과 선택지: "이 문서는 계약서인가 보고서인가"처럼 질문과 답의 목록을 함께 줍니다. ③ 출력: 선택지마다 점수가 나옵니다. 긴 답변을 생성하지 않으니 응답이 짧고 예측하기 쉽습니다. 구글은 지연 시간을 120~170ms 수준이라고 밝혔습니다.</p>
+    <figure class="fig">
+      <img src="img/2027-01-01-gemini-decision-2-2.svg" alt="입력, 질문과 선택지, 점수 출력으로 이어지는 처리 흐름도" />
+      <figcaption>그림 2. 입력 → 고정 질문 → 선택지별 점수의 한 번짜리 처리 흐름. <span class="credit">출처 글을 바탕으로 다시 그림</span></figcaption>
+    </figure>
+
+    <h2 id="s3"><span class="no">03</span>왜 지금 화제인가요</h2>
+    <p>구글은 이 모델이 긴 문서와 녹취록 평가, 이미지·영상 판단, 검색과 RAG(검색 증강 생성)의 결과 순위 매기기, 에이전트가 도구를 고르는 일에 쓰인다고 설명합니다. 그리고 Artificial Analysis의 Decision Index에서 79점으로 공동 1위에 올랐고, 이전 세대보다 13점 올랐다고 밝혔습니다. 다만 구글이 발표한 수치라 독립 검증을 거친 결과는 아닙니다.</p>
+    <div class="buzz">
+      <div>구글은 출시 한 달 만에 API로 300억 건 이상의 판단을 처리했다고 주장합니다. 이것도 구글의 자체 집계입니다.<span class="who"><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/">Google 공식 블로그</a> · 12.15</span></div>
+    </div>
+
+    <h2 id="s4"><span class="no">04</span>관련 나라·기업</h2>
+    <div class="tbl"><table>
+      <thead><tr><th>구분</th><th>이름</th><th>어떤 관련이 있나</th></tr></thead>
+      <tbody>
+        <tr><td>기업</td><td>Google (Google DeepMind)</td><td>모델 개발과 출시, Google AI Studio와 Gemini for business를 통한 제공</td></tr>
+        <tr><td>기업</td><td>OpenRouter 등 통합 도구</td><td>구글 공식 페이지에 따르면 LangChain, Vercel AI SDK, LiteLLM 등 주요 라이브러리에서 연동할 수 있다고 밝혔습니다</td></tr>
+        <tr><td>나라</td><td>미국</td><td>개발과 출시가 이루어진 나라</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2 id="s5"><span class="no">05</span>기존 방식과 무엇이 다른가</h2>
+    <div class="tbl"><table>
+      <thead><tr><th>비교 항목</th><th>기존 방식 (생성 모델로 분류)</th><th>Gemini Decision 2</th></tr></thead>
+      <tbody>
+        <tr><td>출력 형태</td><td>문장을 써서 답을 말함</td><td>선택지마다 확률 점수</td></tr>
+        <tr><td>응답 예측성</td><td>같은 질문도 표현이 조금씩 달라짐</td><td>정해진 점수 형식이라 파싱이 쉬움</td></tr>
+        <tr><td>입력 가격</td><td>생성 모델 기준 과금</td><td>100만 입력 토큰당 0.10달러</td></tr>
+        <tr><td>출력 가격</td><td>긴 답변만큼 과금</td><td>0달러 (구글 공식 가격표 기준)</td></tr>
+        <tr><td>컨텍스트</td><td>모델마다 다름</td><td>한 번의 요청에 최대 256K 토큰</td></tr>
+      </tbody>
+    </table></div>
+    <p>핵심 차이는 "무엇을 말하게 하느냐"입니다. 글을 쓰게 하면 비용과 응답 시간이 늘고, 결과를 코드로 다루기 어렵습니다. 점수만 받으면 그 점수를 임계값과 비교하는 간단한 코드로 바로 이어 붙일 수 있습니다.</p>
+
+    <h2 id="s6"><span class="no">06</span>직접 해 보기</h2>
+    <p>구글 공식 문서에서 확인한 범위에서만 안내합니다. 아래 단계는 따라 해 볼 수 있는 출발점입니다.</p>
+    <div class="actions">
+      <div class="action"><h4>1. 무료 체험 화면 열기</h4><p>Google AI Studio에서 모델 ID <code>gemini-decision-2</code>로 새 대화를 엽니다. 설치 없이 입력과 선택지를 바꿔 가며 점수를 볼 수 있습니다.</p></div>
+      <div class="action"><h4>2. 공식 문서 읽기</h4><p>Decisions API 문서(aistudio.google.com/docs/decisions-api)에서 요청 형식과 점수 해석 방법을 확인합니다. 1세대에서 옮길 때는 같은 문서의 마이그레이션 항목을 봅니다.</p></div>
+      <div class="action"><h4>3. 작은 분류 문제 하나 만들기</h4><p>내 메모를 "할 일, 메모, 질문" 세 가지로 나누는 문제를 정해 보세요. 선택지 세 개에 대한 점수가 어떻게 나오는지 직접 보면 개념이 빨리 잡힙니다.</p></div>
+    </div>
+
+    <h2 id="s7"><span class="no">07</span>주의할 점과 한계</h2>
+    <ul>
+      <li>속도와 점수 수치는 모두 구글이 발표한 자체 집계입니다. 실제 서비스에 넣기 전에 내 데이터로 직접 측정하세요.</li>
+      <li>공식 페이지 설명에 따르면 제품은 "Generative AI is experimental"이라는 문구와 함께 안내되며, 정식 출시(GA)가 아니라 Early Access 단계입니다.</li>
+      <li>점수는 정답이 아니라 확률입니다. 임계값을 어디에 둘지, 점수가 낮을 때 사람이 검토할지는 직접 정해야 합니다.</li>
+      <li>공식 블로그의 벤치마크 표는 이미지라서 이 글에서는 숫자를 옮기지 못했습니다. 정확한 비교 수치는 원문에서 직접 확인하세요.</li>
+    </ul>
+
+    <h2 id="s8"><span class="no">08</span>정리</h2>
+    <div class="conclusion">
+      <p>Gemini Decision 2는 "말하는 AI"가 아니라 "고르는 AI"입니다. 챗봇을 만들 때는 생성 모델이 주인공이지만, 검색 순위, 도구 선택, 문서 분류처럼 실제 서비스 안쪽에서 매 요청마다 도는 작업에는 판단 모델이 더 맞을 수 있습니다.</p>
+      <p>입문 개발자라면 먼저 AI Studio에서 점수가 어떻게 나오는지 눈으로 보는 것을 추천합니다. 그다음 "내 서비스에서 고르기 작업은 무엇인가"를 적어 보세요. 그 목록이 곧 판단 모델을 시험해 볼 첫 후보입니다.</p>
+    </div>
+
+    <h2 id="s9"><span class="no">09</span>참고한 글</h2>
+    <ol class="refs">
+      <li><a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/">Gemini Decision 2: A frontier decision model (Google 공식 블로그)</a> <span class="src">blog.google · 2026.12.15</span></li>
+    </ol>
+  </article>
+
+  <footer>
+    <span>© 2026 AI 비밀 레시피</span>
+    <a href="../#insights">← 전체 인사이트 보기</a>
+  </footer>
+
+  <script>
+    (function () {
+      try { const t = localStorage.getItem("theme"); if (t) document.documentElement.setAttribute("data-theme", t); } catch (e) {}
+    })();
+  </script>
+  <script src="../assets/article.js?v=20261023g"></script>
+</body>
+</html>

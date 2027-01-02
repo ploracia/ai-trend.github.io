@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nemotron-Labs Cascade-3: 활성 3B로 코딩 에이전트를 돌리는 NVIDIA 오픈 모델, 입문 개발자가 알아야 할 것 | AI 비밀 레시피</title>
+  <meta name="description" content="NVIDIA가 12월 18일 공개한 오픈 코딩 모델 Cascade-3의 30B·활성 3B 구조와 공개된 수치의 확인 범위를 입문 개발자 눈높이로 정리했습니다." />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <style>
+    :root {
+      --bg: #f7f6f2; --surface: #ffffff; --text: #1b1b1f; --muted: #62626b; --line: #e3e1da;
+      --accent: #2f5bea; --accent-soft: #e8eefe; --pos: #1f8a5b; --pos-soft: #e5f4ec; --neg: #c2412d; --neg-soft: #fbeae6;
+      --radius: 14px;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #111214; --surface: #1a1b1f; --text: #ececf0; --muted: #9a9aa5; --line: #2c2d33;
+        --accent: #7c9cff; --accent-soft: #1f2640; --pos: #4cc38a; --pos-soft: #16291f; --neg: #f0806c; --neg-soft: #2e1b17;
+      }
+    }
+    :root[data-theme="dark"] {
+      --bg: #111214; --surface: #1a1b1f; --text: #ececf0; --muted: #9a9aa5; --line: #2c2d33;
+      --accent: #7c9cff; --accent-soft: #1f2640; --pos: #4cc38a; --pos-soft: #16291f; --neg: #f0806c; --neg-soft: #2e1b17;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; background: var(--bg); color: var(--text);
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      line-height: 1.8; -webkit-font-smoothing: antialiased; word-break: keep-all;
+    }
+    a { color: var(--accent); }
+    header.site { border-bottom: 1px solid var(--line); background: var(--bg); position: sticky; top: 0; z-index: 10; }
+    header.site .in { max-width: 760px; margin: 0 auto; padding: 0 20px; height: 56px; display: flex; align-items: center; justify-content: space-between; }
+    .logo { font-weight: 800; color: var(--text); text-decoration: none; display: flex; gap: 8px; align-items: center; }
+    .logo-mark { width: 24px; height: 24px; border-radius: 7px; background: var(--accent); color: #fff; display: grid; place-items: center; font-size: 12px; }
+    .back { font-size: 14px; color: var(--muted); text-decoration: none; }
+    .back:hover { color: var(--text); }
+
+    article { max-width: 760px; margin: 0 auto; padding: 48px 20px 64px; }
+    .eyebrow { display: inline-block; font-size: 13px; font-weight: 600; color: var(--accent); background: var(--accent-soft); padding: 4px 10px; border-radius: 999px; }
+    h1 { font-size: clamp(28px, 5vw, 40px); line-height: 1.25; letter-spacing: -0.03em; margin: 16px 0 12px; }
+    .byline { color: var(--muted); font-size: 14px; display: flex; gap: 14px; flex-wrap: wrap; }
+    .lead { font-size: 18px; color: var(--muted); margin: 24px 0 8px; }
+
+    .toc { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 22px; margin: 28px 0 8px; }
+    .toc b { font-size: 14px; }
+    .toc ol { margin: 8px 0 0; padding-left: 20px; columns: 2; column-gap: 28px; font-size: 14px; }
+    .toc a { color: var(--text); text-decoration: none; }
+    .toc a:hover { color: var(--accent); }
+    @media (max-width: 560px) { .toc ol { columns: 1; } }
+
+    h2 { font-size: 23px; letter-spacing: -0.02em; margin: 52px 0 14px; padding-top: 8px; scroll-margin-top: 72px; }
+    h2 .no { color: var(--accent); margin-right: 8px; font-variant-numeric: tabular-nums; }
+    h3 { font-size: 17.5px; margin: 28px 0 8px; }
+    p { margin: 0 0 14px; font-size: 16.5px; }
+    ul, ol { padding-left: 22px; }
+    li { margin: 6px 0; font-size: 16px; }
+    strong { font-weight: 700; }
+
+    .callout { background: var(--accent-soft); border-radius: 12px; padding: 16px 18px; margin: 18px 0; font-size: 15.5px; }
+    .callout b { display: block; margin-bottom: 4px; }
+
+    table { width: 100%; border-collapse: collapse; font-size: 14.5px; margin: 12px 0 18px; background: var(--surface); border-radius: 12px; overflow: hidden; border: 1px solid var(--line); }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { font-size: 13px; color: var(--muted); font-weight: 600; background: var(--bg); }
+    tr:last-child td { border-bottom: 0; }
+    .tbl { overflow-x: auto; }
+
+    .timeline { list-style: none; padding: 0; margin: 16px 0; border-left: 2px solid var(--line); }
+    .timeline li { position: relative; padding: 0 0 14px 20px; margin: 0; }
+    .timeline li::before { content: ""; position: absolute; left: -7px; top: 9px; width: 12px; height: 12px; border-radius: 50%; background: var(--accent); }
+    .timeline time { display: block; font-size: 13px; color: var(--muted); font-weight: 600; }
+
+    .actions { display: grid; gap: 12px; margin: 16px 0; }
+    .action { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; }
+    .action h4 { margin: 0 0 4px; font-size: 16px; }
+    .action p { margin: 0; font-size: 15px; color: var(--muted); }
+    .action code { font-size: 13.5px; background: var(--bg); padding: 1px 6px; border-radius: 5px; color: var(--text); }
+
+    .future { border-radius: 12px; padding: 18px 20px; margin: 12px 0; }
+    .future.pos { background: var(--pos-soft); border-left: 4px solid var(--pos); }
+    .future.neg { background: var(--neg-soft); border-left: 4px solid var(--neg); }
+    .future ul { margin: 6px 0 0; }
+
+    .conclusion { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px 24px; }
+    .conclusion p:last-child { margin-bottom: 0; }
+
+    .refs { font-size: 14.5px; }
+    .refs li { word-break: break-all; }
+    .refs .src { color: var(--muted); font-size: 13px; }
+
+    footer { max-width: 760px; margin: 0 auto; padding: 24px 20px 48px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+    footer a { color: var(--muted); }
+    .summary3 { background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 12px; padding: 16px 20px; margin: 24px 0 12px; }
+    .summary3 b { display: block; font-size: 14px; color: var(--accent); margin-bottom: 6px; }
+    .summary3 ol { margin: 0; padding-left: 20px; }
+    .summary3 li { font-size: 16px; margin: 4px 0; }
+    .newsbox { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: baseline; font-size: 14px; color: var(--muted); background: var(--bg); border: 1px dashed var(--line); border-radius: 10px; padding: 10px 14px; margin: 0 0 8px; }
+    .newsbox .lbl { font-weight: 700; color: var(--text); }
+    .newsbox .what { color: var(--text); flex: 1 1 260px; }
+    .related { max-width: 760px; margin: 0 auto; padding: 0 20px 40px; }
+    .related h2 { font-size: 18px; margin: 0 0 12px; }
+    .related-list { display: grid; gap: 10px; }
+    .related-list a { display: block; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; text-decoration: none; color: var(--text); }
+    .related-list a:hover { border-color: var(--accent); }
+    .related-list .r { font-size: 12.5px; color: var(--accent); font-weight: 700; display: block; }
+    .related-list .t { font-size: 15.5px; font-weight: 600; }
+
+    /* 이슈 전용 */
+    .cats { display: flex; flex-wrap: wrap; gap: 6px 8px; align-items: center; margin: 14px 0 0; font-size: 13px; color: var(--muted); }
+    .cats .lbl { font-weight: 700; margin-right: 2px; }
+    .cats a { font-size: 12.5px; font-weight: 600; text-decoration: none; color: var(--text); border: 1px solid var(--line); background: var(--surface); border-radius: 6px; padding: 2px 8px; }
+    .cats a:hover { border-color: var(--accent); color: var(--accent); }
+    .cats .sep { width: 10px; }
+    figure.fig { margin: 22px 0; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+    figure.fig img, figure.fig svg { display: block; width: 100%; height: auto; }
+    figure.fig figcaption { font-size: 13.5px; color: var(--muted); padding: 10px 16px; border-top: 1px solid var(--line); }
+    figure.fig figcaption .credit { display: block; font-size: 12px; margin-top: 2px; }
+    .srcfig { display: flex; gap: 12px; align-items: center; background: var(--bg); border: 1px dashed var(--line); border-radius: 12px; padding: 12px 16px; margin: 14px 0; font-size: 14.5px; }
+    .srcfig::before { content: "🖼"; font-size: 20px; }
+    .buzz { display: grid; gap: 10px; margin: 14px 0; }
+    .buzz div { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px; font-size: 15px; }
+    .buzz .who { display: block; font-size: 12.5px; color: var(--muted); margin-top: 4px; }
+    pre { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; overflow-x: auto; font-size: 13.5px; line-height: 1.6; }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  </style>
+  <link rel="stylesheet" href="../assets/article.css?v=20261023i" />
+</head>
+<body>
+  <header class="site">
+    <div class="in">
+      <a class="logo" href="../#insights"><span class="logo-mark">AI</span>AI 비밀 레시피</a>
+      <a class="back" href="../#insights">← 인사이트 목록</a>
+    </div>
+  </header>
+
+  <article>
+    <h1>Nemotron-Labs Cascade-3: 활성 3B로 코딩 에이전트를 돌리는 NVIDIA 오픈 모델, 입문 개발자가 알아야 할 것</h1>
+    <div class="byline"><span><time datetime="2026-12-26T16:16:33+09:00">2026.12.26 16:16 KST</time></span><span>읽는 시간 약 7분</span></div>
+    <div class="cats">
+      <span class="lbl">나라</span>
+      <a href="../#insights/country/미국">미국</a>
+      <span class="sep"></span>
+      <span class="lbl">기업</span>
+      <a href="../#insights/company/NVIDIA">NVIDIA</a>
+    </div>
+
+    <div class="summary3">
+      <b>3줄 요약</b>
+      <ol><li>NVIDIA가 12월 18일 공개한 오픈 코딩 모델 Cascade-3가 "작은 활성 파라미터로 코딩 에이전트를 돌린다"는 점에서 개발자 커뮤니티의 관심을 모았습니다.</li><li>전체 30B 규모이지만 토큰 하나를 처리할 때 실제로 쓰는 것은 3B이며(MoE 구조), 공개 자료 기준 컨텍스트 길이는 약 100만 토큰입니다.</li><li>입문 개발자에게는 직접 띄워 보고 기존 모델과 비교해 볼 수 있는 오픈 선택지가 하나 늘었다는 뜻입니다. 다만 성능 수치는 NVIDIA 자체 발표라 직접 확인이 필요합니다.</li></ol>
+    </div>
+    <div class="newsbox"><span class="lbl">다룬 모델</span><span class="what">Nemotron-Labs Cascade-3 (30B-A3B)</span><span>근거 글 4개 (직접 연 글 기준)</span></div>
+
+    <p class="lead">요즘 개발자 커뮤니티에서는 "더 큰 모델"만큼 "일할 때 필요한 만큼만 계산하는 모델"이 주목받고 있습니다. NVIDIA의 Cascade-3는 그 흐름에 맞춰, 코딩 에이전트를 목표로 설계된 오픈 웨이트 모델입니다. 이 글에서는 "활성 3B"가 무슨 뜻인지부터 풀고, 공개된 수치 중 어디까지 믿어도 되는지 나눠 보겠습니다.</p>
+
+    <nav class="toc">
+      <b>목차</b>
+      <ol>
+        <li><a href="#s1">한눈에 보기</a></li>
+        <li><a href="#s2">어떻게 동작하나요</a></li>
+        <li><a href="#s3">왜 지금 화제인가요</a></li>
+        <li><a href="#s4">관련 나라·기업</a></li>
+        <li><a href="#s5">기존 방식과 무엇이 다른가</a></li>
+        <li><a href="#s6">직접 해 보기</a></li>
+        <li><a href="#s7">주의할 점과 한계</a></li>
+        <li><a href="#s8">정리</a></li>
+        <li><a href="#s9">참고한 글</a></li>
+      </ol>
+    </nav>
+
+    <h2 id="s1"><span class="no">01</span>한눈에 보기</h2>
+    <p>큰 식당의 주방을 떠올려 보세요. 요리사가 128명 있지만 주문 한 건마다 그중 6명만 불러서 씁니다. 식당 전체가 가진 실력은 30B 규모지만, 한 주문에 실제로 움직이는 인원은 3B 정도입니다. 이 방식을 MoE(Mixture of Experts, 전문가 혼합)라고 부르고, Cascade-3는 이 구조를 쓰는 모델입니다. 덕분에 모델이 많이 알고 있으면서도 한 번의 계산은 가볍게 끝낼 수 있습니다.</p>
+    <figure class="fig">
+      <img src="img/2026-12-26-nemotron-cascade-3-1.svg" alt="회색 칸 128개 가운데 파란 칸 6개만 켜져 있는 격자 그림. 이번 토큰을 처리한 전문가 6명을 뜻함" />
+      <figcaption>그림 1. 전문가 128명 중 토큰마다 6명만 호출되는 구조(개념도)<span class="credit">출처 글을 바탕으로 다시 그림</span></figcaption>
+    </figure>
+    <div class="callout"><b>용어 풀이</b>
+      활성 파라미터: 한 번의 계산에 실제로 쓰이는 가중치의 양. 전체 파라미터 수와 다릅니다.<br/>
+      오픈 웨이트: 가중치 파일을 내려받아 자기 서버나 PC에서 돌릴 수 있게 공개된 모델.<br/>
+      에이전트: 코드를 읽고, 명령을 실행하고, 결과를 보고 다음 행동을 스스로 고르는 AI 프로그램.
+    </div>
+
+    <h2 id="s2"><span class="no">02</span>어떻게 동작하나요</h2>
+    <p>입력된 글은 토큰(단어 조각)으로 잘린 뒤 층을 차례로 지납니다. 공개 자료에 따르면 Cascade-3는 52개 층으로 이루어져 있고, 그중 23개는 Mamba 계열, 23개는 MoE, 6개는 Attention 층입니다(2차 자료 기준). Mamba 계열은 긴 흐름을 순서대로 기억하면서 입력이 길어져도 계산이 과하게 늘지 않도록 설계된 구조이고, Attention은 앞에 나온 토큰끼리 직접 관계를 따져 보는 층입니다. 마지막에는 "다음에 올 토큰"의 확률을 계산해 한 조각을 고르고, 이 과정을 답이 끝날 때까지 반복합니다.</p>
+    <figure class="fig">
+      <img src="img/2026-12-26-nemotron-cascade-3-2.svg" alt="입력 토큰이 52개 층을 지나 다음 토큰을 예측하는 흐름도. 층은 Mamba, MoE, Attention 세 종류로 표시됨" />
+      <figcaption>그림 2. 입력에서 다음 토큰 예측까지의 흐름(층 구성 수치는 2차 자료 기준)<span class="credit">출처 글을 바탕으로 다시 그림</span></figcaption>
+    </figure>
+
+    <h2 id="s3"><span class="no">03</span>왜 지금 화제인가요</h2>
+    <p>NVIDIA 연구 페이지는 12월 18일 공개를 알리며, 30B 규모 MoE 모델이고 활성 파라미터는 3B라고 적었습니다. 기술 보고서는 "곧 공개될 예정"이라고만 되어 있습니다. 이후 몇몇 기술 매체가 이 모델을 "3B 활성으로 에이전트 코딩을 담은 모델"로 소개하면서 관심이 커졌습니다. 반응은 엇갈립니다. 긍정 쪽은 같은 크기대의 모델보다 코딩 과제 점수가 높다는 NVIDIA 발표 수치에 주목했고, 신중한 쪽은 독립 검증이 아직 없다는 점을 짚었습니다.</p>
+    <div class="buzz">
+      <div>공개 소식: 활성 파라미터 3B, 기술 보고서는 추후 공개 예정이라고 명시.<span class="who"><a href="https://research.nvidia.com/labs/nemotron/nemotron-cascade-3/">NVIDIA Research</a> · 12.18 공개</span></div>
+      <div>"3B 활성으로 에이전트 코딩을 담았다"는 구도로 소개. SWE-bench Verified 75.7 등 NVIDIA 발표 수치를 인용.<span class="who"><a href="https://devops.com/nvidias-nemotron-cascade-3-puts-agentic-coding-in-a-3b-active-open-model">DevOps.com</a> · 12.21 기사</span></div>
+      <div>"독립적인 품질 측정 결과는 아직 없다"며 수치를 NVIDIA 자체 평가로 구분해 읽어야 한다고 설명.<span class="who"><a href="https://neurohive.io/en/news/nemotron-labs-cascade-3-nvidia-open-coding-model/">Neurohive</a> · 12.20 기사</span></div>
+      <div>Qwen4 계열과 비교했을 때 저장소 전체를 만드는 과제에서는 앞서지만, 다른 엔지니어링·터미널 테스트에서는 약하다는 평가. 비용 우위는 입증되지 않았다고 지적.<span class="who"><a href="https://magica.com/news/nvidia-nemotron-cascade-3-agentic-coding">Magica</a> · 12.18 기사</span></div>
+    </div>
+
+    <h2 id="s4"><span class="no">04</span>관련 나라·기업</h2>
+    <div class="tbl"><table>
+      <thead><tr><th>구분</th><th>이름</th><th>어떤 관련이 있나</th></tr></thead>
+      <tbody>
+        <tr><td>기업</td><td>NVIDIA</td><td>모델 개발과 공개. 연구 페이지와 기술 보고서를 운영</td></tr>
+        <tr><td>단체</td><td>Linux Foundation</td><td>OpenMDW 라이선스를 관리하는 단체(2차 자료 기준)</td></tr>
+        <tr><td>기업</td><td>Alibaba</td><td>비교 대상으로 자주 언급되는 Qwen4-35B-A3B 계열의 제작사</td></tr>
+        <tr><td>나라</td><td>미국</td><td>NVIDIA 본사 소재지</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2 id="s5"><span class="no">05</span>기존 방식과 무엇이 다른가</h2>
+    <div class="tbl"><table>
+      <thead><tr><th>비교 항목</th><th>기존 방식(밀집형 모델)</th><th>Cascade-3</th></tr></thead>
+      <tbody>
+        <tr><td>토큰 하나를 처리할 때</td><td>가중치 대부분을 매번 사용</td><td>전문가 128명 중 6명만 호출(MoE 층)</td></tr>
+        <tr><td>지식 규모와 계산량</td><td>보관한 양 = 계산에 쓰는 양</td><td>전체 30B 보관, 활성 3B로 계산</td></tr>
+        <tr><td>긴 입력</td><td>입력이 길수록 비용이 크게 늘어남</td><td>컨텍스트 약 100만 토큰(공개 자료 기준)</td></tr>
+        <tr><td>라이선스</td><td>모델마다 다름</td><td>OpenMDW 1.1(2차 자료). 이전 Cascade 2는 NVIDIA Open Model License</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2 id="s6"><span class="no">06</span>직접 해 보기</h2>
+    <p>이 글에서 모델 카드의 명령어를 직접 확인하지 못했기 때문에, 명령어 대신 단계만 적습니다. 실행 전에 반드시 모델 카드 원문에서 명령을 확인하세요.</p>
+    <ol>
+      <li>NVIDIA 연구 페이지의 링크를 따라 Hugging Face의 nvidia 조직에 있는 Nemotron-Labs-Cascade-3-30B-A3B 모델 카드를 엽니다.</li>
+      <li>라이선스(OpenMDW 1.1)와 지원하는 추론 도구 목록을 먼저 읽습니다. 상업용으로 쓸 계획이라면 이 단계를 건너뛰지 마세요.</li>
+      <li>모델 카드의 vLLM 서버 실행 예시를 그대로 옮겨, GPU 한 장짜리 환경에서 띄웁니다. 메모리가 모자라면 더 작은 설정이 있는지 확인합니다.</li>
+      <li>서버가 뜨면 OpenAI 형식의 주소로 짧은 요청을 한 번 보내 응답이 정상인지 확인합니다.</li>
+      <li>같은 버그 수정 과제를 지금 쓰는 모델과 함께 주고, 결과와 걸린 시간을 표로 적어 비교합니다. 이 비교가 발표 수치보다 훨씬 믿을 만한 근거가 됩니다.</li>
+    </ol>
+
+    <h2 id="s7"><span class="no">07</span>주의할 점과 한계</h2>
+    <ul>
+      <li>벤치마크 수치(SWE-bench Verified 75.7, Terminal-Bench 2.1 85.3 등)는 모두 NVIDIA 자체 발표이며, 독립 검증은 아직 확인되지 않았습니다.</li>
+      <li>같은 비교표에서도 Qwen4-35B-A3B가 Terminal-Bench 2.1(85.7 대 85.3)에서 근소하게 앞섰고, DeepSWE에서도 Cascade-3(55.4)가 Qwen4(61.8)보다 낮았습니다(Neurohive 표 기준).</li>
+      <li>기술 보고서(학습 데이터와 방법)는 아직 공개되지 않았습니다. 학습 데이터 출처를 확인할 수 없다는 뜻입니다.</li>
+      <li>활성 3B가 곧 비용 절감을 뜻하지는 않습니다. 과제 하나를 끝내는 데 드는 토큰 수와 시간까지 합쳐 봐야 실제 비용이 나옵니다.</li>
+      <li>커뮤니티가 만든 양자화 버전의 CPU 실행 속도 보고가 있지만 NVIDIA가 검증한 수치가 아닙니다.</li>
+      <li>이번 작업에서 Hugging Face 모델 카드 원문을 열지 못했습니다. 층 수, 라이선스, 컨텍스트 길이는 2차 자료 기준이니 카드에서 한 번 더 확인하세요.</li>
+    </ul>
+
+    <h2 id="s8"><span class="no">08</span>정리</h2>
+    <div class="conclusion"><p>Cascade-3의 핵심은 "많이 알고, 조금만 계산한다"는 MoE 구조를 코딩 에이전트에 맞춘 데 있습니다. 전체 30B 규모의 지식을 가지고 있으면서 토큰마다 활성 3B만 쓰는 방식이라, 같은 하드웨어에서 긴 작업을 여러 번 돌려 보는 실험에 맞습니다. 그리고 오픈 웨이트로 공개되어 있어 직접 띄워 보고 비교할 수 있습니다.</p><p>하지만 지금 공개된 성능 수치는 NVIDIA가 스스로 낸 것이고, 기술 보고서와 독립 검증은 아직 나오지 않았습니다. 입문 개발자라면 발표 수치를 외우기보다, 내가 쓰는 과제 하나를 기존 모델과 나란히 돌려 보는 것이 가장 확실한 공부입니다.</p></div>
+
+    <h2 id="s9"><span class="no">09</span>참고한 글</h2>
+    <ol class="refs">
+      <li><a href="https://research.nvidia.com/labs/nemotron/nemotron-cascade-3/">Nemotron-Labs Cascade-3 (NVIDIA Research)</a> <span class="src">NVIDIA · 2026.12.18</span></li>
+      <li><a href="https://devops.com/nvidias-nemotron-cascade-3-puts-agentic-coding-in-a-3b-active-open-model">NVIDIA's Nemotron Cascade 3 puts agentic coding in a 3B active open model (DevOps.com)</a> <span class="src">DevOps.com · 2026.12.21</span></li>
+      <li><a href="https://neurohive.io/en/news/nemotron-labs-cascade-3-nvidia-open-coding-model/">Nemotron-Labs Cascade-3: NVIDIA's Text Model for Agentic Coding Under a Fully Open License (Neurohive)</a> <span class="src">Neurohive · 2026.12.20</span></li>
+      <li><a href="https://magica.com/news/nvidia-nemotron-cascade-3-agentic-coding">NVIDIA releases Cascade-3 coding model; benchmark leads vary by task (Magica)</a> <span class="src">Magica · 2026.12.18</span></li>
+    </ol>
+  </article>
+
+  <footer>
+    <span>© 2026 AI 비밀 레시피</span>
+    <a href="../#insights">← 전체 인사이트 보기</a>
+  </footer>
+
+  <script>
+    (function () {
+      try { const t = localStorage.getItem("theme"); if (t) document.documentElement.setAttribute("data-theme", t); } catch (e) {}
+    })();
+  </script>
+  <script src="../assets/article.js?v=20261023g"></script>
+</body>
+</html>

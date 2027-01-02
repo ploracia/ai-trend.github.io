@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" role="img" aria-label="긴 입력이 모델을 거쳐 답으로 나가는 흐름">
+  <rect x="0" y="0" width="720" height="300" rx="14" fill="#f7f6f2"/>
+  <text x="360" y="34" text-anchor="middle" font-family="Pretendard, sans-serif" font-size="17" font-weight="700" fill="#1b1b1f">1M 컨텍스트 모델의 작업 흐름</text>
+  <rect x="30" y="92" width="170" height="110" rx="12" fill="#e8eefe" stroke="#2f5bea" stroke-width="2"/>
+  <text x="115" y="124" text-anchor="middle" font-family="Pretendard, sans-serif" font-size="15" font-weight="700" fill="#1b1b1f">입력</text>
+  <text x="115" y="150" text-anchor="middle" font-family="Pretendard, sans-serif" font-size="13" fill="#1b1b1f">긴 코드·문서</text>
+  <text x="115" y="172" text-anchor="middle" font-family="Pretendard, sans-serif" font-size="13" fill="#1b1b1f">최대 약 100만 토큰</text>
+  <path d="M212 147 L248 147" stroke="#62626b" stroke-width="3" fill="none"/>
+  <path d="M242 140 L252 147 L242 154 Z" fill="#62626b"/>
+  <rect x="258" y="82" width="204" height="130" rx="12" fill="#2f5bea"/>
+  <text x="360" y="120" text-anchor="middle" font-family="Pretendard, sans-serif" font-size="16" font-weight="700" fill="#ffffff">Kimi K3.2 Flash</text>
+  <text x="360" y="146" text-anchor="middle" font-family="Pretendard, sans-serif" font-size="13" fill="#ffffff">빠른 응답, 낮은 가격</text>
+  <text x="360" y="168" text-anchor="middle" font-family="Pretendard, sans-serif" font-size="13" fill="#ffffff">이미지·영상 입력 지원</text>
+  <path d="M472 147 L508 147" stroke="#62626b" stroke-width="3" fill="none"/>
+  <path d="M502 140 L512 147 L502 154 Z" fill="#62626b"/>
+  <rect x="518" y="92" width="170" height="110" rx="12" fill="#e5f4ec" stroke="#1f8a5b" stroke-width="2"/>
+  <text x="603" y="124" text-anchor="middle" font-family="Pretendard, sans-serif" font-size="15" font-weight="700" fill="#1b1b1f">출력</text>
+  <text x="603" y="150" text-anchor="middle" font-family="Pretendard, sans-serif" font-size="13" fill="#1b1b1f">요약·코드·답변</text>
+  <text x="603" y="172" text-anchor="middle" font-family="Pretendard, sans-serif" font-size="13" fill="#1b1b1f">토큰 단위로 과금</text>
+  <text x="360" y="252" text-anchor="middle" font-family="Pretendard, sans-serif" font-size="13" fill="#62626b">개발자가 보내는 것은 글자가 아니라 토큰이라는 조각이다</text>
+</svg>

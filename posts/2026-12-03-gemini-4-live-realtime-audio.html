@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>구글, 실시간 음성 모델 Gemini 4 Live 공개… 첫 응답 0.39초 | AI 비밀 레시피</title>
+  <meta name="description" content="구글이 실시간 음성 모델 Gemini 4 Live와 실시간 통역 모델 Live Translate를 공개했습니다. 응답 지연, 비용, 데이터 정책과 개발자가 해볼 일을 정리했습니다." />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <style>
+    :root {
+      --bg: #f7f6f2; --surface: #ffffff; --text: #1b1b1f; --muted: #62626b; --line: #e3e1da;
+      --accent: #2f5bea; --accent-soft: #e8eefe; --pos: #1f8a5b; --pos-soft: #e5f4ec; --neg: #c2412d; --neg-soft: #fbeae6;
+      --radius: 14px;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #111214; --surface: #1a1b1f; --text: #ececf0; --muted: #9a9aa5; --line: #2c2d33;
+        --accent: #7c9cff; --accent-soft: #1f2640; --pos: #4cc38a; --pos-soft: #16291f; --neg: #f0806c; --neg-soft: #2e1b17;
+      }
+    }
+    :root[data-theme="dark"] {
+      --bg: #111214; --surface: #1a1b1f; --text: #ececf0; --muted: #9a9aa5; --line: #2c2d33;
+      --accent: #7c9cff; --accent-soft: #1f2640; --pos: #4cc38a; --pos-soft: #16291f; --neg: #f0806c; --neg-soft: #2e1b17;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; background: var(--bg); color: var(--text);
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      line-height: 1.8; -webkit-font-smoothing: antialiased; word-break: keep-all;
+    }
+    a { color: var(--accent); }
+    header.site { border-bottom: 1px solid var(--line); background: var(--bg); position: sticky; top: 0; z-index: 10; }
+    header.site .in { max-width: 760px; margin: 0 auto; padding: 0 20px; height: 56px; display: flex; align-items: center; justify-content: space-between; }
+    .logo { font-weight: 800; color: var(--text); text-decoration: none; display: flex; gap: 8px; align-items: center; }
+    .logo-mark { width: 24px; height: 24px; border-radius: 7px; background: var(--accent); color: #fff; display: grid; place-items: center; font-size: 12px; }
+    .back { font-size: 14px; color: var(--muted); text-decoration: none; }
+    .back:hover { color: var(--text); }
+
+    article { max-width: 760px; margin: 0 auto; padding: 48px 20px 64px; }
+    h1 { font-size: clamp(28px, 5vw, 40px); line-height: 1.25; letter-spacing: -0.03em; margin: 16px 0 12px; }
+    .byline { color: var(--muted); font-size: 14px; display: flex; gap: 14px; flex-wrap: wrap; }
+    .lead { font-size: 18px; color: var(--muted); margin: 24px 0 8px; }
+
+    .toc { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 22px; margin: 28px 0 8px; }
+    .toc b { font-size: 14px; }
+    .toc ol { margin: 8px 0 0; padding-left: 20px; columns: 2; column-gap: 28px; font-size: 14px; }
+    .toc a { color: var(--text); text-decoration: none; }
+    .toc a:hover { color: var(--accent); }
+    @media (max-width: 560px) { .toc ol { columns: 1; } }
+
+    h2 { font-size: 23px; letter-spacing: -0.02em; margin: 52px 0 14px; padding-top: 8px; scroll-margin-top: 72px; }
+    h2 .no { color: var(--accent); margin-right: 8px; font-variant-numeric: tabular-nums; }
+    h3 { font-size: 17.5px; margin: 28px 0 8px; }
+    p { margin: 0 0 14px; font-size: 16.5px; }
+    ul, ol { padding-left: 22px; }
+    li { margin: 6px 0; font-size: 16px; }
+    strong { font-weight: 700; }
+
+    .callout { background: var(--accent-soft); border-radius: 12px; padding: 16px 18px; margin: 18px 0; font-size: 15.5px; }
+    .callout b { display: block; margin-bottom: 4px; }
+
+    table { width: 100%; border-collapse: collapse; font-size: 14.5px; margin: 12px 0 18px; background: var(--surface); border-radius: 12px; overflow: hidden; border: 1px solid var(--line); }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { font-size: 13px; color: var(--muted); font-weight: 600; background: var(--bg); }
+    tr:last-child td { border-bottom: 0; }
+    .tbl { overflow-x: auto; }
+
+    .timeline { list-style: none; padding: 0; margin: 16px 0; border-left: 2px solid var(--line); }
+    .timeline li { position: relative; padding: 0 0 14px 20px; margin: 0; }
+    .timeline li::before { content: ""; position: absolute; left: -7px; top: 9px; width: 12px; height: 12px; border-radius: 50%; background: var(--accent); }
+    .timeline time { display: block; font-size: 13px; color: var(--muted); font-weight: 600; }
+
+    .actions { display: grid; gap: 12px; margin: 16px 0; }
+    .action { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; }
+    .action h4 { margin: 0 0 4px; font-size: 16px; }
+    .action p { margin: 0; font-size: 15px; color: var(--muted); }
+    .action code { font-size: 13.5px; background: var(--bg); padding: 1px 6px; border-radius: 5px; color: var(--text); }
+
+    .future { border-radius: 12px; padding: 18px 20px; margin: 12px 0; }
+    .future.pos { background: var(--pos-soft); border-left: 4px solid var(--pos); }
+    .future.neg { background: var(--neg-soft); border-left: 4px solid var(--neg); }
+    .future ul { margin: 6px 0 0; }
+
+    .conclusion { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px 24px; }
+    .conclusion p:last-child { margin-bottom: 0; }
+
+    .refs { font-size: 14.5px; }
+    .refs li { word-break: break-all; }
+    .refs .src { color: var(--muted); font-size: 13px; }
+
+    footer { max-width: 760px; margin: 0 auto; padding: 24px 20px 48px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+    footer a { color: var(--muted); }
+    .summary3 { background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 12px; padding: 16px 20px; margin: 24px 0 12px; }
+    .summary3 b { display: block; font-size: 14px; color: var(--accent); margin-bottom: 6px; }
+    .summary3 ol { margin: 0; padding-left: 20px; }
+    .summary3 li { font-size: 16px; margin: 4px 0; }
+    .newsbox { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: baseline; font-size: 14px; color: var(--muted); background: var(--bg); border: 1px dashed var(--line); border-radius: 10px; padding: 10px 14px; margin: 0 0 8px; }
+    .newsbox .lbl { font-weight: 700; color: var(--text); }
+    .newsbox .what { color: var(--text); flex: 1 1 260px; }
+    .related { max-width: 760px; margin: 0 auto; padding: 0 20px 40px; }
+    .related h2 { font-size: 18px; margin: 0 0 12px; }
+    .related-list { display: grid; gap: 10px; }
+    .related-list a { display: block; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; text-decoration: none; color: var(--text); }
+    .related-list a:hover { border-color: var(--accent); }
+    .related-list .r { font-size: 12.5px; color: var(--accent); font-weight: 700; display: block; }
+    .related-list .t { font-size: 15.5px; font-weight: 600; }
+  </style>
+  <link rel="stylesheet" href="../assets/article.css?v=20261023i" />
+
+</head>
+<body>
+  <header class="site">
+    <div class="in">
+      <a class="logo" href="../"><span class="logo-mark">AI</span>AI 비밀 레시피</a>
+      <a class="back" href="../">← 목록으로</a>
+    </div>
+  </header>
+
+<article>
+    <h1>구글, 실시간 음성 모델 Gemini 4 Live 공개… 첫 응답 0.39초</h1>
+    <div class="byline"><span><time datetime="2026-12-03T08:17:00+09:00">2026.12.03 08:17 KST</time></span><span>읽는 시간 약 4분</span><span>#Google #모델평가</span></div>
+
+    <div class="summary3">
+      <b>핵심 정리</b>
+      <ol><li>구글은 12월 2일 음성 대화 모델 Gemini 4 Live와 실시간 통역 모델 Live Translate를 내놓았습니다.</li><li>보도에 따르면 첫 음성 응답까지 0.39초로, 이전 세대보다 3배 넘게 빠르고 분당 비용도 약 0.023달러로 계산됩니다.</li><li>AI Studio와 Live API 미리보기에서 바로 시험할 수 있지만, 독점 모델이라 직접 설치해 쓸 수는 없습니다.</li></ol>
+    </div>
+    <div class="newsbox"><span class="lbl">다룬 뉴스</span><span class="what">구글, Gemini 4 Live·Live Translate 공개 (AI Studio·Live API 미리보기)</span><span>발표 2026.12.02 (미 서부 시간 10:31)</span><span><a href="https://venturebeat.com/technology/google-unveils-gemini-4-live-and-live-translate-undercutting-elevenlabs-and-flagship-openai-voice-models-by-3x">VentureBeat 보도</a></span></div>
+    <p class="lead">구글이 말을 주고받는 음성 AI 경쟁에서 속도와 가격을 함께 앞세웠습니다. 음성 서비스를 만들려는 개발자라면 이번 수치를 직접 재 볼 만한 시점입니다.</p>
+
+<h2 id="s1"><span class="no">01</span>이 이슈는 무엇인가?</h2>
+
+    <p><strong>말을 듣고 바로 말로 답하는 음성 AI의 응답 속도 경쟁이 한 단계 올라갔습니다.</strong></p>
+    <div class="callout">
+      <b>관련 용어</b>
+      <strong>실시간 음성 모델(Live 모델)</strong>은 음성을 텍스트로 바꾼 뒤 다시 읽는 단계를 줄이고, 음성을 받아 음성으로 바로 응답하는 방식의 모델입니다. 대화 지연이 적다는 점이 장점입니다.
+    </div>
+    <p>음성 비서, 고객 상담, 통역처럼 말을 주고받는 서비스는 응답이 느리면 쓰기 어렵습니다. 이번 발표는 응답 지연과 비용을 함께 내세운 점이 특징입니다.</p>
+
+<h2 id="s2"><span class="no">02</span>누가 움직이나?</h2>
+
+    <div class="tbl"><table>
+      <thead><tr><th>구분</th><th>주체</th><th>역할</th></tr></thead>
+      <tbody>
+        <tr><td>발표 주체</td><td><strong>구글(Google)</strong></td><td>Gemini 4 Live, Live Translate 공개</td></tr>
+        <tr><td>제공 경로</td><td><strong>AI Studio, Gemini Live API</strong></td><td>개발자가 미리보기로 시험할 수 있음</td></tr>
+        <tr><td>적용 제품</td><td><strong>Google 번역 앱, Google Meet</strong></td><td>Live Translate가 순차적으로 들어감</td></tr>
+        <tr><td>비교 대상</td><td><strong>ElevenLabs, OpenAI 음성 모델</strong></td><td>기사에서 가격 경쟁 상대로 언급</td></tr>
+      </tbody>
+    </table></div>
+
+<h2 id="s3"><span class="no">03</span>무슨 일이 있었나?</h2>
+
+    <h3>공개된 내용</h3>
+    <p>보도에 따르면 Gemini 4 Live와 Gemini 4 Live Translate는 12월 2일부터 롤아웃됩니다. 첫 오디오 응답 지연은 0.39초로, 전 세대보다 3배 넘게 빠르다고 기사에 적혀 있습니다. 활성 오디오 비용은 분당 약 0.023달러이며, 입력 백만 토큰당 3달러, 출력 백만 토큰당 12달러를 기준으로 계산됐습니다.</p>
+    <p>Live Translate는 70개 넘는 언어를 지원하고, 번역이 시작되기까지 약 1.83초가 걸린다고 합니다. 이 기능은 Google 번역 앱과 Google Meet에도 들어갑니다.</p>
+    <p>데이터 정책도 확인할 부분입니다. 무료 요금제의 입력과 출력은 구글 제품 개선에 쓰이고, 유료 요금제의 데이터는 쓰이지 않습니다. 모델은 독점형이며 API로만 쓸 수 있고 직접 설치할 수 없습니다.</p>
+    <ul class="timeline">
+      <li><time>2026년 12월 2일</time>Gemini 4 Live와 Live Translate 공개, AI Studio와 Live API에서 미리보기 시작</li>
+      <li><time>발표 일정 미정</time>Google 번역 앱과 Google Meet에 Live Translate 반영 (보도에 구체적 날짜 없음)</li>
+    </ul>
+    <div class="callout">
+      <b>입문 개발자를 위한 한 줄 요약</b>
+      <strong>음성 AI는 응답 시간과 분당 비용이 제품 품질을 좌우하므로, 발표 수치를 믿기 전에 직접 재 보는 것이 중요합니다.</strong>
+    </div>
+
+<h2 id="s4"><span class="no">04</span>개발자가 해볼 것</h2>
+
+    <div class="actions">
+      <div class="action"><h4>1. AI Studio에서 짧은 음성 대화 해 보기</h4><p>미리보기 모델로 질문을 주고받으며 첫 응답까지 걸리는 시간을 직접 재 보세요. 0.39초는 구글 측 수치입니다.</p></div>
+      <div class="action"><h4>2. 분당 비용으로 예산 계산하기</h4><p>기사 기준 분당 약 0.023달러에 하루 사용 시간을 곱해 보세요. 실제 청구 방식은 공식 가격표에서 확인하세요.</p></div>
+      <div class="action"><h4>3. 번역 언어 범위 확인하기</h4><p>70개 넘는 언어 중 서비스에 필요한 언어가 실제 지원 목록에 있는지 공식 문서로 확인하세요.</p></div>
+      <div class="action"><h4>4. 데이터 정책 확인 후 요금제 고르기</h4><p>무료 요금제 데이터가 제품 개선에 쓰인다는 점은 고객 정보가 들어가는 서비스 기획 전에 꼭 확인하세요.</p></div>
+      <div class="action"><h4>5. 텍스트 입력으로 돌아가는 길 만들기</h4><p>미리보기 단계라 기능과 가격이 바뀔 수 있습니다. 음성 입출력이 실패할 때 텍스트로 이어 가는 흐름을 함께 설계하세요.</p></div>
+    </div>
+
+<h2 id="s5"><span class="no">05</span>긍정적인 방향으로 간다면?</h2>
+
+    <div class="future pos"><ul>
+      <li><strong>음성 앱을 만드는 문턱이 낮아질 수 있습니다.</strong> 응답이 빠르고 비용이 낮아지면 입문 개발자도 음성 봇을 시험해 볼 수 있습니다.</li>
+      <li><strong>다국어 서비스가 쉬워질 수 있습니다.</strong> 실시간 통역이 API로 열리면 회의나 고객 응대 도구를 직접 만들기가 쉬워집니다.</li>
+      <li><strong>음성과 텍스트를 한 흐름으로 묶기 쉬워질 수 있습니다.</strong> 번역과 회의 기능이 같은 생태계에 있으면 연동 비용이 줄어듭니다.</li>
+    </ul></div>
+
+<h2 id="s6"><span class="no">06</span>부정적인 방향으로 간다면?</h2>
+
+    <div class="future neg"><ul>
+      <li><strong>독점 모델에 기대는 정도가 깊어질 수 있습니다.</strong> 직접 호스팅이 안 되므로 가격이나 정책이 바뀌면 옮기기 어렵습니다.</li>
+      <li><strong>수치가 한 매체의 보도에 기대고 있습니다.</strong> 0.39초와 비용 계산은 기사 기준이라 독립적인 측정으로 확인하기 전까지는 참고용입니다.</li>
+      <li><strong>개인정보 위험이 있습니다.</strong> 무료 요금제 데이터가 제품 개선에 쓰이므로, 개인 정보가 섞인 음성 서비스에서는 요금제 선택이 중요합니다.</li>
+      <li><strong>미리보기 단계의 변동 가능성이 있습니다.</strong> 정식 출시 전에 가격과 기능이 달라질 수 있습니다.</li>
+    </ul></div>
+
+<h2 id="s7"><span class="no">07</span>입문 개발자에게 남는 것은?</h2>
+
+    <div class="conclusion"><p>구글의 이번 발표는 음성 AI를 더 빠르고 싸게 쓰게 만드는 방향을 분명히 했습니다. 다만 지금 확인된 숫자는 한 매체의 보도와 회사 측 설명에 기대고 있습니다.</p><p>입문 개발자라면 이번 주에 AI Studio에서 짧은 음성 대화를 직접 만들어 보고, 첫 응답 시간과 비용을 기록해 두세요. 그 기록이 다른 음성 모델과 비교할 때 가장 믿을 만한 기준이 됩니다.</p></div>
+
+<h2 id="s8"><span class="no">08</span>참고 자료</h2>
+
+    <ol class="refs">
+      <li><a href="https://venturebeat.com/technology/google-unveils-gemini-4-live-and-live-translate-undercutting-elevenlabs-and-flagship-openai-voice-models-by-3x">Google unveils Gemini 4 Live and Live Translate (VentureBeat, 2026.12.02)</a> <span class="src">— 원문을 직접 열어 날짜(미 서부 시간 10:31)와 수치를 확인함. 구글 공식 발표문은 확인하지 못함</span></li>
+    </ol>
+
+
+</article>
+
+<section class="related">
+  <h2>오늘의 다른 뉴스</h2>
+  <div class="related-list"><a href="2026-12-03-discovery-loop-1-2b-seed.html"><span class="r">오늘의 뉴스 2위</span><span class="t">제프 딘의 새 스타트업 Discovery Loop, 시드 투자 12억 달러 유치</span></a><a href="2026-12-03-amazon-ergo-open-weights.html"><span class="r">오늘의 뉴스 3위</span><span class="t">아마존, 오픈 웨이트 모델 Ergo 공개… 1.1조 파라미터 MoE</span></a></div>
+</section>
+
+
+  <footer>
+    <span>© 2026 AI 비밀 레시피</span>
+    <a href="../">← 전체 리포트 보기</a>
+  </footer>
+
+  <script>
+    (function () {
+      try { const t = localStorage.getItem("theme"); if (t) document.documentElement.setAttribute("data-theme", t); } catch (e) {}
+    })();
+  </script>
+  <script src="../assets/article.js?v=20261023g"></script>

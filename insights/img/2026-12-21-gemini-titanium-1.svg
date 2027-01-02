@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" role="img" aria-label="공개 모델과 접근 제한 모델의 차이">
+  <rect x="0" y="0" width="720" height="360" rx="16" fill="#f4f6fb"/>
+  <text x="360" y="40" text-anchor="middle" font-size="20" font-weight="700" fill="#1b1b1f">같은 AI 모델, 누가 쓸 수 있나</text>
+  <rect x="40" y="70" width="290" height="250" rx="14" fill="#e5f4ec" stroke="#1f8a5b" stroke-width="2"/>
+  <text x="185" y="106" text-anchor="middle" font-size="18" font-weight="700" fill="#14583a">공개 API 모델</text>
+  <text x="185" y="140" text-anchor="middle" font-size="15" fill="#1b1b1f">누구나 가입 후 호출</text>
+  <text x="185" y="170" text-anchor="middle" font-size="15" fill="#1b1b1f">일반 코딩·문서 작업</text>
+  <text x="185" y="200" text-anchor="middle" font-size="15" fill="#1b1b1f">입문자도 바로 실험</text>
+  <text x="185" y="240" text-anchor="middle" font-size="13" fill="#4a4a52">예: 일반 Gemini 모델</text>
+  <rect x="390" y="70" width="290" height="250" rx="14" fill="#fbeae6" stroke="#c2412d" stroke-width="2"/>
+  <text x="535" y="106" text-anchor="middle" font-size="18" font-weight="700" fill="#7a2a1b">심사 통과 파트너 전용</text>
+  <text x="535" y="140" text-anchor="middle" font-size="15" fill="#1b1b1f">보안 기업·정부·핵심 인프라</text>
+  <text x="535" y="170" text-anchor="middle" font-size="15" fill="#1b1b1f">취약점 찾기·패치 특화</text>
+  <text x="535" y="200" text-anchor="middle" font-size="15" fill="#1b1b1f">일반 개발자는 사용 불가</text>
+  <text x="535" y="240" text-anchor="middle" font-size="13" fill="#4a4a52">예: Gemini Titanium</text>
+  <text x="360" y="346" text-anchor="middle" font-size="13" fill="#4a4a52">출처 글을 바탕으로 다시 그림</text>
+</svg>

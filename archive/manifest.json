@@ -1,0 +1,44 @@
+{
+  "v": 1,
+  "lists": {
+    "posts": {
+      "count": 68,
+      "days": 28,
+      "files": [
+        {
+          "file": "archive/posts-2026.json",
+          "count": 68,
+          "days": 28,
+          "from": "2026-10-19",
+          "to": "2026-11-28"
+        }
+      ]
+    },
+    "insights": {
+      "count": 34,
+      "days": 34,
+      "files": [
+        {
+          "file": "archive/insights-2026.json",
+          "count": 34,
+          "days": 34,
+          "from": "2026-10-20",
+          "to": "2026-12-02"
+        }
+      ]
+    },
+    "papers": {
+      "count": 27,
+      "days": 27,
+      "files": [
+        {
+          "file": "archive/papers-2026.json",
+          "count": 27,
+          "days": 27,
+          "from": "2026-10-20",
+          "to": "2026-11-29"
+        }
+      ]
+    }
+  }
+}

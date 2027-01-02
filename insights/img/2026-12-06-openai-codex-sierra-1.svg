@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 320" role="img" aria-label="에이전트 하네스 개념도">
+  <style>
+    text { font-family: Pretendard, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; }
+    .t { font-size: 15px; fill: #1b1b1f; }
+    .s { font-size: 12.5px; fill: #3d3d46; }
+    .h { font-size: 14px; font-weight: 700; fill: #1b1b1f; }
+    .line { stroke: #62626b; stroke-width: 2; fill: none; marker-end: url(#arr); }
+  </style>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#62626b"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="720" height="320" fill="#f4f6fb" rx="14"/>
+
+  <!-- 사람 -->
+  <rect x="24" y="118" width="140" height="84" rx="12" fill="#e8eefe" stroke="#2f5bea" stroke-width="1.5"/>
+  <text x="94" y="150" text-anchor="middle" class="h">개발자</text>
+  <text x="94" y="173" text-anchor="middle" class="s">목표 지정 · 계획 승인</text>
+
+  <!-- 하네스 -->
+  <rect x="210" y="40" width="300" height="240" rx="14" fill="#ffffff" stroke="#2f5bea" stroke-width="2"/>
+  <text x="360" y="68" text-anchor="middle" class="h">하네스 (Codex app server)</text>
+  <text x="360" y="88" text-anchor="middle" class="s">모델을 감싸는 운영 소프트웨어</text>
+  <rect x="232" y="106" width="256" height="46" rx="8" fill="#e5f4ec" stroke="#1f8a5b"/>
+  <text x="360" y="134" text-anchor="middle" class="t">도구 · MCP 연결 · 스킬 관리</text>
+  <rect x="232" y="164" width="256" height="46" rx="8" fill="#e5f4ec" stroke="#1f8a5b"/>
+  <text x="360" y="192" text-anchor="middle" class="t">스레드 시작·중지 · 작업 조정</text>
+  <rect x="232" y="222" width="256" height="40" rx="8" fill="#e5f4ec" stroke="#1f8a5b"/>
+  <text x="360" y="247" text-anchor="middle" class="t">권한 · 샌드박스 (회사 데이터 분리)</text>
+
+  <!-- 모델 -->
+  <rect x="558" y="40" width="140" height="110" rx="12" fill="#fbf1e6" stroke="#b8802b" stroke-width="1.5"/>
+  <text x="628" y="78" text-anchor="middle" class="h">모델</text>
+  <text x="628" y="100" text-anchor="middle" class="s">생각하고 답을 고르는</text>
+  <text x="628" y="118" text-anchor="middle" class="s">두뇌 역할</text>
+
+  <!-- 서브 에이전트 -->
+  <rect x="558" y="170" width="140" height="110" rx="12" fill="#f1ecfc" stroke="#7849d1" stroke-width="1.5"/>
+  <text x="628" y="206" text-anchor="middle" class="h">서브 에이전트</text>
+  <text x="628" y="228" text-anchor="middle" class="s">일을 나눠 병렬로</text>
+  <text x="628" y="246" text-anchor="middle" class="s">PR 여러 개 작성</text>
+
+  <path class="line" d="M166 160 L206 160"/>
+  <path class="line" d="M516 95 L554 95"/>
+  <path class="line" d="M516 225 L554 225"/>
+  <text x="186" y="152" text-anchor="middle" class="s">지시</text>
+</svg>

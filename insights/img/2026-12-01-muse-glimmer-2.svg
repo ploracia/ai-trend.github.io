@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" role="img" aria-label="Muse Glimmer 메모리 용량 비교 막대그래프">
+  <rect x="0" y="0" width="720" height="300" rx="12" fill="#f7f6f2"/>
+  <g font-family="Pretendard, Apple SD Gothic Neo, Malgun Gothic, sans-serif" font-size="15" fill="#1b1b1f">
+    <text x="30" y="40" font-weight="700">메모리 용량 비교 (Meta 발표 수치, 1GB = 8px)</text>
+
+    <text x="30" y="98">원본 (전체 정밀도)</text>
+    <rect x="200" y="78" width="440" height="30" rx="6" fill="#c9d6fb" stroke="#2f5bea"/>
+    <text x="210" y="98" font-size="14" font-weight="700">55GB 이상</text>
+
+    <text x="30" y="158">양자화 후</text>
+    <rect x="200" y="138" width="160" height="30" rx="6" fill="#bfe6d2" stroke="#1f8a5b"/>
+    <text x="210" y="158" font-size="14" font-weight="700">20GB 미만</text>
+
+    <line x1="392" y1="62" x2="392" y2="232" stroke="#62626b" stroke-dasharray="6 4"/>
+    <text x="392" y="252" text-anchor="middle" font-size="14">24GB</text>
+    <line x1="456" y1="62" x2="456" y2="232" stroke="#62626b" stroke-dasharray="2 4"/>
+    <text x="456" y="272" text-anchor="middle" font-size="14">32GB</text>
+
+    <text x="30" y="230" font-size="13" fill="#62626b">점선: 소비자용 GPU 메모리 기준선</text>
+  </g>
+</svg>

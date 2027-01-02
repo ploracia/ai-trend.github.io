@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 380" role="img" aria-label="메인 대화 흐름과 브랜치 작업 흐름의 관계">
+  <rect x="0" y="0" width="720" height="380" rx="16" fill="#f4f6fb"/>
+  <text x="360" y="36" text-anchor="middle" font-size="19" font-weight="700" fill="#1b1b1f">메인 대화는 멈추지 않고, 작업은 브랜치로</text>
+  <rect x="30" y="90" width="170" height="200" rx="12" fill="#2f5bea"/>
+  <text x="115" y="130" text-anchor="middle" font-size="16" font-weight="700" fill="#ffffff">사용자</text>
+  <text x="115" y="165" text-anchor="middle" font-size="14" fill="#ffffff">음성·화면·카메라</text>
+  <text x="115" y="190" text-anchor="middle" font-size="14" fill="#ffffff">계속 입력</text>
+  <rect x="275" y="90" width="170" height="200" rx="12" fill="#e8eefe" stroke="#2f5bea" stroke-width="2"/>
+  <text x="360" y="130" text-anchor="middle" font-size="16" font-weight="700" fill="#1b1b1f">메인 대화 흐름</text>
+  <text x="360" y="165" text-anchor="middle" font-size="14" fill="#1b1b1f">듣고 말하기 계속</text>
+  <text x="360" y="190" text-anchor="middle" font-size="14" fill="#1b1b1f">필요할 때만 끼어듦</text>
+  <rect x="520" y="50" width="170" height="120" rx="12" fill="#e5f4ec" stroke="#1f8a5b" stroke-width="2"/>
+  <text x="605" y="88" text-anchor="middle" font-size="15" font-weight="700" fill="#14583a">짧은 브랜치</text>
+  <text x="605" y="115" text-anchor="middle" font-size="13" fill="#1b1b1f">도구 호출을 바로 처리</text>
+  <rect x="520" y="210" width="170" height="120" rx="12" fill="#fff4dc" stroke="#b07a10" stroke-width="2"/>
+  <text x="605" y="248" text-anchor="middle" font-size="15" font-weight="700" fill="#5c3e05">긴 백엔드 작업</text>
+  <text x="605" y="275" text-anchor="middle" font-size="13" fill="#1b1b1f">결과를 나중에 합침</text>
+  <path d="M200 190 L275 190" stroke="#4a4a52" stroke-width="2.5" fill="none" marker-end="url(#a)"/>
+  <path d="M445 150 L520 110" stroke="#4a4a52" stroke-width="2.5" fill="none" marker-end="url(#a)"/>
+  <path d="M445 230 L520 260" stroke="#4a4a52" stroke-width="2.5" fill="none" marker-end="url(#a)"/>
+  <path d="M520 100 L445 170" stroke="#1f8a5b" stroke-width="2" stroke-dasharray="6 4" fill="none" marker-end="url(#a)"/>
+  <path d="M520 265 L445 215" stroke="#b07a10" stroke-width="2" stroke-dasharray="6 4" fill="none" marker-end="url(#a)"/>
+  <text x="360" y="352" text-anchor="middle" font-size="13" fill="#4a4a52">실선: 요청 전달 · 점선: 결과가 대화로 돌아옴</text>
+  <defs><marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#4a4a52"/></marker></defs>
+</svg>

@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 340" role="img" aria-label="입력 토큰이 라우터를 거쳐 일부 전문가만 활성화되고 출력으로 나가는 흐름">
+  <style>
+    .t { font: 600 16px sans-serif; fill: #1b1b1f; }
+    .s { font: 13px sans-serif; fill: #62626b; }
+    .lbl { font: 600 14px sans-serif; fill: #1b1b1f; }
+    .box { fill: #e8eefe; stroke: #2f5bea; stroke-width: 1.5; }
+    .hot { fill: #2f5bea; stroke: #2f5bea; }
+    .hottxt { font: 600 14px sans-serif; fill: #ffffff; }
+    .cold { fill: none; stroke: #9a9aa5; stroke-dasharray: 4 3; }
+    .arr { stroke: #62626b; stroke-width: 1.5; fill: none; marker-end: url(#a); }
+    @media (prefers-color-scheme: dark) {
+      .t, .lbl { fill: #ececf0; } .s { fill: #9a9aa5; }
+      .box { fill: #1f2640; stroke: #7c9cff; } .hot { fill: #7c9cff; stroke: #7c9cff; } .hottxt { fill: #111214; }
+      .cold { stroke: #62626b; } .arr { stroke: #9a9aa5; }
+    }
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#62626b"/>
+    </marker>
+  </defs>
+  <text class="t" x="40" y="34">Xing4.1-Preview가 한 토큰을 처리하는 순서</text>
+
+  <rect class="box" x="30" y="120" width="120" height="60" rx="10"/>
+  <text class="lbl" x="90" y="156" text-anchor="middle">입력 토큰</text>
+
+  <rect class="box" x="190" y="120" width="130" height="60" rx="10"/>
+  <text class="lbl" x="255" y="148" text-anchor="middle">라우터</text>
+  <text class="s" x="255" y="167" text-anchor="middle">전문가 고르기</text>
+
+  <rect class="hot" x="370" y="96" width="150" height="46" rx="10"/>
+  <text class="hottxt" x="445" y="124" text-anchor="middle">전문가 A · 활성</text>
+  <rect class="cold" x="370" y="152" width="150" height="46" rx="10"/>
+  <text class="s" x="445" y="180" text-anchor="middle">나머지 전문가 · 꺼짐</text>
+
+  <rect class="box" x="560" y="120" width="130" height="60" rx="10"/>
+  <text class="lbl" x="625" y="156" text-anchor="middle">출력 토큰</text>
+
+  <line class="arr" x1="150" y1="150" x2="186" y2="150"/>
+  <line class="arr" x1="320" y1="140" x2="366" y2="120"/>
+  <line class="arr" x1="320" y1="162" x2="366" y2="174"/>
+  <line class="arr" x1="520" y1="120" x2="556" y2="150"/>
+
+  <text class="s" x="40" y="250">라우터가 고른 소수의 전문가만 계산하므로, 전체 285B 중 토큰당 약 17B가 움직입니다.</text>
+  <text class="s" x="40" y="272">학습은 MindSpore 프레임워크로 8,192개 Ascend 910C에서 진행됐다고 모델 카드에 적혀 있습니다.</text>
+  <text class="s" x="40" y="312">출처 모델 카드를 바탕으로 다시 그림 · 전문가 수는 모델 카드에 명시되지 않음</text>
+</svg>

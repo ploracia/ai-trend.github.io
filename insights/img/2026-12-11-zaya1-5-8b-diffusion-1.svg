@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 320" role="img" aria-label="기존 방식은 토큰을 하나씩 만들고, ZAYA1.5는 7개를 초안으로 만든 뒤 한꺼번에 검증한다">
+  <rect x="0" y="0" width="720" height="320" fill="#808a9c" fill-opacity="0.08"/>
+  <text x="24" y="34" font-size="17" font-weight="700" fill="#5a6378">한 번에 몇 토큰을 내는가</text>
+
+  <text x="24" y="78" font-size="14" font-weight="600" fill="#5a6378">기존 자동회귀 방식</text>
+  <g font-size="13" text-anchor="middle">
+    <rect x="24" y="90" width="80" height="36" rx="8" fill="#4a7bd6"/><text x="64" y="113" fill="#ffffff">토큰 1</text>
+    <rect x="116" y="90" width="80" height="36" rx="8" fill="#4a7bd6"/><text x="156" y="113" fill="#ffffff">토큰 2</text>
+    <rect x="208" y="90" width="80" height="36" rx="8" fill="#4a7bd6"/><text x="248" y="113" fill="#ffffff">토큰 3</text>
+    <rect x="300" y="90" width="80" height="36" rx="8" fill="#4a7bd6"/><text x="340" y="113" fill="#ffffff">토큰 4</text>
+  </g>
+  <text x="24" y="150" font-size="13" fill="#5a6378">모델을 한 번 돌릴 때마다 토큰 1개씩 나온다</text>
+
+  <text x="24" y="196" font-size="14" font-weight="600" fill="#2f8a5f">ZAYA1.5 (자기 추측 확산 디코딩)</text>
+  <g font-size="13" text-anchor="middle">
+    <rect x="24" y="208" width="48" height="36" rx="8" fill="#2f9e6b"/><text x="48" y="231" fill="#ffffff">초안</text>
+    <rect x="80" y="208" width="48" height="36" rx="8" fill="#2f9e6b"/><text x="104" y="231" fill="#ffffff">초안</text>
+    <rect x="136" y="208" width="48" height="36" rx="8" fill="#2f9e6b"/><text x="160" y="231" fill="#ffffff">초안</text>
+    <rect x="192" y="208" width="48" height="36" rx="8" fill="#2f9e6b"/><text x="216" y="231" fill="#ffffff">초안</text>
+    <rect x="248" y="208" width="48" height="36" rx="8" fill="#2f9e6b"/><text x="272" y="231" fill="#ffffff">…</text>
+  </g>
+  <text x="24" y="268" font-size="13" fill="#5a6378">한 번의 연산에서 초안 7개를 만들고, 앞 단계 초안을 한 번에 검증한다</text>
+  <text x="24" y="292" font-size="12" fill="#808a9c">수치는 Zyphra 발표 기준, 최대 2.1배 빠른 디코딩</text>
+</svg>

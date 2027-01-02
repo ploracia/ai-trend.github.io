@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mistral 5 Nano·Flash: 저장 크기와 계산량을 나눠 보기 | AI 비밀 레시피</title>
+  <meta name="description" content="Mistral이 12월 17일 공개한 오픈 웨이트 모델 Nano·Flash를 입문 개발자 관점에서 정리했다." />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <style>
+    :root {
+      --bg: #f7f6f2; --surface: #ffffff; --text: #1b1b1f; --muted: #62626b; --line: #e3e1da;
+      --accent: #2f5bea; --accent-soft: #e8eefe; --pos: #1f8a5b; --pos-soft: #e5f4ec; --neg: #c2412d; --neg-soft: #fbeae6;
+      --radius: 14px;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #111214; --surface: #1a1b1f; --text: #ececf0; --muted: #9a9aa5; --line: #2c2d33;
+        --accent: #7c9cff; --accent-soft: #1f2640; --pos: #4cc38a; --pos-soft: #16291f; --neg: #f0806c; --neg-soft: #2e1b17;
+      }
+    }
+    :root[data-theme="dark"] {
+      --bg: #111214; --surface: #1a1b1f; --text: #ececf0; --muted: #9a9aa5; --line: #2c2d33;
+      --accent: #7c9cff; --accent-soft: #1f2640; --pos: #4cc38a; --pos-soft: #16291f; --neg: #f0806c; --neg-soft: #2e1b17;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; background: var(--bg); color: var(--text);
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      line-height: 1.8; -webkit-font-smoothing: antialiased; word-break: keep-all;
+    }
+    a { color: var(--accent); }
+    header.site { border-bottom: 1px solid var(--line); background: var(--bg); position: sticky; top: 0; z-index: 10; }
+    header.site .in { max-width: 760px; margin: 0 auto; padding: 0 20px; height: 56px; display: flex; align-items: center; justify-content: space-between; }
+    .logo { font-weight: 800; color: var(--text); text-decoration: none; display: flex; gap: 8px; align-items: center; }
+    .logo-mark { width: 24px; height: 24px; border-radius: 7px; background: var(--accent); color: #fff; display: grid; place-items: center; font-size: 12px; }
+    .back { font-size: 14px; color: var(--muted); text-decoration: none; }
+    .back:hover { color: var(--text); }
+
+    article { max-width: 760px; margin: 0 auto; padding: 48px 20px 64px; }
+    .eyebrow { display: inline-block; font-size: 13px; font-weight: 600; color: var(--accent); background: var(--accent-soft); padding: 4px 10px; border-radius: 999px; }
+    h1 { font-size: clamp(28px, 5vw, 40px); line-height: 1.25; letter-spacing: -0.03em; margin: 16px 0 12px; }
+    .byline { color: var(--muted); font-size: 14px; display: flex; gap: 14px; flex-wrap: wrap; }
+    .lead { font-size: 18px; color: var(--muted); margin: 24px 0 8px; }
+
+    .toc { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 22px; margin: 28px 0 8px; }
+    .toc b { font-size: 14px; }
+    .toc ol { margin: 8px 0 0; padding-left: 20px; columns: 2; column-gap: 28px; font-size: 14px; }
+    .toc a { color: var(--text); text-decoration: none; }
+    .toc a:hover { color: var(--accent); }
+    @media (max-width: 560px) { .toc ol { columns: 1; } }
+
+    h2 { font-size: 23px; letter-spacing: -0.02em; margin: 52px 0 14px; padding-top: 8px; scroll-margin-top: 72px; }
+    h2 .no { color: var(--accent); margin-right: 8px; font-variant-numeric: tabular-nums; }
+    h3 { font-size: 17.5px; margin: 28px 0 8px; }
+    p { margin: 0 0 14px; font-size: 16.5px; }
+    ul, ol { padding-left: 22px; }
+    li { margin: 6px 0; font-size: 16px; }
+    strong { font-weight: 700; }
+
+    .callout { background: var(--accent-soft); border-radius: 12px; padding: 16px 18px; margin: 18px 0; font-size: 15.5px; }
+    .callout b { display: block; margin-bottom: 4px; }
+
+    table { width: 100%; border-collapse: collapse; font-size: 14.5px; margin: 12px 0 18px; background: var(--surface); border-radius: 12px; overflow: hidden; border: 1px solid var(--line); }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { font-size: 13px; color: var(--muted); font-weight: 600; background: var(--bg); }
+    tr:last-child td { border-bottom: 0; }
+    .tbl { overflow-x: auto; }
+
+    .summary3 { background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 12px; padding: 16px 20px; margin: 24px 0 12px; }
+    .summary3 b { display: block; font-size: 14px; color: var(--accent); margin-bottom: 6px; }
+    .summary3 ol { margin: 0; padding-left: 20px; }
+    .summary3 li { font-size: 16px; margin: 4px 0; }
+    .newsbox { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: baseline; font-size: 14px; color: var(--muted); background: var(--bg); border: 1px dashed var(--line); border-radius: 10px; padding: 10px 14px; margin: 0 0 8px; }
+    .newsbox .lbl { font-weight: 700; color: var(--text); }
+    .newsbox .what { color: var(--text); flex: 1 1 260px; }
+
+    .conclusion { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px 24px; }
+    .conclusion p:last-child { margin-bottom: 0; }
+    .refs { font-size: 14.5px; }
+    .refs li { word-break: break-all; }
+    .refs .src { color: var(--muted); font-size: 13px; }
+
+    footer { max-width: 760px; margin: 0 auto; padding: 24px 20px 48px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+    footer a { color: var(--muted); }
+
+    .cats { display: flex; flex-wrap: wrap; gap: 6px 8px; align-items: center; margin: 14px 0 0; font-size: 13px; color: var(--muted); }
+    .cats .lbl { font-weight: 700; margin-right: 2px; }
+    .cats a { font-size: 12.5px; font-weight: 600; text-decoration: none; color: var(--text); border: 1px solid var(--line); background: var(--surface); border-radius: 6px; padding: 2px 8px; }
+    .cats a:hover { border-color: var(--accent); color: var(--accent); }
+    .cats .sep { width: 10px; }
+    figure.fig { margin: 22px 0; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+    figure.fig img, figure.fig svg { display: block; width: 100%; height: auto; }
+    figure.fig figcaption { font-size: 13.5px; color: var(--muted); padding: 10px 16px; border-top: 1px solid var(--line); }
+    figure.fig figcaption .credit { display: block; font-size: 12px; margin-top: 2px; }
+    .buzz { display: grid; gap: 10px; margin: 14px 0; }
+    .buzz div { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px; font-size: 15px; }
+    .buzz .who { display: block; font-size: 12.5px; color: var(--muted); margin-top: 4px; }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  </style>
+  <link rel="stylesheet" href="../assets/article.css?v=20261023i" />
+</head>
+<body>
+  <header class="site">
+    <div class="in">
+      <a class="logo" href="../#insights"><span class="logo-mark">AI</span>AI 비밀 레시피</a>
+      <a class="back" href="../#insights">← 인사이트 목록</a>
+    </div>
+  </header>
+
+  <article>
+    <h1>Mistral 5 Nano·Flash: 저장 크기와 계산량을 나눠 보기</h1>
+    <div class="byline"><span><time datetime="2026-12-18T16:17:00+09:00">2026.12.18 16:17 KST</time></span><span>읽는 시간 약 6분</span></div>
+    <div class="cats">
+      <span class="lbl">나라</span>
+      <a href="../#insights/country/프랑스">프랑스</a>
+      <a href="../#insights/country/미국">미국</a>
+      <span class="sep"></span>
+      <span class="lbl">기업</span>
+      <a href="../#insights/company/Mistral%20AI">Mistral AI</a>
+      <a href="../#insights/company/NVIDIA">NVIDIA</a>
+      <a href="../#insights/company/Hugging%20Face">Hugging Face</a>
+    </div>
+
+    <div class="summary3">
+      <b>3줄 요약</b>
+      <ol>
+        <li>Mistral이 12월 17일 오픈 웨이트 모델 Mistral 5 Nano(전체 95B·활성 7B)와 Flash(전체 422B·활성 24B)를 미리보기로 공개했다.</li>
+        <li>Nano는 H100급 GPU 한 장에서 돌아간다고 밝혔고, Flash는 1M 토큰 컨텍스트를 모델 카드에 적었다. 둘 다 미리보기 가격으로 API를 연다.</li>
+        <li>입문 개발자에게는 "모델 파일 크기"와 "답변 한 번의 계산량"이 다르다는 것을 보여 주는 좋은 예다. 라이선스와 자체 발표 수치는 따로 확인해야 한다.</li>
+      </ol>
+    </div>
+    <div class="newsbox"><span class="lbl">다룬 모델</span><span class="what">Mistral 5 Nano · Mistral 5 Flash</span><span>근거 글 3개 + 공식 블로그·모델 카드</span></div>
+
+    <p class="lead">2026년 12월 17일, 프랑스의 Mistral AI가 오픈 웨이트 모델 두 개를 내놓았다. 이름은 Mistral 5 Nano와 Mistral 5 Flash이고, 커뮤니티에서는 NVIDIA와 함께 만든 계열이라 "NemoChonk"라는 별명으로도 불린다. 중국 오픈 모델이 주도하던 흐름에 맞서는 모델이라는 보도가 많았다. 이 글에서는 두 모델이 무엇이 다른지, 그리고 입문 개발자가 어디를 먼저 확인해야 하는지 정리한다.</p>
+
+    <nav class="toc">
+      <b>목차</b>
+      <ol>
+        <li><a href="#s1">한눈에 보기</a></li>
+        <li><a href="#s2">어떻게 동작하나요</a></li>
+        <li><a href="#s3">왜 지금 화제인가요</a></li>
+        <li><a href="#s4">관련 나라·기업</a></li>
+        <li><a href="#s5">기존 방식과 무엇이 다른가</a></li>
+        <li><a href="#s6">직접 해 보기</a></li>
+        <li><a href="#s7">주의할 점과 한계</a></li>
+        <li><a href="#s8">정리</a></li>
+        <li><a href="#s9">참고한 글</a></li>
+      </ol>
+    </nav>
+
+    <h2 id="s1"><span class="no">01</span>한눈에 보기</h2>
+    <p>모델 크기를 말할 때 파라미터(매개변수)라는 단어를 쓴다. 파라미터는 모델이 학습으로 익힌 숫자들이고, 쉽게 말해 모델의 "기억 칸"이다. 그런데 이 숫자가 두 가지 의미로 쓰인다. 하나는 모델 파일 전체에 들어 있는 양이다. 도서관에 꽂힌 책 전부라고 생각하면 된다. 다른 하나는 답변 한 번에 실제로 계산에 쓰이는 양이다. 질문 하나를 풀 때 펼쳐 보는 책 몇 권에 해당한다.</p>
+    <p>Mistral 5 두 모델은 이 차이를 숫자로 보여 준다. Nano는 전체 약 95B(950억) 중 활성 7B(70억)를, Flash는 전체 약 422B 중 활성 24B를 쓴다고 밝혔다. "활성"이라는 표기로 보아 일부 전문가 모듈만 골라 쓰는 혼합 전문가(MoE) 구조로 보인다. 다만 전문가가 몇 개인지 같은 내부 구조는 제가 확인한 공식 자료에 없어서 여기서는 적지 않는다.</p>
+    <figure class="fig">
+      <img src="img/2026-12-18-mistral-5-nano-flash-1.svg" alt="Nano는 전체 95B 중 활성 7B, Flash는 전체 422B 중 활성 24B를 막대로 비교한 개념도" />
+      <figcaption>그림 1. 저장된 전체 양과 한 번에 쓰는 활성 양은 다르다. 막대 길이는 실제 비율을 따른 개념도다.<span class="credit">출처 글을 바탕으로 다시 그림</span></figcaption>
+    </figure>
+    <div class="callout"><b>용어 풀이</b>
+      · <strong>오픈 웨이트</strong>: 학습된 가중치 파일을 누구나 내려받아 쓸 수 있게 공개한 모델. 오픈소스 소프트웨어와 달리 학습 데이터까지 공개된 것은 아니다.<br/>
+      · <strong>미리보기(Preview)</strong>: 정식 출시 전 시험 버전. 성능과 가격이 바뀔 수 있다.<br/>
+      · <strong>컨텍스트 윈도우</strong>: 모델이 한 번에 읽을 수 있는 글의 길이. 1M은 약 100만 토큰이다.
+    </div>
+
+    <h2 id="s2"><span class="no">02</span>어떻게 동작하나요</h2>
+    <p>큰 흐름은 네 단계다. 먼저 질문이 들어온다. 그다음 라우터라는 부분이 이 질문에 어떤 전문가 모듈이 맞는지 고른다. 선택된 일부만 계산되고, 마지막으로 답변이 토큰(짧은 글자 조각) 단위로 나온다. 전체 가중치를 매번 다 계산하지 않으니, 저장 크기가 커도 답변 한 번의 비용은 활성 크기에 가깝게 줄어든다.</p>
+    <p>그래서 Flash는 422B급 지식을 담고 있으면서도 24B급 계산량으로 돈다고 설명할 수 있다. 반대로 Nano는 파일 크기 자체가 작아 GPU 한 장에 올라간다는 점이 실용적이다. 다만 실제 속도와 메모리는 서빙 방식과 양자화(수치 정밀도를 낮추는 기법)에 따라 달라지므로, 숫자는 공식 모델 카드에서 확인하는 것이 안전하다.</p>
+    <figure class="fig">
+      <img src="img/2026-12-18-mistral-5-nano-flash-2.svg" alt="질문이 들어와 라우터가 전문가를 고르고, 일부만 계산한 뒤 답변이 나오는 흐름도" />
+      <figcaption>그림 2. 요청 한 번이 처리되는 개념 흐름. 세부 구조는 공식 자료로 따로 확인해야 한다.<span class="credit">출처 글을 바탕으로 다시 그림</span></figcaption>
+    </figure>
+
+    <h2 id="s3"><span class="no">03</span>왜 지금 화제인가요</h2>
+    <p>가장 크게 화제가 된 지점은 두 가지다. 하나는 미국과 중국 모델이 오픈 웨이트 시장을 양분하는 상황에서 유럽 기업이 다시 강한 오픈 모델을 낸 것이다. TechCrunch는 이를 중국 오픈 AI의 우위에 도전하는 움직임으로 보도했다. 다른 하나는 "작은 모델을 싸게"라는 방향이다. Nano는 가격과 하드웨어 요구를 낮춰 개인 개발자와 소규모 팀이 직접 돌려 볼 수 있다는 점이 반응을 모았다.</p>
+    <div class="buzz">
+      <div>중국 오픈 모델의 우위에 맞서는 두 모델이라는 프레임으로 보도됐다.<span class="who"><a href="https://techcrunch.com/2026/12/17/mistral-takes-aim-at-chinas-open-ai-dominance-with-two-new-models/">TechCrunch</a> · 12.18 03:29 (KST 환산)</span></div>
+      <div>Artificial Analysis의 지능 지수 순위가 인용됐다. Flash가 오픈 웨이트 모델 중 상위권이고 Nano는 그다음이라는 내용이다. 다만 다른 글은 이 수치가 독립적으로 검증되지 않았다고 짚는다. 그래서 순위는 참고용으로만 본다.<span class="who"><a href="https://www.theneuron.ai/news/mistral-5-nano-flash-powerful-ai-lower-costs/">The Neuron</a> · 12.18 14:08</span></div>
+      <div>입문자 관점에서 Nano는 GPU 한 장, Flash는 여러 장이 필요하다는 점을 짚고, 미리보기 가격과 라이선스 조건을 먼저 보라고 권한다.<span class="who"><a href="https://dev.to/michael_hensel/mistral-5-nano-and-flash-what-they-are-who-theyre-for-and-what-they-cost-4l36">dev.to (Michael H.)</a> · 12.18 12:39</span></div>
+    </div>
+
+    <h2 id="s4"><span class="no">04</span>관련 나라·기업</h2>
+    <div class="tbl"><table>
+      <thead><tr><th>구분</th><th>이름</th><th>어떤 관련이 있나</th></tr></thead>
+      <tbody>
+        <tr><td>기업</td><td>Mistral AI (프랑스)</td><td>두 모델을 공개하고 사후 학습(post-training)을 맡았다. 공식 블로그를 통해 발표했다.</td></tr>
+        <tr><td>기업</td><td>NVIDIA (미국)</td><td>Nemotron Coalition을 통해 사전 학습에 협력했고, 학습 인프라와 플랫폼을 제공했다.</td></tr>
+        <tr><td>기업</td><td>Hugging Face (미국)</td><td>모델 가중치와 모델 카드를 배포하는 곳이다. 개발자가 파일을 내려받는 출발점이다.</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2 id="s5"><span class="no">05</span>기존 방식과 무엇이 다른가</h2>
+    <p>보통 상위 모델은 API로만 쓰고 가중치는 공개하지 않는다. Mistral 5는 가중치를 공개하고, 같은 모델을 API로도 제공한다. 내 서버에서 돌릴지, 클라우드 API를 쓸지 고를 수 있다는 뜻이다.</p>
+    <div class="tbl"><table>
+      <thead><tr><th>비교 항목</th><th>일반적인 상위 모델 API</th><th>Mistral 5 Nano · Flash</th></tr></thead>
+      <tbody>
+        <tr><td>가중치 공개</td><td>보통 비공개</td><td>공개 (조건부 라이선스)</td></tr>
+        <tr><td>실행 방법</td><td>제공사 API 호출</td><td>직접 GPU에 올리기 또는 API 호출</td></tr>
+        <tr><td>하드웨어 요구</td><td>직접 준비할 필요 없음</td><td>Nano: Hopper GPU 1장 / Flash: H100 8장, H200 4장 등</td></tr>
+        <tr><td>API 가격 (미리보기, 100만 토큰당 입력/출력)</td><td>모델마다 다름</td><td>Flash $0.21 / $0.60, Nano $0.105 / $0.30</td></tr>
+        <tr><td>컨텍스트</td><td>모델마다 다름</td><td>Flash 1M 토큰 (모델 카드 기준). Nano는 확인하지 못함</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2 id="s6"><span class="no">06</span>직접 해 보기</h2>
+    <p>오늘 당장 할 수 있는 첫 걸음은 코드를 돌리는 것보다 자료를 읽는 것이다. 공식 문서에서 확인한 명령이나 코드가 아직 없으므로 아래 순서만 따라 간다.</p>
+    <ol>
+      <li><strong>모델 카드 열기.</strong> Hugging Face에서 Mistral 5 Flash 미리보기 모델 카드를 열고, 하드웨어 요구와 라이선스 문단을 찾아 읽는다.</li>
+      <li><strong>내 GPU 확인.</strong> 가지고 있는 GPU의 메모리 용량을 보고, Nano를 올릴 수 있는지 판단한다. 메모리 요구는 카드에 적힌 권장치와 비교한다.</li>
+      <li><strong>API 요금 계산.</strong> 내 서비스가 하루에 주고받을 토큰 수를 대략 적고, 미리보기 가격으로 한 달 비용을 계산해 본다.</li>
+      <li><strong>작은 질문 세 개 보내기.</strong> 공식 API 문서의 예제 형식을 따라, 코드 생성·요약·문서 질의 세 가지를 같은 모델로 비교해 본다.</li>
+    </ol>
+
+    <h2 id="s7"><span class="no">07</span>주의할 점과 한계</h2>
+    <ul>
+      <li><strong>미리보기 상태다.</strong> 모델 이름과 가격, 성능이 정식 출시 때 바뀔 수 있다. 공식 발표에도 "더 개선이 올 것"이라고 적혀 있다.</li>
+      <li><strong>"오픈"이라고 해서 자유 사용은 아니다.</strong> 라이선스는 Mistral 5 Ecosystem Open-Weight License로, MIT를 수정한 형태다. 모델 서비스(MaaS)를 운영하거나 연매출 10억 달러 이상 조직은 별도 계약이 필요하다. 개인과 작은 팀의 사용은 대체로 허용되지만, 상업 서비스에 넣기 전에 원문을 직접 읽어야 한다.</li>
+      <li><strong>벤치마크는 누가 측정했는지 나눠 봐야 한다.</strong> Artificial Analysis가 측정한 지능 지수 Flash 40.4는 제3자 수치다. 반면 "사내 PR 코딩 평가에서 Flash 77%, Large 4 60%"는 Mistral 내부 평가다. 독립 검증 없이 비교 우위를 단정하면 안 된다.</li>
+      <li><strong>Nano의 세부 수치는 공식 글 중심으로만 확인했다.</strong> Nano 모델 카드는 열어 보지 못했다. Nano의 정확한 컨텍스트 길이와 메모리 요구는 카드에서 다시 확인해야 한다.</li>
+      <li><strong>가격은 경로마다 다를 수 있다.</strong> 공식 글과 일부 외부 글의 OpenRouter 등 경유 가격이 다르게 보도돼 있다. 실제 청구는 공식 요금 페이지 기준으로 계산한다.</li>
+    </ul>
+
+    <h2 id="s8"><span class="no">08</span>정리</h2>
+    <div class="conclusion">
+      <p>Mistral 5 Nano와 Flash는 "모델이 얼마나 큰가"를 두 가지로 나눠 생각하게 만드는 좋은 교재다. 파일 전체 크기와 답변 한 번에 쓰는 계산량은 다르고, 입문 개발자는 이 둘을 구분해야 하드웨어와 비용을 정확히 계산할 수 있다. 오픈 웨이트라는 말에 끌리기 쉽지만, 라이선스 조건과 미리보기 상태를 먼저 읽는 습관이 더 중요하다.</p>
+      <p>오늘 해 볼 일은 간단하다. 모델 카드에서 하드웨어와 라이선스 문단을 읽고, 내 서비스의 한 달 토큰 사용량으로 비용을 한 번 계산해 보자. 그다음에야 직접 돌려 볼지 API로 쓸지 결정하면 된다.</p>
+    </div>
+
+    <h2 id="s9"><span class="no">09</span>참고한 글</h2>
+    <ol class="refs">
+      <li><a href="https://mistral.ai/news/mistral-5/">Mistral 5. Nano and Flash (Mistral 공식 블로그)</a> <span class="src">mistral.ai · 2026.12.17</span></li>
+      <li><a href="https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview">NemoChonk-Flash-422B-A24B-Preview 모델 카드 (Hugging Face)</a> <span class="src">huggingface.co · 2026.12.17 공개 기록</span></li>
+      <li><a href="https://techcrunch.com/2026/12/17/mistral-takes-aim-at-chinas-open-ai-dominance-with-two-new-models/">Mistral takes aim at China's open AI dominance with two new models (TechCrunch)</a> <span class="src">techcrunch.com · 2026.12.17</span></li>
+      <li><a href="https://www.theneuron.ai/news/mistral-5-nano-flash-powerful-ai-lower-costs/">Mistral 5 Nano and Flash: Features, Costs, and Benchmarks (The Neuron)</a> <span class="src">theneuron.ai · 2026.12.18</span></li>
+      <li><a href="https://dev.to/michael_hensel/mistral-5-nano-and-flash-what-they-are-who-theyre-for-and-what-they-cost-4l36">Mistral 5 Nano and Flash: What They Are, Who They're For, and What They Cost (dev.to)</a> <span class="src">dev.to · 2026.12.18</span></li>
+    </ol>
+  </article>
+
+  <footer>
+    <span>© 2026 AI 비밀 레시피</span>
+    <a href="../#insights">← 전체 인사이트 보기</a>
+  </footer>
+
+  <script>
+    (function () {
+      try { const t = localStorage.getItem("theme"); if (t) document.documentElement.setAttribute("data-theme", t); } catch (e) {}
+    })();
+  </script>
+  <script src="../assets/article.js?v=20261023g"></script>
+</body>
+</html>

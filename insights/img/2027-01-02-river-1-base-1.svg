@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="전체 파라미터 중 일부만 토큰마다 켜지는 구조">
+  <rect x="0" y="0" width="640" height="360" fill="#eef2fb"/>
+  <text x="320" y="36" text-anchor="middle" font-size="18" font-weight="700" fill="#1b1b1f">전체 파라미터 중 일부만 켜지는 구조</text>
+  <rect x="40" y="60" width="300" height="250" rx="14" fill="#ffffff" stroke="#2f5bea" stroke-width="2"/>
+  <text x="190" y="88" text-anchor="middle" font-size="15" font-weight="700" fill="#2f5bea">전체 파라미터 2.66T</text>
+  <g fill="#c9d4f2">
+    <rect x="62" y="104" width="40" height="40" rx="6"/><rect x="112" y="104" width="40" height="40" rx="6"/><rect x="162" y="104" width="40" height="40" rx="6"/><rect x="212" y="104" width="40" height="40" rx="6"/><rect x="262" y="104" width="40" height="40" rx="6"/>
+    <rect x="62" y="154" width="40" height="40" rx="6"/><rect x="112" y="154" width="40" height="40" rx="6"/><rect x="162" y="154" width="40" height="40" rx="6"/><rect x="212" y="154" width="40" height="40" rx="6"/><rect x="262" y="154" width="40" height="40" rx="6"/>
+    <rect x="62" y="204" width="40" height="40" rx="6"/><rect x="112" y="204" width="40" height="40" rx="6"/><rect x="162" y="204" width="40" height="40" rx="6"/><rect x="212" y="204" width="40" height="40" rx="6"/><rect x="262" y="204" width="40" height="40" rx="6"/>
+  </g>
+  <g fill="#1f8a5b">
+    <rect x="112" y="154" width="40" height="40" rx="6"/><rect x="212" y="204" width="40" height="40" rx="6"/>
+  </g>
+  <text x="190" y="272" text-anchor="middle" font-size="13" fill="#1b1b1f">초록 칸 = 이번 토큰에 켜진 부분</text>
+  <path d="M356 185 L404 185" stroke="#62626b" stroke-width="3" marker-end="url(#arr)"/>
+  <defs><marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#62626b"/></marker></defs>
+  <rect x="412" y="120" width="200" height="130" rx="14" fill="#e5f4ec" stroke="#1f8a5b" stroke-width="2"/>
+  <text x="512" y="152" text-anchor="middle" font-size="15" font-weight="700" fill="#1f8a5b">토큰마다 켜지는 양</text>
+  <text x="512" y="190" text-anchor="middle" font-size="26" font-weight="800" fill="#1b1b1f">약 52.8B</text>
+  <text x="512" y="220" text-anchor="middle" font-size="13" fill="#1b1b1f">보도 기준</text>
+</svg>

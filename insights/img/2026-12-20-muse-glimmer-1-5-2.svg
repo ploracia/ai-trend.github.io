@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 260" role="img" aria-label="입력, 처리, 출력 흐름과 메모리 조건">
+  <g font-family="Pretendard, Malgun Gothic, sans-serif" font-size="15">
+    <rect x="20" y="40" width="170" height="70" rx="12" fill="#e8eefe" stroke="#2f5bea" stroke-width="2"/>
+    <text x="105" y="70" text-anchor="middle" font-weight="700" fill="#1b1b1f">1. 입력</text>
+    <text x="105" y="92" text-anchor="middle" font-size="12.5" fill="#62626b">질문·코드·문서</text>
+    <rect x="275" y="40" width="170" height="70" rx="12" fill="#e8eefe" stroke="#2f5bea" stroke-width="2"/>
+    <text x="360" y="70" text-anchor="middle" font-weight="700" fill="#1b1b1f">2. 로컬 처리</text>
+    <text x="360" y="92" text-anchor="middle" font-size="12.5" fill="#62626b">GPU에서 토큰 계산</text>
+    <rect x="530" y="40" width="170" height="70" rx="12" fill="#e8eefe" stroke="#2f5bea" stroke-width="2"/>
+    <text x="615" y="70" text-anchor="middle" font-weight="700" fill="#1b1b1f">3. 출력</text>
+    <text x="615" y="92" text-anchor="middle" font-size="12.5" fill="#62626b">답변·코드 결과</text>
+    <path d="M195 75 L265 75" stroke="#62626b" stroke-width="2" marker-end="url(#arr)"/>
+    <path d="M450 75 L520 75" stroke="#62626b" stroke-width="2" marker-end="url(#arr)"/>
+    <defs>
+      <marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+        <path d="M0,0 L10,5 L0,10 z" fill="#62626b"/>
+      </marker>
+    </defs>
+    <rect x="20" y="150" width="680" height="90" rx="12" fill="none" stroke="#9a9aa5" stroke-dasharray="5 4"/>
+    <text x="40" y="180" font-weight="700" fill="#1b1b1f">속도를 좌우하는 조건</text>
+    <text x="40" y="205" font-size="13.5" fill="#62626b">· 모델 가중치가 GPU 메모리에 들어가는가 (양자화 INT4 사용 시 더 작아짐)</text>
+    <text x="40" y="226" font-size="13.5" fill="#62626b">· 긴 문맥(최대 100만 토큰)을 쓸 때 KV 캐시 메모리가 충분한가</text>
+  </g>
+</svg>

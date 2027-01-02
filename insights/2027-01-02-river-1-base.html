@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>River-1-Base: 전체 2.66T 중 52.8B만 켜는 오픈 웨이트 모델, 입문 개발자가 알아야 할 것 | AI 비밀 레시피</title>
+  <meta name="description" content="River AI가 12월 31일 공개한 오픈 웨이트 기본 모델 River-1-Base를 입문 개발자 관점에서 정리했습니다. 원문 검증 전 보도 기준 정보입니다." />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <style>
+    :root {
+      --bg: #f7f6f2; --surface: #ffffff; --text: #1b1b1f; --muted: #62626b; --line: #e3e1da;
+      --accent: #2f5bea; --accent-soft: #e8eefe; --pos: #1f8a5b; --pos-soft: #e5f4ec; --neg: #c2412d; --neg-soft: #fbeae6;
+      --radius: 14px;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #111214; --surface: #1a1b1f; --text: #ececf0; --muted: #9a9aa5; --line: #2c2d33;
+        --accent: #7c9cff; --accent-soft: #1f2640; --pos: #4cc38a; --pos-soft: #16291f; --neg: #f0806c; --neg-soft: #2e1b17;
+      }
+    }
+    :root[data-theme="dark"] {
+      --bg: #111214; --surface: #1a1b1f; --text: #ececf0; --muted: #9a9aa5; --line: #2c2d33;
+      --accent: #7c9cff; --accent-soft: #1f2640; --pos: #4cc38a; --pos-soft: #16291f; --neg: #f0806c; --neg-soft: #2e1b17;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; background: var(--bg); color: var(--text);
+      font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      line-height: 1.8; -webkit-font-smoothing: antialiased; word-break: keep-all;
+    }
+    a { color: var(--accent); }
+    header.site { border-bottom: 1px solid var(--line); background: var(--bg); position: sticky; top: 0; z-index: 10; }
+    header.site .in { max-width: 760px; margin: 0 auto; padding: 0 20px; height: 56px; display: flex; align-items: center; justify-content: space-between; }
+    .logo { font-weight: 800; color: var(--text); text-decoration: none; display: flex; gap: 8px; align-items: center; }
+    .logo-mark { width: 24px; height: 24px; border-radius: 7px; background: var(--accent); color: #fff; display: grid; place-items: center; font-size: 12px; }
+    .back { font-size: 14px; color: var(--muted); text-decoration: none; }
+    .back:hover { color: var(--text); }
+
+    article { max-width: 760px; margin: 0 auto; padding: 48px 20px 64px; }
+    .eyebrow { display: inline-block; font-size: 13px; font-weight: 600; color: var(--accent); background: var(--accent-soft); padding: 4px 10px; border-radius: 999px; }
+    h1 { font-size: clamp(28px, 5vw, 40px); line-height: 1.25; letter-spacing: -0.03em; margin: 16px 0 12px; }
+    .byline { color: var(--muted); font-size: 14px; display: flex; gap: 14px; flex-wrap: wrap; }
+    .lead { font-size: 18px; color: var(--muted); margin: 24px 0 8px; }
+
+    .toc { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 22px; margin: 28px 0 8px; }
+    .toc b { font-size: 14px; }
+    .toc ol { margin: 8px 0 0; padding-left: 20px; columns: 2; column-gap: 28px; font-size: 14px; }
+    .toc a { color: var(--text); text-decoration: none; }
+    .toc a:hover { color: var(--accent); }
+    @media (max-width: 560px) { .toc ol { columns: 1; } }
+
+    h2 { font-size: 23px; letter-spacing: -0.02em; margin: 52px 0 14px; padding-top: 8px; scroll-margin-top: 72px; }
+    h2 .no { color: var(--accent); margin-right: 8px; font-variant-numeric: tabular-nums; }
+    h3 { font-size: 17.5px; margin: 28px 0 8px; }
+    p { margin: 0 0 14px; font-size: 16.5px; }
+    ul, ol { padding-left: 22px; }
+    li { margin: 6px 0; font-size: 16px; }
+    strong { font-weight: 700; }
+
+    .callout { background: var(--accent-soft); border-radius: 12px; padding: 16px 18px; margin: 18px 0; font-size: 15.5px; }
+    .callout b { display: block; margin-bottom: 4px; }
+
+    table { width: 100%; border-collapse: collapse; font-size: 14.5px; margin: 12px 0 18px; background: var(--surface); border-radius: 12px; overflow: hidden; border: 1px solid var(--line); }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { font-size: 13px; color: var(--muted); font-weight: 600; background: var(--bg); }
+    tr:last-child td { border-bottom: 0; }
+    .tbl { overflow-x: auto; }
+
+    .timeline { list-style: none; padding: 0; margin: 16px 0; border-left: 2px solid var(--line); }
+    .timeline li { position: relative; padding: 0 0 14px 20px; margin: 0; }
+    .timeline li::before { content: ""; position: absolute; left: -7px; top: 9px; width: 12px; height: 12px; border-radius: 50%; background: var(--accent); }
+    .timeline time { display: block; font-size: 13px; color: var(--muted); font-weight: 600; }
+
+    .actions { display: grid; gap: 12px; margin: 16px 0; }
+    .action { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; }
+    .action h4 { margin: 0 0 4px; font-size: 16px; }
+    .action p { margin: 0; font-size: 15px; color: var(--muted); }
+    .action code { font-size: 13.5px; background: var(--bg); padding: 1px 6px; border-radius: 5px; color: var(--text); }
+
+    .future { border-radius: 12px; padding: 18px 20px; margin: 12px 0; }
+    .future.pos { background: var(--pos-soft); border-left: 4px solid var(--pos); }
+    .future.neg { background: var(--neg-soft); border-left: 4px solid var(--neg); }
+    .future ul { margin: 6px 0 0; }
+
+    .conclusion { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px 24px; }
+    .conclusion p:last-child { margin-bottom: 0; }
+
+    .refs { font-size: 14.5px; }
+    .refs li { word-break: break-all; }
+    .refs .src { color: var(--muted); font-size: 13px; }
+
+    footer { max-width: 760px; margin: 0 auto; padding: 24px 20px 48px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+    footer a { color: var(--muted); }
+    .summary3 { background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 12px; padding: 16px 20px; margin: 24px 0 12px; }
+    .summary3 b { display: block; font-size: 14px; color: var(--accent); margin-bottom: 6px; }
+    .summary3 ol { margin: 0; padding-left: 20px; }
+    .summary3 li { font-size: 16px; margin: 4px 0; }
+    .newsbox { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: baseline; font-size: 14px; color: var(--muted); background: var(--bg); border: 1px dashed var(--line); border-radius: 10px; padding: 10px 14px; margin: 0 0 8px; }
+    .newsbox .lbl { font-weight: 700; color: var(--text); }
+    .newsbox .what { color: var(--text); flex: 1 1 260px; }
+    .related { max-width: 760px; margin: 0 auto; padding: 0 20px 40px; }
+    .related h2 { font-size: 18px; margin: 0 0 12px; }
+    .related-list { display: grid; gap: 10px; }
+    .related-list a { display: block; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; text-decoration: none; color: var(--text); }
+    .related-list a:hover { border-color: var(--accent); }
+    .related-list .r { font-size: 12.5px; color: var(--accent); font-weight: 700; display: block; }
+    .related-list .t { font-size: 15.5px; font-weight: 600; }
+
+    /* 인사이트 전용 */
+    .cats { display: flex; flex-wrap: wrap; gap: 6px 8px; align-items: center; margin: 14px 0 0; font-size: 13px; color: var(--muted); }
+    .cats .lbl { font-weight: 700; margin-right: 2px; }
+    .cats a { font-size: 12.5px; font-weight: 600; text-decoration: none; color: var(--text); border: 1px solid var(--line); background: var(--surface); border-radius: 6px; padding: 2px 8px; }
+    .cats a:hover { border-color: var(--accent); color: var(--accent); }
+    .cats .sep { width: 10px; }
+    figure.fig { margin: 22px 0; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+    figure.fig img, figure.fig svg { display: block; width: 100%; height: auto; }
+    figure.fig figcaption { font-size: 13.5px; color: var(--muted); padding: 10px 16px; border-top: 1px solid var(--line); }
+    figure.fig figcaption .credit { display: block; font-size: 12px; margin-top: 2px; }
+    .srcfig { display: flex; gap: 12px; align-items: center; background: var(--bg); border: 1px dashed var(--line); border-radius: 12px; padding: 12px 16px; margin: 14px 0; font-size: 14.5px; }
+    .srcfig::before { content: "🖼"; font-size: 20px; }
+    .buzz { display: grid; gap: 10px; margin: 14px 0; }
+    .buzz div { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 12px 16px; font-size: 15px; }
+    .buzz .who { display: block; font-size: 12.5px; color: var(--muted); margin-top: 4px; }
+    pre { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; overflow-x: auto; font-size: 13.5px; line-height: 1.6; }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  </style>
+  <link rel="stylesheet" href="../assets/article.css?v=20261023i" />
+</head>
+<body>
+  <header class="site">
+    <div class="in">
+      <a class="logo" href="../#insights"><span class="logo-mark">AI</span>AI 비밀 레시피</a>
+      <a class="back" href="../#insights">← 인사이트 목록</a>
+    </div>
+  </header>
+
+  <article>
+    <h1>River-1-Base: 전체 2.66T 중 52.8B만 켜는 오픈 웨이트 모델, 입문 개발자가 알아야 할 것</h1>
+    <div class="byline"><span><time datetime="2027-01-02T16:16:31+09:00">2027.01.02 16:16 KST</time></span><span>읽는 시간 약 6분</span></div>
+    <div class="cats">
+      <span class="lbl">나라</span>
+      <a href="../#insights/country/미국">미국</a>
+      <span class="sep"></span>
+      <span class="lbl">기업</span>
+      <a href="../#insights/company/River%20AI">River AI</a>
+      <a href="../#insights/company/NVIDIA">NVIDIA</a>
+    </div>
+
+    <div class="summary3">
+      <b>3줄 요약</b>
+      <ol>
+        <li>River AI가 12월 31일 올린 글에서 오픈 웨이트 기본 모델 River-1-Base를 공개했다고 하며, 2차 매체가 이를 이어서 보도했습니다.</li>
+        <li>전체 2.66조 파라미터 중 토큰 하나를 처리할 때 약 52.8B만 켜는 MoE 구조이고, 컨텍스트는 1M 토큰이라고 합니다.</li>
+        <li>입문 개발자에게는 "모델이 크다 = 매번 전부 계산한다"가 아니라는 점을 보여 주는 사례입니다. 다만 수치는 아직 원문으로 확인하지 못했습니다.</li>
+      </ol>
+    </div>
+    <div class="newsbox"><span class="lbl">다룬 모델</span><span class="what">River-1-Base</span><span>근거 글 3개 (시각 확인은 본문 참고)</span></div>
+
+    <p class="lead">2027년 첫 이틀 사이 AI 매체에 River-1-Base 소식이 잇따라 실렸습니다. 이름이 생소한 신생 회사의 모델인 데다, 전체 규모를 나타내는 숫자가 유난히 커서 눈길을 끌었습니다. 이 글은 그 보도를 입문자 눈높이로 풀어 쓴 것입니다. 회사 원문과 모델 페이지는 이번 작업에서 열지 못했기 때문에, 본문의 모든 수치는 "보도 기준"으로 표시했습니다.</p>
+
+    <nav class="toc">
+      <b>목차</b>
+      <ol>
+        <li><a href="#s1">한눈에 보기</a></li>
+        <li><a href="#s2">어떻게 동작하나요</a></li>
+        <li><a href="#s3">왜 지금 화제인가요</a></li>
+        <li><a href="#s4">관련 나라·기업</a></li>
+        <li><a href="#s5">기존 방식과 무엇이 다른가</a></li>
+        <li><a href="#s6">직접 해 보기</a></li>
+        <li><a href="#s7">주의할 점과 한계</a></li>
+        <li><a href="#s8">정리</a></li>
+        <li><a href="#s9">참고한 글</a></li>
+      </ol>
+    </nav>
+
+    <h2 id="s1"><span class="no">01</span>한눈에 보기</h2>
+    <p>모델의 '파라미터'는 학습으로 정해지는 숫자, 즉 모델이 가진 지식의 칸 수라고 생각하면 됩니다. 도서관에 책이 많이 꽂혀 있어도 질문 하나에 책장 전체를 뒤지지는 않는 것과 비슷합니다. River-1-Base는 보도에 따르면 책장이 약 2.66조 칸이지만, 한 번의 질문(토큰)에는 그중 약 52.8B 칸만 꺼내 씁니다. 그래서 전체 크기에 비해 질문 한 번에 드는 계산량은 작은 편이라고 설명됩니다.</p>
+    <figure class="fig">
+      <img src="img/2027-01-02-river-1-base-1.svg" alt="전체 파라미터 칸 중 토큰마다 일부만 켜지는 구조를 보여 주는 그림" />
+      <figcaption>그림 1. 전체 2.66T 파라미터 중 토큰마다 켜지는 부분(보도 기준 약 52.8B)의 관계<span class="credit">출처 글을 바탕으로 다시 그림</span></figcaption>
+    </figure>
+    <div class="callout"><b>용어 풀이</b>
+      · <strong>기본(Base) 모델</strong>: 질문에 답하도록 다듬기 전의 원재료 모델입니다. 직접 채팅하기보다 나중에 자기 용도에 맞게 추가 학습하는 출발점으로 씁니다.<br />
+      · <strong>MoE(전문가 혼합)</strong>: 여러 '전문가' 묶음 중 일부만 골라 계산하는 구조입니다. 회사 직원 전원이 매번 출근하지 않고 필요한 부서만 일하는 방식과 같습니다.<br />
+      · <strong>오픈 웨이트</strong>: 학습이 끝난 모델의 가중치(숫자 묶음)를 내려받아 직접 실행할 수 있게 공개한 것입니다.
+    </div>
+
+    <h2 id="s2"><span class="no">02</span>어떻게 동작하나요</h2>
+    <p>입력 토큰 하나가 들어오면 라우터라는 부분이 "이 글자는 어느 전문가가 잘 다루나?"를 판단해 일부 전문가만 고릅니다. 고른 전문가들만 계산하고, 그 결과를 합쳐 다음 토큰을 냅니다. 보도에 따르면 River-1-Base는 이 구조에 더해 긴 문맥을 다루는 장치와 학습 효율을 높이는 장치를 함께 넣었다고 합니다. 다만 그 세부 설계는 원문을 직접 읽어야 정확히 알 수 있어 여기서는 생략합니다.</p>
+    <figure class="fig">
+      <img src="img/2027-01-02-river-1-base-2.svg" alt="입력 토큰이 라우터를 거쳐 선택된 전문가만 계산하고 출력으로 나가는 흐름도" />
+      <figcaption>그림 2. 토큰 하나가 처리되는 흐름(개념도). 선택되지 않은 전문가는 계산하지 않습니다.<span class="credit">출처 글을 바탕으로 다시 그림</span></figcaption>
+    </figure>
+    <p>컨텍스트 1M 토큰은 한 번에 읽을 수 있는 입력의 길이입니다. 책으로 치면 약 몇 권 분량을 한꺼번에 넣고 질문할 수 있다는 뜻인데, 실제로 그 길이를 얼마나 잘 활용하는지는 별도의 검증이 필요합니다.</p>
+
+    <h2 id="s3"><span class="no">03</span>왜 지금 화제인가요</h2>
+    <p>River AI는 xAI 공동 창업자 Igor Babuschkin이 이끄는 회사로, 2026년 8월 11억 달러 투자 유치 소식으로 먼저 알려졌습니다. 이번 모델 발표는 그 이후 처음 나온 본격적인 모델 공개입니다. 매체들은 모델 규모, 학습에 든 비용과 기간, 그리고 회사가 직접 밝힌 벤치마크 점수를 중심으로 보도했습니다.</p>
+    <div class="buzz">
+      <div>학습 규모: 네 명의 소규모 팀이 약 60일 동안 엔비디아 GB300 GPU 2,304개로 학습했다고 회사 발표를 옮긴 보도가 전했습니다.<span class="who"><a href="https://ai.info/news/river-1-base-open-weight-model-release">ai.info</a> · 2027.01.01 (시각 미확인) · 보도 기준</span></div>
+      <div>학습 비용: 보도들은 약 600만~750만 달러 수준으로 추정했습니다(회사가 제시한 GPU 시간과 시간당 단가를 곱한 계산).<span class="who"><a href="https://dailyai.report/archive/2027-01-01">DailyAI</a> · 2027.01.01 아카이브 · 보도 기준</span></div>
+      <div>벤치마크: 회사는 수학·과학·긴 문맥 테스트에서 DeepSeek의 기본 모델보다 높다고 주장했습니다. 회사가 고른 비교 대상이며 독립 검증은 아직 없습니다.<span class="who"><a href="https://ai.info/news/river-1-base-open-weight-model-release">ai.info</a> · 2027.01.01 · 회사 발표 기준</span></div>
+    </div>
+
+    <h2 id="s4"><span class="no">04</span>관련 나라·기업</h2>
+    <div class="tbl"><table>
+      <thead><tr><th>구분</th><th>이름</th><th>어떤 관련이 있나</th></tr></thead>
+      <tbody>
+        <tr><td>기업</td><td>River AI</td><td>모델을 발표한 회사. 기업이 자기 데이터로 모델을 다듬고 소유할 수 있게 한다는 방향을 내세웁니다.</td></tr>
+        <tr><td>기업</td><td>NVIDIA</td><td>보도에 따르면 학습에 쓰인 GB300 GPU의 공급사이며, 2026년 투자 라운드에도 참여했다고 알려졌습니다.</td></tr>
+        <tr><td>나라</td><td>미국</td><td>River AI는 미국 네바다주에 법인을 두고 있습니다.</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2 id="s5"><span class="no">05</span>기존 방식과 무엇이 다른가</h2>
+    <div class="tbl"><table>
+      <thead><tr><th>비교 항목</th><th>기존 일반 모델</th><th>River-1-Base (보도 기준)</th></tr></thead>
+      <tbody>
+        <tr><td>질문 한 번에 계산하는 양</td><td>모델 대부분을 계산하는 경우가 많음</td><td>토큰마다 약 52.8B만 계산하는 MoE 구조</td></tr>
+        <tr><td>사용 방식</td><td>대부분 API로 호출해 씀</td><td>가중치를 공개하고, 회사가 미세 조정 서비스(River API)를 함께 제공</td></tr>
+        <tr><td>입력 길이</td><td>수십만 토큰 수준이 흔함</td><td>1M 토큰 컨텍스트</td></tr>
+      </tbody>
+    </table></div>
+
+    <h2 id="s6"><span class="no">06</span>직접 해 보기</h2>
+    <p>이번 글에서는 모델 페이지와 라이선스 원문을 직접 열지 못했기 때문에, 실행 명령이나 코드는 적지 않았습니다. 대신 입문 개발자가 오늘 할 수 있는 순서는 다음과 같습니다.</p>
+    <div class="actions">
+      <div class="action"><h4>1. 공식 모델 페이지 찾기</h4><p>회사 사이트나 Hugging Face에서 River-1-Base 모델 카드를 찾아 파라미터 수, 컨텍스트 길이, 다운로드 가능 여부가 보도와 같은지 먼저 확인합니다.</p></div>
+      <div class="action"><h4>2. 라이선스 읽기</h4><p>상업적 사용 가능 여부와 파생 모델 이름에 관한 조건을 원문으로 읽습니다. 보도 요약만 믿고 서비스에 넣지 않습니다.</p></div>
+      <div class="action"><h4>3. 내 컴퓨터 사양과 비교하기</h4><p>모델 용량이 수 테라바이트 규모로 보도되었으므로, 내 장비에 올릴 수 있는지 먼저 계산합니다. 대부분의 개인 장비에서는 직접 실행이 어렵습니다.</p></div>
+      <div class="action"><h4>4. 작은 오픈 모델로 먼저 연습하기</h4><p>같은 '오픈 웨이트' 개념을 작은 모델로 먼저 실습하면, MoE나 기본 모델 같은 용어가 실제로 어떻게 쓰이는지 익히기 쉽습니다.</p></div>
+    </div>
+
+    <h2 id="s7"><span class="no">07</span>주의할 점과 한계</h2>
+    <ul>
+      <li><strong>원문 미확인:</strong> 회사 발표 글과 Hugging Face 모델 페이지를 이번 작업에서 열지 못했습니다. 본문 수치는 모두 2차 보도 기준입니다.</li>
+      <li><strong>회사 주장:</strong> 벤치마크 점수와 비용은 회사가 발표한 것이고, 비교 대상도 회사가 골랐습니다. 독립 재현 결과가 나오기 전까지 사실로 단정하지 않습니다.</li>
+      <li><strong>라이선스:</strong> 보도 요약에 따르면 상업적 사용이 가능하지만 파생 모델 이름에 River를 넣어야 한다고 합니다. 정확한 조건은 원문에서 확인해야 합니다.</li>
+      <li><strong>기본 모델의 성격:</strong> 질문에 맞게 다듬어지지 않은 기본 모델이라, 바로 채팅 서비스처럼 쓰기에는 맞지 않습니다.</li>
+      <li><strong>약점도 보도됨:</strong> 일부 지식 질문 테스트에서는 비교 모델보다 낮았다고 전해졌습니다.</li>
+    </ul>
+
+    <h2 id="s8"><span class="no">08</span>정리</h2>
+    <div class="conclusion">
+      <p>River-1-Base가 주목받는 이유는 "가장 큰 모델이 가장 비싸게 돈다"는 직관을 흔들기 때문입니다. 전체 크기는 크지만, 토큰마다 일부 전문가만 계산하는 구조라면 큰 지식 창고를 상대적으로 적은 계산량으로 쓸 수 있습니다. 입문 개발자가 여기서 배울 점은 모델 이름 뒤의 숫자를 볼 때 '전체'와 '활성'을 구분해서 읽는 습관입니다.</p>
+      <p>다만 오늘의 수치는 회사 발표를 옮긴 보도에서 왔고, 원문으로 다시 확인하지 못했습니다. 내일 이후 모델 카드와 라이선스를 직접 읽고, 이 글의 수치가 맞는지 확인한 뒤 실제 사용 여부를 정하는 것을 권합니다.</p>
+    </div>
+
+    <h2 id="s9"><span class="no">09</span>참고한 글</h2>
+    <ol class="refs">
+      <li><a href="https://ai.info/news/river-1-base-open-weight-model-release">River-1-Base open-weight model release</a> <span class="src">ai.info · 2027.01.01 (보도 기준)</span></li>
+      <li><a href="https://dailyai.report/archive/2027-01-01">DailyAI 아카이브 (2027.01.01)</a> <span class="src">dailyai.report · 2027.01.01</span></li>
+      <li><a href="https://aibriefs.news/briefing/2027-01-01">AI News Briefing for Friday, January 1, 2027</a> <span class="src">AIBriefs · 2027.01.01</span></li>
+      <li><a href="https://thenextweb.com/news/river-ai-1-1-billion-babuschkin-general-catalyst-open-weights">River AI raised $1.1bn to let companies train and keep their own models</a> <span class="src">The Next Web · 2026.08.11 (배경 자료)</span></li>
+      <li><a href="https://www.unite.ai/river-ai-raises-1-1b-out-of-stealth-to-rebuild-the-stack-for-personal-ai/">River AI Raises $1.1B to Rebuild the Stack for Personal AI</a> <span class="src">Unite.AI · 2026.06~08 (배경 자료)</span></li>
+    </ol>
+  </article>
+
+  <footer>
+    <span>© 2026 AI 비밀 레시피</span>
+    <a href="../#insights">← 전체 인사이트 보기</a>
+  </footer>
+
+  <script>
+    (function () {
+      try { const t = localStorage.getItem("theme"); if (t) document.documentElement.setAttribute("data-theme", t); } catch (e) {}
+    })();
+  </script>
+  <script src="../assets/article.js?v=20261023g"></script>
+</body>
+</html>

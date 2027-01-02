@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" role="img" aria-label="생성형 모델과 판단 모델의 출력 차이">
+  <style>
+    text { font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; }
+    .box { fill: #f2f2f6; stroke: #8a8a96; stroke-width: 1.5; }
+    .acc { fill: #e8eefe; stroke: #2f5bea; stroke-width: 1.5; }
+    .lbl { fill: #1b1b1f; font-size: 15px; font-weight: 700; }
+    .sub { fill: #4a4a55; font-size: 13px; }
+    .arrow { stroke: #62626b; stroke-width: 1.8; fill: none; marker-end: url(#ah); }
+    @media (prefers-color-scheme: dark) {
+      .box { fill: #23242a; stroke: #6d6d78; }
+      .acc { fill: #1f2640; stroke: #7c9cff; }
+      .lbl { fill: #ececf0; }
+      .sub { fill: #b8b8c2; }
+      .arrow { stroke: #9a9aa5; }
+    }
+  </style>
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#62626b"/>
+    </marker>
+  </defs>
+  <text x="20" y="28" class="lbl">생성형 모델</text>
+  <rect x="20" y="44" width="300" height="220" rx="12" class="box"/>
+  <text x="40" y="80" class="sub">입력: 질문 한 줄</text>
+  <path d="M40 100 L300 100" class="arrow" style="marker-end:none"/>
+  <text x="40" y="130" class="sub">출력: 문장을 길게 이어 씀</text>
+  <text x="40" y="158" class="sub">"이 문서는 계약서로 보이며,</text>
+  <text x="40" y="180" class="sub"> 몇 가지 이유가 있습니다…"</text>
+  <text x="40" y="225" class="sub">→ 글이 길수록 비용과 시간 증가</text>
+
+  <text x="400" y="28" class="lbl">판단 모델 (Gemini Decision 2)</text>
+  <rect x="400" y="44" width="300" height="220" rx="12" class="acc"/>
+  <text x="420" y="80" class="sub">입력: 문서 + 고정 질문 + 선택지 (점수는 예시 값)</text>
+  <text x="420" y="118" class="sub">계약서   0.91</text>
+  <text x="420" y="144" class="sub">보고서   0.06</text>
+  <text x="420" y="170" class="sub">기타     0.03</text>
+  <text x="420" y="225" class="sub">→ 선택지별 점수를 한 번에 반환</text>
+
+  <text x="360" y="150" text-anchor="middle" class="lbl">vs</text>
+</svg>

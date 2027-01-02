@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" role="img" aria-label="턴 방식과 동시 진행 방식의 시간 흐름 비교">
+  <rect x="0" y="0" width="720" height="360" rx="16" fill="#f4f6fb"/>
+  <text x="360" y="36" text-anchor="middle" font-size="19" font-weight="700" fill="#1b1b1f">순서대로 vs 겹쳐서</text>
+  <text x="40" y="92" font-size="15" font-weight="700" fill="#1b1b1f">기존 턴 방식</text>
+  <rect x="200" y="72" width="150" height="34" rx="8" fill="#2f5bea"/><text x="275" y="94" text-anchor="middle" font-size="13" fill="#ffffff">듣기</text>
+  <rect x="356" y="72" width="150" height="34" rx="8" fill="#b07a10"/><text x="431" y="94" text-anchor="middle" font-size="13" fill="#ffffff">생각·작업</text>
+  <rect x="512" y="72" width="150" height="34" rx="8" fill="#1f8a5b"/><text x="587" y="94" text-anchor="middle" font-size="13" fill="#ffffff">말하기</text>
+  <text x="40" y="200" font-size="15" font-weight="700" fill="#1b1b1f">Inkling Interaction</text>
+  <rect x="200" y="152" width="462" height="30" rx="8" fill="#2f5bea"/><text x="260" y="172" font-size="13" fill="#ffffff">듣기·보기 (계속)</text>
+  <rect x="200" y="190" width="462" height="30" rx="8" fill="#1f8a5b"/><text x="260" y="210" font-size="13" fill="#ffffff">말하기 (계속)</text>
+  <rect x="330" y="228" width="230" height="30" rx="8" fill="#b07a10"/><text x="445" y="248" text-anchor="middle" font-size="13" fill="#ffffff">브랜치 작업 → 결과 합치기</text>
+  <text x="360" y="304" text-anchor="middle" font-size="14" fill="#1b1b1f">턴 방식은 작업이 끝나야 말을 시작하지만, 동시 진행 방식은 말하는 중에도 작업이 돈다</text>
+  <text x="360" y="340" text-anchor="middle" font-size="13" fill="#4a4a52">출처 글을 바탕으로 다시 그림 · 막대 길이는 개념을 보여 주기 위한 것</text>
+</svg>

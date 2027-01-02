@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 220" role="img" aria-label="INTELLECT-4 처리 흐름: 입력, 라우터, 전문가 선택, 출력">
+  <defs>
+    <marker id="ar" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#4a4f5c"/>
+    </marker>
+  </defs>
+  <g font-family="sans-serif" font-size="15" text-anchor="middle" stroke="#1d3fb0" stroke-width="1.5">
+    <rect x="10" y="80" width="110" height="60" rx="10" fill="#e8eefe"/>
+    <rect x="160" y="80" width="120" height="60" rx="10" fill="#dfe5f2"/>
+    <rect x="320" y="80" width="130" height="60" rx="10" fill="#2f5bea"/>
+    <rect x="490" y="80" width="140" height="60" rx="10" fill="#e8eefe"/>
+  </g>
+  <g font-family="sans-serif" font-size="15" text-anchor="middle" fill="#1b1b1f">
+    <text x="65" y="115">질문 (입력)</text>
+    <text x="220" y="108">라우터</text>
+    <text x="220" y="128" font-size="12" fill="#4a4f5c">어느 전문가?</text>
+    <text x="385" y="108" fill="#ffffff" font-weight="700">전문가 몇 개</text>
+    <text x="385" y="128" fill="#ffffff" font-size="13">(활성 13B)</text>
+    <text x="560" y="115">답 (출력)</text>
+  </g>
+  <g stroke="#4a4f5c" stroke-width="2" fill="none" marker-end="url(#ar)">
+    <line x1="122" y1="110" x2="158" y2="110"/>
+    <line x1="282" y1="110" x2="318" y2="110"/>
+    <line x1="452" y1="110" x2="488" y2="110"/>
+  </g>
+  <text x="320" y="190" font-family="sans-serif" font-size="14" text-anchor="middle" fill="#1b1b1f">토큰 하나마다 라우터가 전문가를 고르고, 선택된 전문가만 계산한다</text>
+  <text x="320" y="210" font-family="sans-serif" font-size="12" text-anchor="middle" fill="#4a4f5c">그림은 원문 설명을 바탕으로 다시 그림</text>
+</svg>

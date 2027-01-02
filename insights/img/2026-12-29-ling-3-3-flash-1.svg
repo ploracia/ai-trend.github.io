@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 320" role="img" aria-labelledby="t1 d1">
+  <title id="t1">전문가 선택 개념도</title>
+  <desc id="d1">토큰 하나가 라우터를 거쳐 512개 전문가 중 일부만 호출되는 구조를 보여 주는 그림</desc>
+  <rect x="0" y="0" width="680" height="320" fill="none"/>
+  <!-- 입력 -->
+  <rect x="20" y="120" width="120" height="70" rx="12" fill="#2f5bea"/>
+  <text x="80" y="150" text-anchor="middle" font-size="16" font-weight="700" fill="#ffffff" font-family="sans-serif">입력 토큰</text>
+  <text x="80" y="172" text-anchor="middle" font-size="13" fill="#ffffff" font-family="sans-serif">하나씩 들어옴</text>
+  <!-- 화살표 1 -->
+  <line x1="144" y1="155" x2="186" y2="155" stroke="#888" stroke-width="2"/>
+  <polygon points="186,149 196,155 186,161" fill="#888"/>
+  <!-- 라우터 -->
+  <rect x="200" y="120" width="110" height="70" rx="12" fill="#7a7f8c"/>
+  <text x="255" y="150" text-anchor="middle" font-size="16" font-weight="700" fill="#ffffff" font-family="sans-serif">라우터</text>
+  <text x="255" y="172" text-anchor="middle" font-size="13" fill="#ffffff" font-family="sans-serif">어느 전문가?</text>
+  <!-- 화살표 2 -->
+  <line x1="314" y1="155" x2="356" y2="155" stroke="#888" stroke-width="2"/>
+  <polygon points="356,149 366,155 356,161" fill="#888"/>
+  <!-- 전문가 격자 (16칸으로 축약) -->
+  <g font-family="sans-serif">
+    <rect x="376" y="60" width="44" height="34" rx="6" fill="#e8eefe" stroke="#2f5bea" stroke-width="1.5"/>
+    <rect x="426" y="60" width="44" height="34" rx="6" fill="#2f5bea"/>
+    <rect x="476" y="60" width="44" height="34" rx="6" fill="#e8eefe" stroke="#2f5bea" stroke-width="1.5"/>
+    <rect x="526" y="60" width="44" height="34" rx="6" fill="#e8eefe" stroke="#2f5bea" stroke-width="1.5"/>
+    <rect x="376" y="104" width="44" height="34" rx="6" fill="#e8eefe" stroke="#2f5bea" stroke-width="1.5"/>
+    <rect x="426" y="104" width="44" height="34" rx="6" fill="#e8eefe" stroke="#2f5bea" stroke-width="1.5"/>
+    <rect x="476" y="104" width="44" height="34" rx="6" fill="#2f5bea"/>
+    <rect x="526" y="104" width="44" height="34" rx="6" fill="#e8eefe" stroke="#2f5bea" stroke-width="1.5"/>
+    <rect x="376" y="148" width="44" height="34" rx="6" fill="#e8eefe" stroke="#2f5bea" stroke-width="1.5"/>
+    <rect x="426" y="148" width="44" height="34" rx="6" fill="#e8eefe" stroke="#2f5bea" stroke-width="1.5"/>
+    <rect x="476" y="148" width="44" height="34" rx="6" fill="#e8eefe" stroke="#2f5bea" stroke-width="1.5"/>
+    <rect x="526" y="148" width="44" height="34" rx="6" fill="#2f5bea"/>
+    <rect x="376" y="192" width="44" height="34" rx="6" fill="#e8eefe" stroke="#2f5bea" stroke-width="1.5"/>
+    <rect x="426" y="192" width="44" height="34" rx="6" fill="#e8eefe" stroke="#2f5bea" stroke-width="1.5"/>
+    <rect x="476" y="192" width="44" height="34" rx="6" fill="#e8eefe" stroke="#2f5bea" stroke-width="1.5"/>
+    <rect x="526" y="192" width="44" height="34" rx="6" fill="#e8eefe" stroke="#2f5bea" stroke-width="1.5"/>
+    <text x="496" y="250" text-anchor="middle" font-size="14" font-weight="700" fill="currentColor">전문가 격자 (실제는 512개)</text>
+    <text x="496" y="270" text-anchor="middle" font-size="13" fill="currentColor">색칠한 칸 = 이 토큰이 쓰는 전문가 8개</text>
+  </g>
+  <!-- 제목 -->
+  <text x="20" y="40" font-size="18" font-weight="700" fill="currentColor" font-family="sans-serif">토큰 하나마다 전문가 일부만 켠다</text>
+  <text x="20" y="290" font-size="13" fill="currentColor" font-family="sans-serif">전체 약 560B 중 토큰당 약 25B만 사용 (공유 전문가 1개 포함)</text>
+</svg>

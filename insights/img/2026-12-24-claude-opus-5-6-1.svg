@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" role="img" aria-label="사람이 큰 작업을 맡기면 모델이 계획, 도구 사용, 자기 점검을 반복하는 흐름">
+  <rect x="0" y="0" width="720" height="300" rx="14" fill="#f7f6f2"/>
+  <text x="360" y="34" text-anchor="middle" font-family="Pretendard, sans-serif" font-size="17" font-weight="700" fill="#1b1b1f">긴 작업을 맡기면 생기는 반복 루프</text>
+  <rect x="30" y="92" width="150" height="110" rx="12" fill="#e8eefe" stroke="#2f5bea" stroke-width="2"/>
+  <text x="105" y="124" text-anchor="middle" font-family="Pretendard, sans-serif" font-size="15" font-weight="700" fill="#1b1b1f">큰 목표 1개</text>
+  <text x="105" y="150" text-anchor="middle" font-family="Pretendard, sans-serif" font-size="13" fill="#1b1b1f">예: 장애 원인 추적</text>
+  <text x="105" y="172" text-anchor="middle" font-family="Pretendard, sans-serif" font-size="13" fill="#1b1b1f">지시는 짧게</text>
+  <path d="M186 147 L214 147" stroke="#62626b" stroke-width="3" fill="none"/>
+  <path d="M208 140 L218 147 L208 154 Z" fill="#62626b"/>
+  <rect x="222" y="92" width="150" height="110" rx="12" fill="#2f5bea"/>
+  <text x="297" y="124" text-anchor="middle" font-family="Pretendard, sans-serif" font-size="15" font-weight="700" fill="#ffffff">계획 세우기</text>
+  <text x="297" y="150" text-anchor="middle" font-family="Pretendard, sans-serif" font-size="13" fill="#ffffff">하위 작업으로 나눔</text>
+  <text x="297" y="172" text-anchor="middle" font-family="Pretendard, sans-serif" font-size="13" fill="#ffffff">도구 호출·코드 실행</text>
+  <path d="M378 147 L406 147" stroke="#62626b" stroke-width="3" fill="none"/>
+  <path d="M400 140 L410 147 L400 154 Z" fill="#62626b"/>
+  <rect x="414" y="92" width="150" height="110" rx="12" fill="#fbf0dc" stroke="#b7791f" stroke-width="2"/>
+  <text x="489" y="124" text-anchor="middle" font-family="Pretendard, sans-serif" font-size="15" font-weight="700" fill="#1b1b1f">결과 점검</text>
+  <text x="489" y="150" text-anchor="middle" font-family="Pretendard, sans-serif" font-size="13" fill="#1b1b1f">테스트·로그 확인</text>
+  <text x="489" y="172" text-anchor="middle" font-family="Pretendard, sans-serif" font-size="13" fill="#1b1b1f">틀리면 다시 계획</text>
+  <path d="M564 147 L592 147" stroke="#62626b" stroke-width="3" fill="none"/>
+  <path d="M586 140 L596 147 L586 154 Z" fill="#62626b"/>
+  <rect x="600" y="92" width="100" height="110" rx="12" fill="#e5f4ec" stroke="#1f8a5b" stroke-width="2"/>
+  <text x="650" y="132" text-anchor="middle" font-family="Pretendard, sans-serif" font-size="14" font-weight="700" fill="#1b1b1f">완료 보고</text>
+  <text x="650" y="158" text-anchor="middle" font-family="Pretendard, sans-serif" font-size="12" fill="#1b1b1f">사람이 검토</text>
+  <path d="M489 206 L489 232 L297 232 L297 208" stroke="#62626b" stroke-width="2" stroke-dasharray="6 5" fill="none"/>
+  <text x="393" y="254" text-anchor="middle" font-family="Pretendard, sans-serif" font-size="13" fill="#62626b">문제가 보이면 같은 루프를 다시 돈다</text>
+</svg>

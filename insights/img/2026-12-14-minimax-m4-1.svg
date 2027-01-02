@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 260" role="img" aria-label="M4 접근 등급 네 단계">
+  <rect x="0" y="0" width="720" height="260" rx="12" fill="#f4f6fb" stroke="#c9d2e6"/>
+  <text x="360" y="34" text-anchor="middle" font-family="sans-serif" font-size="17" font-weight="700" fill="#1b1b1f">M4 능력 접근 등급</text>
+  <g font-family="sans-serif" font-size="15" fill="#1b1b1f">
+    <rect x="22" y="70" width="150" height="120" rx="10" fill="#e8eefe" stroke="#2f5bea" stroke-width="2"/>
+    <text x="97" y="110" text-anchor="middle" font-weight="700">공개 API·웹</text>
+    <text x="97" y="136" text-anchor="middle" font-size="13">사이버 능력 축소</text>
+    <text x="97" y="158" text-anchor="middle" font-size="13">누구나 사용</text>
+    <rect x="196" y="70" width="150" height="120" rx="10" fill="#e8eefe" stroke="#2f5bea" stroke-width="2"/>
+    <text x="271" y="110" text-anchor="middle" font-weight="700">검증된 연구기관</text>
+    <text x="271" y="136" text-anchor="middle" font-size="13">암호분석 접근 허용</text>
+    <text x="271" y="158" text-anchor="middle" font-size="13">승인 필요</text>
+    <rect x="370" y="70" width="150" height="120" rx="10" fill="#e8eefe" stroke="#2f5bea" stroke-width="2"/>
+    <text x="445" y="110" text-anchor="middle" font-weight="700">사이버 방어 기관</text>
+    <text x="445" y="136" text-anchor="middle" font-size="13">방어 목적 접근</text>
+    <text x="445" y="158" text-anchor="middle" font-size="13">선별 제공</text>
+    <rect x="544" y="70" width="154" height="120" rx="10" fill="#fbeae6" stroke="#c2412d" stroke-width="2" stroke-dasharray="6 4"/>
+    <text x="621" y="110" text-anchor="middle" font-weight="700">가중치 공개</text>
+    <text x="621" y="136" text-anchor="middle" font-size="13">보류</text>
+    <text x="621" y="158" text-anchor="middle" font-size="13">안전 평가 후 결정</text>
+  </g>
+  <text x="360" y="225" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#4a4a52">보도 내용을 바탕으로 한 개념도 (공식 등급 체계 문서가 아님)</text>
+</svg>
